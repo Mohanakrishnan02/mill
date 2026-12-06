@@ -15,7 +15,7 @@ export function BottomNav() {
   const pathname = usePathname();
   const [hash, setHash] = useState("");
   const { itemCount, openDrawer, isHydrated } = useCart();
-  const { pair } = useLanguage();
+  const { t, isTa } = useLanguage();
 
   useEffect(() => {
     const readHash = () => setHash(window.location.hash);
@@ -49,22 +49,12 @@ export function BottomNav() {
                   {itemCount}
                 </span>
               )}
-              {(() => {
-                const c = pair(UI.nav.cart);
-                return (
-                  <span className="text-[10px] font-semibold leading-tight">
-                    <span style={c.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}>
-                      {c.primary}
-                    </span>
-                    <span
-                      className="mt-0.5 block text-[9px] font-medium opacity-70"
-                      style={!c.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
-                    >
-                      {c.secondary}
-                    </span>
-                  </span>
-                );
-              })()}
+              <span
+                className="text-[10px] font-semibold leading-tight"
+                style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+              >
+                {t(UI.nav.cart)}
+              </span>
             </button>
           );
         }
@@ -75,7 +65,6 @@ export function BottomNav() {
         const active = isHome
           ? pathname === "/" && !hash
           : pathname === item.href || pathname.startsWith(`${item.href}/`);
-        const label = pair({ en: item.en, ta: item.ta });
 
         return (
           <Link
@@ -92,16 +81,11 @@ export function BottomNav() {
             }`}
           >
             <Icon className="h-5 w-5" />
-            <span className="text-[10px] font-semibold leading-tight">
-              <span style={label.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}>
-                {label.primary}
-              </span>
-              <span
-                className="mt-0.5 block text-[9px] font-medium opacity-70"
-                style={!label.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
-              >
-                {label.secondary}
-              </span>
+            <span
+              className="text-[10px] font-semibold leading-tight"
+              style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+            >
+              {t({ en: item.en, ta: item.ta })}
             </span>
           </Link>
         );

@@ -17,18 +17,10 @@ import { UI } from "@/lib/ui-copy";
 import { useLanguage } from "@/context/LanguageContext";
 
 function NavText({ en, ta }: { en: string; ta: string }) {
-  const { pair } = useLanguage();
-  const { primary, secondary, primaryIsTa } = pair({ en, ta });
+  const { t, isTa } = useLanguage();
   return (
-    <span className="inline-flex flex-col leading-tight lg:flex-row lg:items-baseline lg:gap-1">
-      <span style={primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}>{primary}</span>
-      <span
-        className="text-[10px] font-normal opacity-80"
-        style={!primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
-      >
-        <span className="hidden lg:inline">· </span>
-        {secondary}
-      </span>
+    <span style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}>
+      {t({ en, ta })}
     </span>
   );
 }
@@ -177,6 +169,7 @@ function SearchBox({
   autoFocus?: boolean;
 }) {
   const isMobile = variant === "mobile";
+  const { isTa } = useLanguage();
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const blurTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -298,9 +291,11 @@ function SearchBox({
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold text-stone-900">{p.name}</p>
-                  <p className="truncate text-xs text-stone-500" style={{ fontFamily: "var(--font-tamil)" }}>
-                    {p.tamil}
+                  <p
+                    className="truncate text-sm font-bold text-stone-900"
+                    style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                  >
+                    {isTa ? p.tamil || p.name : p.name}
                   </p>
                   <p className="text-xs font-bold text-[#D4A017]">
                     from ₹{Math.min(...p.variants.map((v) => v.price))}

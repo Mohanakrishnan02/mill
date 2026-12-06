@@ -79,14 +79,6 @@ export function LegacyGenerationImage() {
             ? "அப்பா முறை → அம்மா தொடர்ச்சி → மகன் வளர்ச்சி"
             : "Appa's way → Amma's continuity → Son's growth"}
         </p>
-        <p
-          className="relative mt-1 text-[10px] text-white/35"
-          style={!isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
-        >
-          {!isTa
-            ? "அப்பா முறை → அம்மா தொடர்ச்சி → மகன் வளர்ச்சி"
-            : "Appa's way → Amma's continuity → Son's growth"}
-        </p>
       </div>
     </div>
   );

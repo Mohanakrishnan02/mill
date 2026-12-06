@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { journeyStats } from "@/lib/journey-content";
+import { useLanguage } from "@/context/LanguageContext";
 
 function useCountUp(target: number, active: boolean, duration = 1200) {
   const [value, setValue] = useState(0);
@@ -36,6 +37,7 @@ function StatItem({
   labelTa: string;
   delay: number;
 }) {
+  const { isTa } = useLanguage();
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
   const counted = useCountUp(value, active);
@@ -66,16 +68,16 @@ function StatItem({
     >
       <p
         className="text-3xl font-bold text-[#1E4D2B] sm:text-4xl"
-        style={{ fontFamily: "var(--font-yeseva)" }}
+        style={{ fontFamily: isTa ? "var(--font-tamil)" : "var(--font-yeseva)" }}
       >
         {counted}
         {suffix}
       </p>
-      <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-stone-500">
-        {labelEn}
-      </p>
-      <p className="mt-0.5 text-[11px] text-stone-400" style={{ fontFamily: "var(--font-tamil)" }}>
-        {labelTa}
+      <p
+        className="mt-1 text-xs font-semibold uppercase tracking-wider text-stone-500"
+        style={isTa ? { fontFamily: "var(--font-tamil)", textTransform: "none" } : undefined}
+      >
+        {isTa ? labelTa : labelEn}
       </p>
     </div>
   );

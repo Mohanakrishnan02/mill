@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Minus, Plus, Bookmark, Trash2 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import { useLanguage } from "@/context/LanguageContext";
 import { formatINR, calcDiscountPercent } from "@/lib/format";
 import { ProductImage } from "./ProductImage";
 import { CartItem } from "@/types";
@@ -14,6 +15,7 @@ interface CartItemRowProps {
 
 export function CartItemRow({ item, variant = "cart" }: CartItemRowProps) {
   const { updateQuantity, removeItem, saveForLater, moveToCart, removeSaved } = useCart();
+  const { isTa } = useLanguage();
   const discount = calcDiscountPercent(item.mrp, item.price);
 
   return (
@@ -25,14 +27,10 @@ export function CartItemRow({ item, variant = "cart" }: CartItemRowProps) {
         <Link
           href={`/products/${item.productSlug}`}
           className="line-clamp-2 text-sm font-bold text-stone-800 hover:text-[#2F6B3A]"
+          style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
         >
-          {item.name}
+          {isTa ? item.tamil || item.name : item.name}
         </Link>
-        {item.tamil && (
-          <p className="text-[11px] text-stone-500" style={{ fontFamily: "var(--font-tamil)" }}>
-            {item.tamil}
-          </p>
-        )}
         <p className="mt-0.5 text-xs text-stone-500">{item.variantLabel}</p>
         <div className="mt-1 flex items-center gap-2">
           <span className="font-extrabold text-stone-900">{formatINR(item.price)}</span>

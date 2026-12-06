@@ -3,47 +3,34 @@
 import type { ReactNode, ElementType } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 
-/** Language-aware bilingual line — primary = active lang, secondary = the other */
+/** Language-aware text — shows only the active language (EN or TA). */
 export function BiText({
   en,
   ta,
   enClassName = "",
-  taClassName = "mt-1 text-[13px] leading-relaxed opacity-70",
   as: Tag = "p",
-  dual = true,
 }: {
   en: ReactNode;
   ta: string;
   enClassName?: string;
+  /** @deprecated Dual display removed — kept for call-site compatibility */
   taClassName?: string;
   as?: ElementType;
-  /** If false, show only the active language */
+  /** @deprecated Always single-language now */
   dual?: boolean;
 }) {
   const { isTa } = useLanguage();
-  const primary = isTa ? ta : en;
-  const secondary = isTa ? en : ta;
-  const primaryLang = isTa ? "ta" : "en";
-  const secondaryLang = isTa ? "en" : "ta";
+  const text = isTa ? ta : en;
 
   return (
     <Tag className={enClassName}>
       <span
-        lang={primaryLang}
+        lang={isTa ? "ta" : "en"}
         className="block"
         style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
       >
-        {primary}
+        {text}
       </span>
-      {dual && (
-        <span
-          lang={secondaryLang}
-          className={`block ${taClassName}`}
-          style={!isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
-        >
-          {secondary}
-        </span>
-      )}
     </Tag>
   );
 }
@@ -52,34 +39,23 @@ export function BiLabel({
   en,
   ta,
   className = "",
-  dual = true,
 }: {
   en: string;
   ta: string;
   className?: string;
+  /** @deprecated Always single-language now */
   dual?: boolean;
 }) {
   const { isTa } = useLanguage();
-  const primary = isTa ? ta : en;
-  const secondary = isTa ? en : ta;
+  const text = isTa ? ta : en;
 
   return (
-    <span className={`inline-flex flex-col leading-tight ${className}`}>
-      <span
-        lang={isTa ? "ta" : "en"}
-        style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
-      >
-        {primary}
-      </span>
-      {dual && (
-        <span
-          lang={isTa ? "en" : "ta"}
-          className="text-[0.72em] font-medium opacity-75"
-          style={!isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
-        >
-          {secondary}
-        </span>
-      )}
+    <span
+      className={`inline-flex leading-tight ${className}`}
+      lang={isTa ? "ta" : "en"}
+      style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+    >
+      {text}
     </span>
   );
 }

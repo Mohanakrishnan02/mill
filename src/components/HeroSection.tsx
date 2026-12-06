@@ -8,11 +8,7 @@ import { UI } from "@/lib/ui-copy";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function HeroSection() {
-  const { pair, t, isTa } = useLanguage();
-  const badge = pair(UI.hero.badge);
-  const title1 = pair(UI.hero.title1);
-  const title2 = pair(UI.hero.title2);
-  const body = pair(UI.hero.body);
+  const { t, isTa } = useLanguage();
 
   return (
     <section className="relative overflow-hidden bg-[#FAF6EB]">
@@ -39,115 +35,66 @@ export function HeroSection() {
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:py-16">
         <div className="hero-stagger text-left">
-          <p className="hero-item inline-flex flex-col items-start gap-0.5 rounded-2xl border border-[#2F6B3A]/20 bg-[#2F6B3A] px-4 py-2 text-[#E8C547]">
-            <span
-              className="text-[11px] font-bold tracking-[0.06em]"
-              style={badge.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
-            >
-              {badge.primary}
-            </span>
-            <span
-              className="text-[11px] font-medium tracking-wide text-[#E8C547]/85"
-              style={!badge.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
-            >
-              {badge.secondary}
-            </span>
+          <p
+            className="hero-item inline-flex items-center rounded-2xl border border-[#2F6B3A]/20 bg-[#2F6B3A] px-4 py-2 text-[11px] font-bold tracking-[0.06em] text-[#E8C547]"
+            style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+          >
+            {t(UI.hero.badge)}
           </p>
 
           <h1
             className="hero-item mt-6 text-[2.35rem] leading-[1.08] text-[#14261C] sm:text-5xl md:text-6xl"
-            style={
-              title1.primaryIsTa
-                ? { fontFamily: "var(--font-tamil)" }
-                : { fontFamily: "var(--font-yeseva)" }
-            }
+            style={{ fontFamily: isTa ? "var(--font-tamil)" : "var(--font-yeseva)" }}
           >
-            {title1.primary}
+            {t(UI.hero.title1)}
             <br />
-            <em className="hero-gold-shine not-italic text-[#B8860B]">{title2.primary}</em>
+            <em className="hero-gold-shine not-italic text-[#B8860B]">{t(UI.hero.title2)}</em>
           </h1>
-          <p
-            className="hero-item mt-2 text-lg text-[#2F6B3A] sm:text-xl"
-            style={!title1.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : { fontFamily: "var(--font-yeseva)" }}
-          >
-            {title1.secondary} {title2.secondary}
-          </p>
 
           <p
             className="hero-item mt-5 max-w-xl text-[15px] leading-relaxed text-[#3D3428]/80 sm:text-base"
-            style={body.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+            style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
           >
-            {body.primary}
-          </p>
-          <p
-            className="hero-item mt-2 max-w-xl text-sm leading-relaxed text-[#3D3428]/70"
-            style={!body.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
-          >
-            {body.secondary}
+            {t(UI.hero.body)}
           </p>
 
           <div className="hero-item mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/products"
-              className="btn-shimmer inline-flex flex-col items-center rounded-full px-7 py-3 text-sm font-bold leading-tight text-[#14261C] shadow-lg shadow-[#D4A017]/30 transition hover:scale-[1.03]"
+              className="btn-shimmer inline-flex items-center rounded-full px-7 py-3 text-sm font-bold leading-tight text-[#14261C] shadow-lg shadow-[#D4A017]/30 transition hover:scale-[1.03]"
+              style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
             >
-              <span style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}>
-                {t(UI.hero.explore)}
-              </span>
-              <span
-                className="text-[10px] font-semibold opacity-80"
-                style={!isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
-              >
-                {isTa ? UI.hero.explore.en : UI.hero.explore.ta}
-              </span>
+              {t(UI.hero.explore)}
             </Link>
             <a
               href={`tel:${MILL.phone}`}
-              className="inline-flex flex-col items-center rounded-full border border-[#3D3428]/20 bg-white px-7 py-3 text-sm font-semibold leading-tight text-[#14261C] transition hover:scale-[1.03] hover:border-[#2F6B3A] hover:bg-[#F5EDD8]"
+              className="inline-flex items-center rounded-full border border-[#3D3428]/20 bg-white px-7 py-3 text-sm font-semibold leading-tight text-[#14261C] transition hover:scale-[1.03] hover:border-[#2F6B3A] hover:bg-[#F5EDD8]"
+              style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
             >
-              <span>
-                {t(UI.hero.call)} {MILL.phoneDisplay}
-              </span>
-              <span
-                className="text-[10px] font-medium opacity-70"
-                style={{ fontFamily: "var(--font-tamil)" }}
-              >
-                {isTa ? "Call" : "அழைக்க"}
-              </span>
+              {t(UI.hero.call)} {MILL.phoneDisplay}
             </a>
           </div>
 
           <div className="hero-item mt-10 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-3">
-            {UI.hero.chips.map((chip) => {
-              const title = pair(chip.t);
-              const desc = pair(chip.d);
-              return (
-                <div
-                  key={chip.t.en}
-                  className="card-hover-lift rounded-2xl border border-[#2F6B3A]/15 bg-white/80 px-4 py-3 text-left shadow-sm backdrop-blur-sm transition hover:-translate-y-1 hover:border-[#D4A017]/50 hover:shadow-md"
+            {UI.hero.chips.map((chip) => (
+              <div
+                key={chip.t.en}
+                className="card-hover-lift rounded-2xl border border-[#2F6B3A]/15 bg-white/80 px-4 py-3 text-left shadow-sm backdrop-blur-sm transition hover:-translate-y-1 hover:border-[#D4A017]/50 hover:shadow-md"
+              >
+                <p
+                  className="text-sm font-bold text-[#1E4D2B]"
+                  style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
                 >
-                  <p
-                    className="text-sm font-bold text-[#1E4D2B]"
-                    style={title.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
-                  >
-                    {title.primary}
-                  </p>
-                  <p
-                    className="text-[11px] text-[#2F6B3A]"
-                    style={!title.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
-                  >
-                    {title.secondary}
-                  </p>
-                  <p className="mt-0.5 text-xs text-stone-500">{desc.primary}</p>
-                  <p
-                    className="text-[10px] text-stone-400"
-                    style={!desc.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
-                  >
-                    {desc.secondary}
-                  </p>
-                </div>
-              );
-            })}
+                  {t(chip.t)}
+                </p>
+                <p
+                  className="mt-0.5 text-xs text-stone-500"
+                  style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                >
+                  {t(chip.d)}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -170,16 +117,15 @@ export function HeroSection() {
                 className="text-base font-bold text-[#E8C547] sm:text-lg"
                 style={{ fontFamily: isTa ? "var(--font-tamil)" : "var(--font-yeseva)" }}
               >
-                {isTa ? "அன்னபூரணி · Annaporani" : "Annaporani · அன்னபூரணி"}
+                {isTa ? "அன்னபூரணி" : "Annaporani"}
               </p>
               <p
                 className="mt-1 text-xs text-white/70 sm:text-sm"
-                style={{ fontFamily: "var(--font-tamil)" }}
+                style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
               >
-                உலகத்தை உணவால் நிரப்பும் தெய்வம் — நெல்லும் அரிசியும் அவள் அருள்
-              </p>
-              <p className="mt-1 text-[10px] text-white/45">
-                The Goddess who feeds the world · Blessing every grain we mill
+                {isTa
+                  ? "உலகத்தை உணவால் நிரப்பும் தெய்வம் — நெல்லும் அரிசியும் அவள் அருள்"
+                  : "The Goddess who feeds the world · Blessing every grain we mill"}
               </p>
             </div>
           </div>

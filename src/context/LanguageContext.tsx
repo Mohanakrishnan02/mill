@@ -18,9 +18,9 @@ type LanguageContextValue = {
   lang: Lang;
   setLang: (lang: Lang) => void;
   toggleLang: () => void;
-  /** Pick text for the active language */
+  /** Pick text for the active language only */
   t: (pair: { en: string; ta: string }) => string;
-  /** Primary then secondary for dual display */
+  /** Active language text (+ font hint). Prefer `t()` for simple strings. */
   pair: (p: { en: string; ta: string }) => { primary: string; secondary: string; primaryIsTa: boolean };
   isTa: boolean;
 };

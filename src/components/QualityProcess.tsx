@@ -1,6 +1,10 @@
+"use client";
+
 import { journeySteps } from "@/lib/journey-content";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function QualityProcess() {
+  const { t, isTa } = useLanguage();
   const steps = journeySteps.slice(0, 5);
 
   return (
@@ -9,13 +13,17 @@ export function QualityProcess() {
         <div className="mx-auto max-w-2xl text-center">
           <h2
             className="text-3xl text-[#14261C] sm:text-4xl"
-            style={{ fontFamily: "var(--font-yeseva)" }}
+            style={{ fontFamily: isTa ? "var(--font-tamil)" : "var(--font-yeseva)" }}
           >
-            Quality, controlled at every step
+            {isTa ? "ஒவ்வொரு படியிலும் தரக் கட்டுப்பாடு" : "Quality, controlled at every step"}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-stone-600 sm:text-base">
-            Families plan meals confidently and get the same cooking result every time — because
-            nothing leaves our Vellalur mill unchecked.
+          <p
+            className="mt-3 text-sm leading-relaxed text-stone-600 sm:text-base"
+            style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+          >
+            {isTa
+              ? "குடும்பங்கள் நம்பிக்கையுடன் சமைக்கின்றன — வெள்ளலூர் ஆலையிலிருந்து சரிபார்க்காத எதுவும் வெளியேறாது."
+              : "Families plan meals confidently and get the same cooking result every time — because nothing leaves our Vellalur mill unchecked."}
           </p>
         </div>
 
@@ -31,20 +39,29 @@ export function QualityProcess() {
               <p className="mt-3 text-2xl" aria-hidden>
                 {step.icon}
               </p>
-              <h3 className="mt-2 text-base font-bold text-[#14261C]">{step.titleEn}</h3>
-              <p className="mt-1 text-[11px] text-[#B8860B]" style={{ fontFamily: "var(--font-tamil)" }}>
-                {step.titleTa}
+              <h3
+                className="mt-2 text-base font-bold text-[#14261C]"
+                style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+              >
+                {t({ en: step.titleEn, ta: step.titleTa })}
+              </h3>
+              <p
+                className="mt-2 text-xs leading-relaxed text-stone-600"
+                style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+              >
+                {t({ en: step.descEn, ta: step.descTa })}
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-stone-600">{step.descEn}</p>
             </div>
           ))}
         </div>
 
         <p
           className="mt-10 text-center text-lg text-[#1E4D2B] sm:text-xl"
-          style={{ fontFamily: "var(--font-yeseva)" }}
+          style={{ fontFamily: isTa ? "var(--font-tamil)" : "var(--font-yeseva)" }}
         >
-          &ldquo;Consistency in every grain. Reliability in every delivery.&rdquo;
+          {isTa
+            ? "“ஒவ்வொரு தானியத்திலும் நிலைத்தன்மை. ஒவ்வொரு டெலிவரியிலும் நம்பகத்தன்மை.”"
+            : "“Consistency in every grain. Reliability in every delivery.”"}
         </p>
       </div>
     </section>

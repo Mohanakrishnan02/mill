@@ -66,7 +66,7 @@ function AnimatedDigit({
 }
 
 export function StorySection() {
-  const { isTa, pair } = useLanguage();
+  const { isTa, t } = useLanguage();
   const intro = useInView(0.12);
   const gens = useInView(0.12);
   const timeline = useInView(0.08);
@@ -104,14 +104,6 @@ export function StorySection() {
               ? "தொழிலாளியாக தொடங்கிய அப்பா — குத்தகை ஆலைகள் — கண்ணன் ரைஸ் மில் என்ற பெயர் — மகனின் கல்விக்கான இடம்பெயர்வுகள் — 2021 மே 25 அன்று அப்பா மறைவுக்குப் பிறகு அம்மா தொடர்ச்சி — பிறகு மகன் சென்னை அனுபவத்துடன் ஆலையை ஏற்று வளர்த்தல். இதுவே எங்கள் கதை."
               : "From Appa as a mill worker, through leased mills where neighbours learned the name Kannan Rice Mill, through moves for his son's education, through Amma holding the mill after 25 May 2021, to the son returning from a Chennai career — this is our real story."}
           </p>
-          <p
-            className="mt-2 text-sm leading-relaxed text-white/45"
-            style={!isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
-          >
-            {!isTa
-              ? "தொழிலாளியாக தொடங்கிய அப்பா முதல் மகன் ஏற்ற கண்ணன் ரைஸ் மில் வரை — உண்மையான குடும்ப பயணம்."
-              : "From worker beginnings to Kannan Rice Mill today — a real family journey."}
-          </p>
         </div>
 
         {/* Father → Mother → Son */}
@@ -140,11 +132,7 @@ export function StorySection() {
             </h3>
 
             <ul className="space-y-4">
-              {familyGenerations.map((g, i) => {
-                const title = pair({ en: g.titleEn, ta: g.titleTa });
-                const desc = pair({ en: g.descEn, ta: g.descTa });
-                const quote = pair({ en: g.quoteEn, ta: g.quoteTa });
-                return (
+              {familyGenerations.map((g, i) => (
                   <li
                     key={g.titleEn}
                     className={`rounded-2xl border border-white/10 bg-white/5 p-4 ${
@@ -162,33 +150,26 @@ export function StorySection() {
                       <div className="min-w-0">
                         <p
                           className="font-semibold text-white"
-                          style={title.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                          style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
                         >
-                          {title.primary}
-                        </p>
-                        <p
-                          className="mt-0.5 text-xs text-[#E8C547]/80"
-                          style={!title.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
-                        >
-                          {title.secondary}
+                          {t({ en: g.titleEn, ta: g.titleTa })}
                         </p>
                         <p
                           className="mt-2 text-sm leading-relaxed text-white/65"
-                          style={desc.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                          style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
                         >
-                          {desc.primary}
+                          {t({ en: g.descEn, ta: g.descTa })}
                         </p>
                         <p
                           className="mt-2 border-l-2 border-[#E8C547]/50 pl-3 text-sm italic text-[#E8C547]/90"
-                          style={quote.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                          style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
                         >
-                          “{quote.primary}”
+                          “{t({ en: g.quoteEn, ta: g.quoteTa })}”
                         </p>
                       </div>
                     </div>
                   </li>
-                );
-              })}
+              ))}
             </ul>
           </div>
         </div>
@@ -198,29 +179,25 @@ export function StorySection() {
           ref={quotes.ref}
           className={`mt-14 grid gap-4 sm:grid-cols-3 ${quotes.visible ? "journey-fade-up" : "opacity-0"}`}
         >
-          {storyQuotes.map((q) => {
-            const line = pair({ en: q.en, ta: q.ta });
-            const by = pair({ en: q.byEn, ta: q.byTa });
-            return (
+          {storyQuotes.map((q) => (
               <blockquote
                 key={q.en}
                 className="rounded-2xl border border-[#E8C547]/25 bg-[#E8C547]/10 p-5"
               >
                 <p
                   className="text-sm leading-relaxed text-[#E8C547]"
-                  style={line.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                  style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
                 >
-                  “{line.primary}”
+                  “{t({ en: q.en, ta: q.ta })}”
                 </p>
                 <p
                   className="mt-2 text-[11px] text-white/50"
-                  style={by.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                  style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
                 >
-                  {by.primary}
+                  {t({ en: q.byEn, ta: q.byTa })}
                 </p>
               </blockquote>
-            );
-          })}
+          ))}
         </div>
 
         {/* Full timeline */}
@@ -248,12 +225,6 @@ export function StorySection() {
             <ol className="space-y-8">
               {journeyMilestones.map((m, i) => {
                 const left = i % 2 === 0;
-                const title = pair({ en: m.titleEn, ta: m.titleTa });
-                const desc = pair({ en: m.descEn, ta: m.descTa });
-                const quote =
-                  m.quoteEn && m.quoteTa
-                    ? pair({ en: m.quoteEn, ta: m.quoteTa })
-                    : null;
                 return (
                   <li
                     key={`${m.year}-${m.titleEn}`}
@@ -272,32 +243,24 @@ export function StorySection() {
                         </p>
                         <h4
                           className="mt-1 text-lg font-semibold"
-                          style={
-                            title.primaryIsTa
-                              ? { fontFamily: "var(--font-tamil)" }
-                              : { fontFamily: "var(--font-yeseva)" }
-                          }
+                          style={{
+                            fontFamily: isTa ? "var(--font-tamil)" : "var(--font-yeseva)",
+                          }}
                         >
-                          {title.primary}
+                          {t({ en: m.titleEn, ta: m.titleTa })}
                         </h4>
                         <p
-                          className="mt-0.5 text-sm text-[#E8C547]/75"
-                          style={!title.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
-                        >
-                          {title.secondary}
-                        </p>
-                        <p
                           className="mt-2 text-sm leading-relaxed text-white/65"
-                          style={desc.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                          style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
                         >
-                          {desc.primary}
+                          {t({ en: m.descEn, ta: m.descTa })}
                         </p>
-                        {quote && (
+                        {m.quoteEn && m.quoteTa && (
                           <p
                             className="mt-3 text-xs italic text-[#E8C547]/85"
-                            style={quote.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                            style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
                           >
-                            “{quote.primary}”
+                            “{t({ en: m.quoteEn, ta: m.quoteTa })}”
                           </p>
                         )}
                       </div>

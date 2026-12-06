@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import { IMAGES } from "@/lib/images";
+import { useLanguage } from "@/context/LanguageContext";
 
 export type LogoVariant = "horizontal" | "stacked" | "mark" | "seal";
 
@@ -26,6 +29,7 @@ export function KannanLogo({
   variant = "horizontal",
   priority = false,
 }: KannanLogoProps) {
+  const { isTa } = useLanguage();
   const titleClass = dark ? "text-[#FAF6EB]" : "text-[#1E4D2B]";
   const subClass = dark ? "text-[#FAF6EB]/80" : "text-[#2F6B3A]";
 
@@ -73,16 +77,19 @@ export function KannanLogo({
         <div className="flex min-w-0 flex-col leading-tight">
           <span
             className={`truncate text-sm font-bold tracking-tight sm:text-lg ${titleClass}`}
-            style={{ fontFamily: "var(--font-yeseva)" }}
+            style={{ fontFamily: isTa ? "var(--font-tamil)" : "var(--font-yeseva)" }}
           >
-            Kannan{" "}
-            <span className="text-[0.72em] font-semibold tracking-[0.12em]">RICE MILL</span>
+            {isTa ? (
+              "கண்ணன் ரைஸ் மில்"
+            ) : (
+              <>
+                Kannan{" "}
+                <span className="text-[0.72em] font-semibold tracking-[0.12em]">RICE MILL</span>
+              </>
+            )}
           </span>
-          <span
-            className={`truncate text-[10px] font-medium tracking-wider sm:text-[11px] ${subClass}`}
-            style={{ fontFamily: "var(--font-tamil)" }}
-          >
-            கண்ணன் ரைஸ் மில் • வெள்ளலூர்
+          <span className={`truncate text-[10px] font-medium tracking-wider sm:text-[11px] ${subClass}`}>
+            {isTa ? "வெள்ளலூர்" : "Vellalur"}
           </span>
         </div>
       )}

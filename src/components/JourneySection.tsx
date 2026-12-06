@@ -11,6 +11,7 @@ import {
 import { IMAGES } from "@/lib/images";
 import { useSectionHighlight } from "@/hooks/useSectionHighlight";
 import { LegacyGenerationImage } from "@/components/LegacyGenerationImage";
+import { useLanguage } from "@/context/LanguageContext";
 
 function useInView(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null);
@@ -67,7 +68,23 @@ function AnimatedCounter({
   );
 }
 
+const storyBullets = [
+  {
+    en: "Father — worker to leases; people knew the name Kannan Rice Mill",
+    ta: "தந்தை — தொழிலாளியிலிருந்து குத்தகை வரை; கண்ணன் ரைஸ் மில் என்ற பெயர்",
+  },
+  {
+    en: "Mother — took over after 25 May 2021 and kept father's process",
+    ta: "தாய் — 2021 மே 25க்குப் பிறகு ஆலையை ஏற்று அப்பா முறையைத் தொடர்ந்தார்",
+  },
+  {
+    en: "Son — Chennai career, then mill takeover; brand grows stronger",
+    ta: "மகன் — சென்னை வேலைக்குப் பிறகு ஆலை ஏற்பு; பிராண்ட் வலுப்படுகிறது",
+  },
+] as const;
+
 export function JourneySection() {
+  const { t, isTa } = useLanguage();
   const highlighted = useSectionHighlight("journey");
   const hero = useInView(0.1);
   const story = useInView(0.12);
@@ -113,37 +130,39 @@ export function JourneySection() {
         className={`relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20 ${hero.visible ? "journey-fade-up" : "opacity-0"}`}
       >
         <div className="mx-auto max-w-3xl text-center">
-          <span className="journey-badge-pop inline-flex items-center gap-2 rounded-full border border-[#E8C547]/40 bg-[#E8C547]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#E8C547]">
-            🌾 Our Journey · எங்கள் பயணம்
+          <span
+            className="journey-badge-pop inline-flex items-center gap-2 rounded-full border border-[#E8C547]/40 bg-[#E8C547]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#E8C547]"
+            style={isTa ? { fontFamily: "var(--font-tamil)", textTransform: "none" } : undefined}
+          >
+            🌾 {isTa ? "எங்கள் பயணம்" : "Our Journey"}
           </span>
           <h2
             className="mt-5 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl"
-            style={{ fontFamily: "var(--font-yeseva)" }}
+            style={{ fontFamily: isTa ? "var(--font-tamil)" : "var(--font-yeseva)" }}
           >
             <span className="text-[#E8C547]">
               <AnimatedCounter target={JOURNEY.yearsExperience} suffix="+" active={hero.visible} />
             </span>{" "}
-            Years of
-            <br />
-            <em className="not-italic text-white">Traditional Rice Milling</em>
+            {isTa ? (
+              <>
+                ஆண்டுகள் பாரம்பரிய{" "}
+                <em className="not-italic text-white">நெல் அரைப்பு</em>
+              </>
+            ) : (
+              <>
+                Years of
+                <br />
+                <em className="not-italic text-white">Traditional Rice Milling</em>
+              </>
+            )}
           </h2>
           <p
-            className="mt-3 text-lg text-[#E8C547]/90"
-            style={{ fontFamily: "var(--font-tamil)" }}
+            className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base"
+            style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
           >
-            {JOURNEY.yearsExperience} ஆண்டுகள் பாரம்பரிய நெல் அரைப்பு அனுபவம்
-          </p>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
-            Since {JOURNEY.foundedYear}, Kannan Rice Mill has served Vellalur and Madurai
-            with stone-milled, hand-sorted traditional rice — from our family to yours.
-          </p>
-          <p
-            className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/55 sm:text-base"
-            style={{ fontFamily: "var(--font-tamil)" }}
-          >
-            {JOURNEY.foundedYear} முதல், கண்ணன் ரைஸ் மில் வெள்ளலூர் மற்றும் மதுரை
-            மக்களுக்கு கல் அரைத்த, கையால் தேர்ந்தெடுக்கப்பட்ட பாரம்பரிய அரிசி வழங்கி
-            வருகிறது — எங்கள் குடும்பத்திலிருந்து உங்கள் சமையலறைக்கு.
+            {isTa
+              ? `${JOURNEY.foundedYear} முதல், கண்ணன் ரைஸ் மில் வெள்ளலூர் மற்றும் மதுரை மக்களுக்கு கல் அரைத்த, கையால் தேர்ந்தெடுக்கப்பட்ட பாரம்பரிய அரிசி வழங்கி வருகிறது — எங்கள் குடும்பத்திலிருந்து உங்கள் சமையலறைக்கு.`
+              : `Since ${JOURNEY.foundedYear}, Kannan Rice Mill has served Vellalur and Madurai with stone-milled, hand-sorted traditional rice — from our family to yours.`}
           </p>
         </div>
 
@@ -161,14 +180,11 @@ export function JourneySection() {
               >
                 <AnimatedCounter target={stat.value} suffix={stat.suffix} active={hero.visible} />
               </p>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-white/80">
-                {stat.labelEn}
-              </p>
               <p
-                className="mt-0.5 text-[11px] text-white/45"
-                style={{ fontFamily: "var(--font-tamil)" }}
+                className="mt-1 text-xs font-semibold uppercase tracking-wide text-white/80"
+                style={isTa ? { fontFamily: "var(--font-tamil)", textTransform: "none" } : undefined}
               >
-                {stat.labelTa}
+                {t({ en: stat.labelEn, ta: stat.labelTa })}
               </p>
             </div>
           ))}
@@ -186,46 +202,30 @@ export function JourneySection() {
           <div className="space-y-5">
             <h3
               className="text-2xl font-bold"
-              style={{ fontFamily: "var(--font-yeseva)" }}
+              style={{ fontFamily: isTa ? "var(--font-tamil)" : "var(--font-yeseva)" }}
             >
-              Father → Mother → Son — <span className="text-[#E8C547]">Every Grain</span>
+              {isTa ? (
+                <>
+                  தந்தை → தாய் → மகன் —{" "}
+                  <span className="text-[#E8C547]">ஒவ்வொரு தானியமும்</span>
+                </>
+              ) : (
+                <>
+                  Father → Mother → Son —{" "}
+                  <span className="text-[#E8C547]">Every Grain</span>
+                </>
+              )}
             </h3>
             <p
-              className="text-base text-[#E8C547]/90"
-              style={{ fontFamily: "var(--font-tamil)" }}
+              className="text-sm leading-relaxed text-white/70"
+              style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
             >
-              தந்தை → தாய் → மகன் — தலைமுறை பாரம்பரியம்
-            </p>
-            <p className="text-sm leading-relaxed text-white/70">
-              Appa began as a mill worker, then ran leased mills for decades — including the chapter
-              where people called it Kannan Rice Mill. After 25 May 2021, Amma kept his procedures
-              alive. Today the son — after Chennai work experience — strengthens the same brand from
-              Vellalur to kitchens worldwide.
-            </p>
-            <p
-              className="text-sm leading-relaxed text-white/55"
-              style={{ fontFamily: "var(--font-tamil)" }}
-            >
-              அப்பா தொழிலாளியாக தொடங்கி குத்தகை ஆலைகள் நடத்தினார் — கண்ணன் ரைஸ் மில் என்ற பெயர்
-              மக்களிடம் பிரபலமானது. 2021 மே 25க்குப் பிறகு அம்மா அதே முறையைத் தொடர்ந்தார். இன்று
-              மகன் சென்னை அனுபவத்துடன் அதே பிராண்டை வெள்ளலூரிலிருந்து உலக சமையலறைகள் வரை
-              வலுப்படுத்துகிறார்.
+              {isTa
+                ? "அப்பா தொழிலாளியாக தொடங்கி குத்தகை ஆலைகள் நடத்தினார் — கண்ணன் ரைஸ் மில் என்ற பெயர் மக்களிடம் பிரபலமானது. 2021 மே 25க்குப் பிறகு அம்மா அதே முறையைத் தொடர்ந்தார். இன்று மகன் சென்னை அனுபவத்துடன் அதே பிராண்டை வெள்ளலூரிலிருந்து உலக சமையலறைகள் வரை வலுப்படுத்துகிறார்."
+                : "Appa began as a mill worker, then ran leased mills for decades — including the chapter where people called it Kannan Rice Mill. After 25 May 2021, Amma kept his procedures alive. Today the son — after Chennai work experience — strengthens the same brand from Vellalur to kitchens worldwide."}
             </p>
             <ul className="space-y-3">
-              {[
-                {
-                  en: "Father — worker to leases; people knew the name Kannan Rice Mill",
-                  ta: "தந்தை — தொழிலாளியிலிருந்து குத்தகை வரை; கண்ணன் ரைஸ் மில் என்ற பெயர்",
-                },
-                {
-                  en: "Mother — took over after 25 May 2021 and kept father's process",
-                  ta: "தாய் — 2021 மே 25க்குப் பிறகு ஆலையை ஏற்று அப்பா முறையைத் தொடர்ந்தார்",
-                },
-                {
-                  en: "Son — Chennai career, then mill takeover; brand grows stronger",
-                  ta: "மகன் — சென்னை வேலைக்குப் பிறகு ஆலை ஏற்பு; பிராண்ட் வலுப்படுகிறது",
-                },
-              ].map((item, i) => (
+              {storyBullets.map((item, i) => (
                 <li
                   key={i}
                   className={`flex gap-3 text-sm ${story.visible ? "journey-slide-in" : "opacity-0"}`}
@@ -234,15 +234,12 @@ export function JourneySection() {
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#D4A017] text-[10px]">
                     ✓
                   </span>
-                  <div>
-                    <p className="text-white/80">{item.en}</p>
-                    <p
-                      className="mt-0.5 text-xs text-white/45"
-                      style={{ fontFamily: "var(--font-tamil)" }}
-                    >
-                      {item.ta}
-                    </p>
-                  </div>
+                  <p
+                    className="text-white/80"
+                    style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                  >
+                    {t({ en: item.en, ta: item.ta })}
+                  </p>
                 </li>
               ))}
             </ul>
@@ -259,9 +256,18 @@ export function JourneySection() {
           <div className="text-center">
             <h3
               className="text-xl font-bold sm:text-2xl"
-              style={{ fontFamily: "var(--font-yeseva)" }}
+              style={{ fontFamily: isTa ? "var(--font-tamil)" : "var(--font-yeseva)" }}
             >
-              Our Milestones · <span className="text-[#E8C547]">முக்கிய நிகழ்வுகள்</span>
+              {isTa ? (
+                <>
+                  எங்கள் மைல்கற்கள் ·{" "}
+                  <span className="text-[#E8C547]">முக்கிய நிகழ்வுகள்</span>
+                </>
+              ) : (
+                <>
+                  Our Milestones · <span className="text-[#E8C547]">Key Events</span>
+                </>
+              )}
             </h3>
           </div>
           <div className="relative mt-10">
@@ -282,23 +288,24 @@ export function JourneySection() {
                       {m.emoji ? `${m.emoji} ` : ""}
                       {m.year}
                     </span>
-                    <h4 className="mt-2 text-lg font-bold">{m.titleEn}</h4>
-                    <p
-                      className="text-sm text-[#E8C547]/80"
-                      style={{ fontFamily: "var(--font-tamil)" }}
+                    <h4
+                      className="mt-2 text-lg font-bold"
+                      style={{ fontFamily: isTa ? "var(--font-tamil)" : undefined }}
                     >
-                      {m.titleTa}
-                    </p>
-                    <p className="mt-1 text-sm text-white/55">{m.descEn}</p>
+                      {t({ en: m.titleEn, ta: m.titleTa })}
+                    </h4>
                     <p
-                      className="mt-1 text-xs text-white/40"
-                      style={{ fontFamily: "var(--font-tamil)" }}
+                      className="mt-1 text-sm text-white/55"
+                      style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
                     >
-                      {m.descTa}
+                      {t({ en: m.descEn, ta: m.descTa })}
                     </p>
-                    {m.quoteEn && (
-                      <p className="mt-2 text-xs italic text-[#E8C547]/85">
-                        “{m.quoteEn}”
+                    {(m.quoteEn || m.quoteTa) && (
+                      <p
+                        className="mt-2 text-xs italic text-[#E8C547]/85"
+                        style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                      >
+                        “{t({ en: m.quoteEn ?? "", ta: m.quoteTa ?? "" })}”
                       </p>
                     )}
                   </div>
@@ -325,12 +332,17 @@ export function JourneySection() {
         <div className="text-center">
           <h3
             className="text-2xl font-bold"
-            style={{ fontFamily: "var(--font-yeseva)" }}
+            style={{ fontFamily: isTa ? "var(--font-tamil)" : "var(--font-yeseva)" }}
           >
-            From Soil to Your Plate
+            {isTa ? "மண்ணிலிருந்து உங்கள் தட்டு வரை" : "From Soil to Your Plate"}
           </h3>
-          <p className="mt-1 text-sm text-white/50">
-            மண்ணிலிருந்து உங்கள் தட்டு வரை — ஒவ்வொரு அரிசி தானியத்தின் பயணம்
+          <p
+            className="mt-1 text-sm text-white/50"
+            style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+          >
+            {isTa
+              ? "ஒவ்வொரு அரிசி தானியத்தின் பயணம்"
+              : "The journey of every grain of rice"}
           </p>
         </div>
 
@@ -344,7 +356,7 @@ export function JourneySection() {
               <div className="relative aspect-[16/10] overflow-hidden">
                 <Image
                   src={step.image}
-                  alt={step.titleEn}
+                  alt={t({ en: step.titleEn, ta: step.titleTa })}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-110"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -356,19 +368,17 @@ export function JourneySection() {
                 <span className="absolute right-3 top-3 text-2xl drop-shadow-lg">{step.icon}</span>
               </div>
               <div className="p-4">
-                <h4 className="font-bold text-white">{step.titleEn}</h4>
-                <p
-                  className="text-sm text-[#E8C547]/90"
-                  style={{ fontFamily: "var(--font-tamil)" }}
+                <h4
+                  className="font-bold text-white"
+                  style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
                 >
-                  {step.titleTa}
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-white/60">{step.descEn}</p>
+                  {t({ en: step.titleEn, ta: step.titleTa })}
+                </h4>
                 <p
-                  className="mt-1 text-[11px] leading-relaxed text-white/40"
-                  style={{ fontFamily: "var(--font-tamil)" }}
+                  className="mt-2 text-xs leading-relaxed text-white/60"
+                  style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
                 >
-                  {step.descTa}
+                  {t({ en: step.descEn, ta: step.descTa })}
                 </p>
               </div>
             </article>
@@ -379,7 +389,11 @@ export function JourneySection() {
         <div className="journey-video-strip relative mt-14 overflow-hidden rounded-2xl border border-white/10">
           <Image
             src={IMAGES.journey.pureRiceTrust}
-            alt="Pure rice from paddy fields to your bowl — Kannan Rice Mill, Vellalur"
+            alt={
+              isTa
+                ? "வயல்களிலிருந்து உங்கள் கிண்ணம் வரை தூய அரிசி — கண்ணன் ரைஸ் மில், வெள்ளலூர்"
+                : "Pure rice from paddy fields to your bowl — Kannan Rice Mill, Vellalur"
+            }
             width={1920}
             height={640}
             className="h-48 w-full object-cover sm:h-64"
@@ -389,15 +403,25 @@ export function JourneySection() {
             <div className="text-center px-4">
               <p
                 className="text-xl font-bold sm:text-2xl"
-                style={{ fontFamily: "var(--font-yeseva)" }}
+                style={{ fontFamily: isTa ? "var(--font-tamil)" : "var(--font-yeseva)" }}
               >
-                Pure Rice. Pure Trust. · <span className="text-[#E8C547]">தூய அரிசி. தூய நம்பிக்கை.</span>
+                {isTa ? (
+                  <>
+                    <span className="text-[#E8C547]">தூய அரிசி. தூய நம்பிக்கை.</span>
+                  </>
+                ) : (
+                  <>
+                    Pure Rice. Pure Trust.
+                  </>
+                )}
               </p>
               <p
                 className="mt-2 text-sm text-white/70"
-                style={{ fontFamily: "var(--font-tamil)" }}
+                style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
               >
-                {JOURNEY.yearsExperience} ஆண்டுகள் — மேலூரின் நம்பிக்கைக்குரிய நெல் ஆலை
+                {isTa
+                  ? `${JOURNEY.yearsExperience} ஆண்டுகள் — மேலூரின் நம்பிக்கைக்குரிய நெல் ஆலை`
+                  : `${JOURNEY.yearsExperience} years — Melur's trusted rice mill`}
               </p>
             </div>
           </div>

@@ -10,6 +10,7 @@ import { formatINR, calcDiscountPercent } from "@/lib/format";
 import { PRODUCT_DESC_TA } from "@/lib/ui-copy";
 import { ProductImage } from "@/components/ProductImage";
 import { DELIVERY } from "@/lib/mill-config";
+import { useLanguage } from "@/context/LanguageContext";
 
 const badgeColors: Record<string, string> = {
   popular: "bg-[#D4A017]",
@@ -25,6 +26,7 @@ export default function ProductDetailPage({
   const { slug } = use(params);
   const product = getProductBySlug(slug);
   const { addItem } = useCart();
+  const { isTa } = useLanguage();
 
   const [selectedVariantId, setSelectedVariantId] = useState(
     product?.variants.find((v) => v.inStock)?.id ?? product?.variants[0]?.id
@@ -106,35 +108,31 @@ export default function ProductDetailPage({
 
         <div>
           <p className="text-sm font-medium text-[#D4A017]">{product.category}</p>
-          <h1 className="mt-1 text-3xl font-bold text-[#3D3428]" style={{ fontFamily: "var(--font-yeseva)" }}>
-            {product.name}
+          <h1
+            className="mt-1 text-3xl font-bold text-[#3D3428]"
+            style={{ fontFamily: isTa ? "var(--font-tamil)" : "var(--font-yeseva)" }}
+          >
+            {isTa ? product.tamil || product.name : product.name}
           </h1>
-          {product.tamil && (
-            <p className="mt-1 text-lg text-stone-600" style={{ fontFamily: "var(--font-tamil)" }}>
-              {product.tamil}
-            </p>
-          )}
 
           <div className="mt-6 flex items-end gap-3">
             <span className="text-3xl font-extrabold text-stone-900">{formatINR(variant.price)}</span>
             <span className="text-sm text-stone-400">/ {variant.label}</span>
             {discount > 0 && (
               <span className="rounded bg-[#E8F5EE] px-2 py-0.5 text-sm font-bold text-[#2F6B3A]">
-                {discount}% off
+                {discount}% {isTa ? "தள்ளுபடி" : "off"}
               </span>
             )}
           </div>
 
-          <p className="mt-4 leading-relaxed text-stone-600">{product.description}</p>
-          {PRODUCT_DESC_TA[product.slug] && (
-            <p
-              lang="ta"
-              className="mt-2 leading-relaxed text-stone-500"
-              style={{ fontFamily: "var(--font-tamil)" }}
-            >
-              {PRODUCT_DESC_TA[product.slug]}
-            </p>
-          )}
+          <p
+            className="mt-4 leading-relaxed text-stone-600"
+            style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+          >
+            {isTa && PRODUCT_DESC_TA[product.slug]
+              ? PRODUCT_DESC_TA[product.slug]
+              : product.description}
+          </p>
 
           <div className="mt-6">
             <p className="text-sm font-semibold text-stone-700">Select Pack Size</p>
