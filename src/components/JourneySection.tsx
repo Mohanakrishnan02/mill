@@ -198,7 +198,7 @@ export function JourneySection() {
             </p>
             <p className="text-sm leading-relaxed text-white/70">
               Appa began as a mill worker, then ran leased mills for decades — including the chapter
-              where people called it Kannan Rice Mill. After 10 May 2021, Amma kept his procedures
+              where people called it Kannan Rice Mill. After 25 May 2021, Amma kept his procedures
               alive. Today the son — after Chennai work experience — strengthens the same brand from
               Vellalur to kitchens worldwide.
             </p>
@@ -207,7 +207,7 @@ export function JourneySection() {
               style={{ fontFamily: "var(--font-tamil)" }}
             >
               அப்பா தொழிலாளியாக தொடங்கி குத்தகை ஆலைகள் நடத்தினார் — கண்ணன் ரைஸ் மில் என்ற பெயர்
-              மக்களிடம் பிரபலமானது. 2021 மே 10க்குப் பிறகு அம்மா அதே முறையைத் தொடர்ந்தார். இன்று
+              மக்களிடம் பிரபலமானது. 2021 மே 25க்குப் பிறகு அம்மா அதே முறையைத் தொடர்ந்தார். இன்று
               மகன் சென்னை அனுபவத்துடன் அதே பிராண்டை வெள்ளலூரிலிருந்து உலக சமையலறைகள் வரை
               வலுப்படுத்துகிறார்.
             </p>
@@ -218,8 +218,8 @@ export function JourneySection() {
                   ta: "தந்தை — தொழிலாளியிலிருந்து குத்தகை வரை; கண்ணன் ரைஸ் மில் என்ற பெயர்",
                 },
                 {
-                  en: "Mother — took over after 10 May 2021 and kept father's process",
-                  ta: "தாய் — 2021 மே 10க்குப் பிறகு ஆலையை ஏற்று அப்பா முறையைத் தொடர்ந்தார்",
+                  en: "Mother — took over after 25 May 2021 and kept father's process",
+                  ta: "தாய் — 2021 மே 25க்குப் பிறகு ஆலையை ஏற்று அப்பா முறையைத் தொடர்ந்தார்",
                 },
                 {
                   en: "Son — Chennai career, then mill takeover; brand grows stronger",

@@ -48,9 +48,9 @@ export const familyGenerations = [
     titleEn: "Mother — carried the mill forward",
     titleTa: "தாய் — ஆலையை தொடர்ந்து காத்தார்",
     descEn:
-      "After Appa passed on 10 May 2021 (during the corona years), Amma took over the rice mill and followed the same procedures her husband lived by — so customers never felt the standard break.",
+      "After Appa passed on 25 May 2021 (during the corona years), Amma took over the rice mill and followed the same procedures her husband lived by — so customers never felt the standard break.",
     descTa:
-      "2021 மே 10 அன்று (கொரோனா காலத்தில்) அப்பா மறைந்த பிறகு, அம்மா ஆலையை ஏற்று, கணவர் பின்பற்றிய அதே முறைகளைத் தொடர்ந்தார் — வாடிக்கையாளர்களுக்கு தரம் மாறாமல் இருந்தது.",
+      "2021 மே 25 அன்று (கொரோனா காலத்தில்) அப்பா மறைந்த பிறகு, அம்மா ஆலையை ஏற்று, கணவர் பின்பற்றிய அதே முறைகளைத் தொடர்ந்தார் — வாடிக்கையாளர்களுக்கு தரம் மாறாமல் இருந்தது.",
     quoteEn: "His process stays. The kitchen must still trust every bag.",
     quoteTa: "அவர் முறை தொடர்கிறது. ஒவ்வொரு பையையும் சமையலறை நம்ப வேண்டும்.",
   },
@@ -197,12 +197,12 @@ export const journeyMilestones: JourneyMilestone[] = [
   {
     year: "2021",
     emoji: "🕊️",
-    titleEn: "10 May 2021 — Mother holds the mill",
-    titleTa: "10 மே 2021 — தாய் ஆலையை ஏற்றார்",
+    titleEn: "25 May 2021 — Mother holds the mill",
+    titleTa: "25 மே 2021 — தாய் ஆலையை ஏற்றார்",
     descEn:
-      "In the corona period, on 10 May 2021, Appa passed away. Amma took over the rice mill and continued the same procedures he followed — so the family's promise to customers stayed unbroken.",
+      "In the corona period, on 25 May 2021, Appa passed away. Amma took over the rice mill and continued the same procedures he followed — so the family's promise to customers stayed unbroken.",
     descTa:
-      "கொரோனா காலத்தில், 2021 மே 10 அன்று அப்பா மறைந்தார். அம்மா ஆலையை ஏற்று அவர் பின்பற்றிய அதே முறைகளைத் தொடர்ந்தார் — வாடிக்கையாளர்களுக்கான குடும்ப வாக்குறுதி உடைக்கப்படவில்லை.",
+      "கொரோனா காலத்தில், 2021 மே 25 அன்று அப்பா மறைந்தார். அம்மா ஆலையை ஏற்று அவர் பின்பற்றிய அதே முறைகளைத் தொடர்ந்தார் — வாடிக்கையாளர்களுக்கான குடும்ப வாக்குறுதி உடைக்கப்படவில்லை.",
     quoteEn: "Grief at home. Duty at the mill.",
     quoteTa: "வீட்டில் துக்கம். ஆலையில் கடமை.",
   },

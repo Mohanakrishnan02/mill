@@ -101,8 +101,8 @@ export function StorySection() {
             style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
           >
             {isTa
-              ? "தொழிலாளியாக தொடங்கிய அப்பா — குத்தகை ஆலைகள் — கண்ணன் ரைஸ் மில் என்ற பெயர் — மகனின் கல்விக்கான இடம்பெயர்வுகள் — 2021 மே 10 அன்று அப்பா மறைவுக்குப் பிறகு அம்மா தொடர்ச்சி — பிறகு மகன் சென்னை அனுபவத்துடன் ஆலையை ஏற்று வளர்த்தல். இதுவே எங்கள் கதை."
-              : "From Appa as a mill worker, through leased mills where neighbours learned the name Kannan Rice Mill, through moves for his son's education, through Amma holding the mill after 10 May 2021, to the son returning from a Chennai career — this is our real story."}
+              ? "தொழிலாளியாக தொடங்கிய அப்பா — குத்தகை ஆலைகள் — கண்ணன் ரைஸ் மில் என்ற பெயர் — மகனின் கல்விக்கான இடம்பெயர்வுகள் — 2021 மே 25 அன்று அப்பா மறைவுக்குப் பிறகு அம்மா தொடர்ச்சி — பிறகு மகன் சென்னை அனுபவத்துடன் ஆலையை ஏற்று வளர்த்தல். இதுவே எங்கள் கதை."
+              : "From Appa as a mill worker, through leased mills where neighbours learned the name Kannan Rice Mill, through moves for his son's education, through Amma holding the mill after 25 May 2021, to the son returning from a Chennai career — this is our real story."}
           </p>
           <p
             className="mt-2 text-sm leading-relaxed text-white/45"
