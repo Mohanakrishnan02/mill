@@ -16,11 +16,10 @@ type NavItem =
   | { type: "page"; href: string; label: string }
   | { type: "section"; sectionId: string; href: string; label: string };
 
+/** Keep header lean — 4 primary destinations */
 const navItems: NavItem[] = [
   { type: "page", href: "/", label: "Home" },
-  { type: "section", sectionId: "story", href: "/#story", label: "Our Story" },
-  { type: "section", sectionId: "brands", href: "/#brands", label: "Brands" },
-  { type: "section", sectionId: "quality", href: "/#quality", label: "Quality" },
+  { type: "section", sectionId: "story", href: "/#story", label: "Story" },
   { type: "page", href: "/products", label: "Shop" },
   { type: "section", sectionId: "contact", href: "/#contact", label: "Contact" },
 ];
@@ -34,11 +33,8 @@ function NavLinks({
 }) {
   const pathname = usePathname();
   const story = useActiveSection("story");
-  const brands = useActiveSection("brands");
-  const quality = useActiveSection("quality");
   const contact = useActiveSection("contact");
-  const sectionActive =
-    story.active || brands.active || quality.active || contact.active;
+  const sectionActive = story.active || contact.active;
 
   const isActive = (item: NavItem) => {
     if (item.type === "page") {
@@ -46,8 +42,6 @@ function NavLinks({
       return pathname === item.href || pathname.startsWith(`${item.href}/`);
     }
     if (item.sectionId === "story") return story.active;
-    if (item.sectionId === "brands") return brands.active;
-    if (item.sectionId === "quality") return quality.active;
     return contact.active;
   };
 

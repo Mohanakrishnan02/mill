@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Home, ShoppingBag, Phone, MapPin, Store } from "lucide-react";
+import { Home, ShoppingBag, Phone, Store } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { MILL } from "@/lib/mill-config";
-import { scrollToHome, scrollToSection } from "@/hooks/useActiveSection";
+import { scrollToHome } from "@/hooks/useActiveSection";
 
+/** Mobile: 4 clear actions only */
 export function BottomNav() {
   const pathname = usePathname();
   const [hash, setHash] = useState("");
@@ -25,7 +26,6 @@ export function BottomNav() {
     { href: "/products", icon: Store, label: "Shop" },
     { action: "cart" as const, icon: ShoppingBag, label: "Cart" },
     { href: `tel:${MILL.phone}`, icon: Phone, label: "Call" },
-    { href: "/#contact", icon: MapPin, label: "Contact", sectionId: "contact" as const },
   ];
 
   return (
@@ -52,12 +52,9 @@ export function BottomNav() {
         }
 
         const isHome = item.href === "/";
-        const isContact = "sectionId" in item && item.sectionId === "contact";
         const active = isHome
           ? pathname === "/" && !hash
-          : isContact
-            ? pathname === "/" && hash === "#contact"
-            : pathname === item.href;
+          : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
         return (
           <Link
@@ -67,14 +64,11 @@ export function BottomNav() {
               if (isHome && pathname === "/") {
                 e.preventDefault();
                 scrollToHome();
-                return;
-              }
-              if (isContact && pathname === "/") {
-                e.preventDefault();
-                scrollToSection("contact");
               }
             }}
-            className={`flex flex-1 flex-col items-center gap-0.5 py-2 ${active ? "text-[#2F6B3A]" : "text-stone-500"}`}
+            className={`flex flex-1 flex-col items-center gap-0.5 py-2 ${
+              active ? "text-[#2F6B3A]" : "text-stone-500"
+            }`}
           >
             <Icon className="h-5 w-5" />
             <span className="text-[10px] font-semibold">{item.label}</span>

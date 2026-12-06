@@ -79,12 +79,7 @@ export function Footer() {
             </li>
             <li>
               <Link href="/#story" className="hover:text-[#E8C547]">
-                Our Story
-              </Link>
-            </li>
-            <li>
-              <Link href="/#brands" className="hover:text-[#E8C547]">
-                Brands
+                Story
               </Link>
             </li>
             <li>
@@ -93,19 +88,14 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/cart" className="hover:text-[#E8C547]">
-                Cart
-              </Link>
-            </li>
-            <li>
-              <Link href="/checkout" className="hover:text-[#E8C547]">
-                Checkout
+              <Link href="/#contact" className="hover:text-[#E8C547]">
+                Contact
               </Link>
             </li>
             <li>
               <Link
                 href="/track-order"
-                className="inline-flex items-center gap-1.5 font-semibold text-[#2F6B3A] hover:text-[#E8C547]"
+                className="inline-flex items-center gap-1.5 font-semibold text-[#E8C547] hover:underline"
               >
                 <Truck className="h-3.5 w-3.5" />
                 Track Order

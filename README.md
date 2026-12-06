@@ -26,4 +26,4 @@ curl -X POST http://localhost:3000/api/admin/seed
 Deploy `firestore.rules` to your Firebase project before production writes.
 
 ## Hosting note
-Vercel is disconnected on purpose. Use GitHub as the source of truth; deploy later to any host you choose.
+Vercel is disconnected on purpose. Use GitHub as the source of truth; deploy later to any host / custom domain you choose. Keep the site lean (4-item header), story-led (father → son), and worldwide gift-shipping ready for a popular launch.

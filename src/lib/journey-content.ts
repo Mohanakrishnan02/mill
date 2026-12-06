@@ -87,39 +87,41 @@ export const journeySteps: JourneyStep[] = [
 export const journeyMilestones: JourneyMilestone[] = [
   {
     year: "2003",
-    titleEn: "Mill Founded",
-    titleTa: "ஆலை தொடக்கம்",
+    titleEn: "Father starts the mill",
+    titleTa: "தந்தை ஆலை தொடக்கம்",
     descEn:
-      "Kannan Rice Mill (then Kannan Rice Mill) started on Sivagangai Main Road, Vellalur.",
-    descTa: "கண்ணன் ரைஸ் மில் — வெள்ளலூர் சிவகங்கை மெயின் ரோட்டில் தொடங்கியது.",
+      "Kannan Rice Mill began on Sivagangai Main Road, Vellalur — stone milling, honest packs, family trust.",
+    descTa: "கண்ணன் ரைஸ் மில் — வெள்ளலூர் சிவகங்கை மெயின் ரோட்டில் தந்தை தொடங்கினார்.",
   },
   {
     year: "2010",
-    titleEn: "Growing Trust",
+    titleEn: "Growing family trust",
     titleTa: "வளர்ந்த நம்பிக்கை",
-    descEn: "Families across Vellalur, Vellalur Taluk and Madurai began choosing us for daily rice.",
-    descTa: "வெள்ளலூர், மேலூர் வட்டம், மதுரை குடும்பங்கள் தினசரி அரிசிக்கு எங்களை நம்பத் தொடங்கின.",
+    descEn:
+      "Homes across Vellalur and Madurai chose us for daily rice — same taste, bag after bag.",
+    descTa: "வெள்ளலூர், மதுரை குடும்பங்கள் தினசரி அரிசிக்கு எங்களை நம்பத் தொடங்கின.",
   },
   {
     year: "2018",
-    titleEn: "Everyday varieties",
-    titleTa: "தினசரி அரிசி",
-    descEn: "Expanded to JGL, Akshaya, Ponni Boiled, RNR 15048 and more everyday rice.",
-    descTa: "ஜே.ஜி.எல், அக்ஷயா, பொன்னி புழுங்கல், ஆர்.என்.ஆர் 15048 உள்ளிட்ட அரிசி வகைகள்.",
+    titleEn: "Son carries the craft",
+    titleTa: "மகன் தொடரும் பாரம்பரியம்",
+    descEn:
+      "The next generation continues the father's process while expanding JGL, Akshaya, Ponni, RNR & Samba varieties.",
+    descTa: "மகன் தலைமுறை — தந்தை முறையுடன் ஜே.ஜி.எல், அக்ஷயா, பொன்னி, சம்பா வகைகள்.",
   },
   {
     year: "Today",
-    titleEn: "8 varieties · Online mill",
-    titleTa: "8 வகை · ஆன்லைன்",
+    titleEn: "8 varieties · Ship worldwide",
+    titleTa: "8 வகை · உலகம் முழுவதும்",
     descEn:
-      "Premium Samba to daily Ponni — order for home or send to family in Dubai, Singapore, Chennai & worldwide.",
-    descTa: "சம்பா முதல் பொன்னி வரை — வீட்டிற்கும் வெளிநாட்டு உறவினர்களுக்கும் அனுப்ப ஆன்லைன் ஆர்டர்.",
+      "Order for your kitchen or send gift packs to family in Dubai, Singapore, Chennai & worldwide.",
+    descTa: "வீட்டிற்கும் வெளிநாட்டு உறவினர்களுக்கும் — ஆன்லைன் ஆர்டர் & அனுப்புதல்.",
   },
 ];
 
 export const journeyStats = [
   { value: 23, suffix: "+", labelEn: "Years of trust", labelTa: "ஆண்டுகள் நம்பிக்கை" },
+  { value: 20, suffix: "+", labelEn: "Father's years at mill", labelTa: "தந்தை ஆண்டுகள்" },
   { value: 8, suffix: "", labelEn: "Rice varieties", labelTa: "அரிசி வகைகள்" },
   { value: 100, suffix: "%", labelEn: "Traditional process", labelTa: "பாரம்பரிய முறை" },
-  { value: 5, suffix: " km", labelEn: "Free delivery zone", labelTa: "இலவச டெலிவரி" },
 ] as const;

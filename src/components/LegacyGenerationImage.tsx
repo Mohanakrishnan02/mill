@@ -17,7 +17,16 @@ export function LegacyGenerationImage() {
 
       <div className="border-t border-white/10 bg-[#0a1a08]/90 px-4 py-3 text-center">
         <p className="text-xs font-bold uppercase tracking-widest text-[#E8C547]">
-          Father → Son · 20 Years of Trust
+          👨 Father → 👦 Son · 20 Years of Trust
+        </p>
+        <p className="mt-1 flex items-center justify-center gap-2 text-lg" aria-hidden>
+          <span className="legacy-gen-arrow">🌾</span>
+          <span className="legacy-gen-arrow" style={{ animationDelay: "0.3s" }}>
+            →
+          </span>
+          <span className="legacy-gen-arrow" style={{ animationDelay: "0.6s" }}>
+            🍚
+          </span>
         </p>
         <p className="text-[11px] text-white/50" style={{ fontFamily: "var(--font-tamil)" }}>
           தந்தையிடமிருந்து மகன் வரை — அதே பாரம்பரிய அரைப்பு முறை
