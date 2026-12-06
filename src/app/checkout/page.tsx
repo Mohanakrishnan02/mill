@@ -163,6 +163,17 @@ export default function CheckoutPage() {
     setError("");
     setOtpHint("");
     try {
+      // 1) Free path first — Firebase Phone Auth (no paid SMS key)
+      const fb = await sendFirebasePhoneOtp(address.phone);
+      if (fb.ok) {
+        setOtpChannel("firebase");
+        setOtpSent(true);
+        setOtpHint("Free OTP sent by SMS (Firebase) · check your phone");
+        setShowOtpModal(true);
+        return;
+      }
+
+      // 2) Free WhatsApp OTP (Green API) or optional SMS from server
       const res = await fetch("/api/otp/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -173,29 +184,20 @@ export default function CheckoutPage() {
       if (res.ok && data.success) {
         setOtpChannel("sms");
         setOtpSent(true);
-        setOtpHint(`SMS sent via ${data.provider || "SMS"} · valid 5 minutes`);
+        setOtpHint(
+          data.channel === "whatsapp"
+            ? "Free OTP sent on WhatsApp · valid 5 minutes"
+            : `OTP sent by SMS · valid 5 minutes`
+        );
         setShowOtpModal(true);
         return;
       }
 
-      // Fallback: Firebase Phone Auth (real SMS when enabled in Firebase Console)
-      if (data.firebaseFallback || data.code === "SMS_NOT_CONFIGURED") {
-        const fb = await sendFirebasePhoneOtp(address.phone);
-        if (!fb.ok) {
-          setError(
-            fb.error ||
-              "Could not send OTP. Add FAST2SMS_API_KEY in .env.local, or enable Firebase Phone Authentication."
-          );
-          return;
-        }
-        setOtpChannel("firebase");
-        setOtpSent(true);
-        setOtpHint("OTP sent by SMS to your phone · valid a few minutes");
-        setShowOtpModal(true);
-        return;
-      }
-
-      setError(data.error || "Failed to send OTP");
+      setError(
+        fb.error ||
+          data.error ||
+          "Could not send OTP. Enable Firebase Phone Auth (free) or add free Green API WhatsApp keys."
+      );
     } catch {
       setError("Failed to send OTP. Check your connection and try again.");
     } finally {

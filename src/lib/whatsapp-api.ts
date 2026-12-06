@@ -307,6 +307,22 @@ export function isWhatsAppAutoSendConfigured(): boolean {
   );
 }
 
+export function isGreenApiConfigured(): boolean {
+  return Boolean(process.env.GREEN_API_INSTANCE_ID?.trim() && process.env.GREEN_API_TOKEN?.trim());
+}
+
+/** Free OTP delivery via mill WhatsApp (Green API — free/dev instance) */
+export async function sendOtpViaWhatsApp(phone10: string, code: string): Promise<SendResult> {
+  const text =
+    `*${MILL.fullName}*\n` +
+    `Your login OTP is *${code}*\n` +
+    `Valid for 5 minutes. Do not share this code.`;
+
+  const ok = await sendViaGreenApi(`91${phone10}`, text);
+  if (ok) return { sent: true, viaApi: true, method: "green-api" };
+  return { sent: false, viaApi: false, error: "WhatsApp OTP send failed" };
+}
+
 /** Send customer confirmation + mill alert in parallel on every order */
 export async function sendBothOrderNotifications(
   payload: OrderNotifyPayload,
