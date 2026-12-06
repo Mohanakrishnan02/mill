@@ -33,7 +33,7 @@ type NavItem =
 const navItems: NavItem[] = [
   { type: "page", href: "/", label: UI.nav.home.en, labelTa: UI.nav.home.ta },
   { type: "section", sectionId: "story", href: "/#story", label: UI.nav.story.en, labelTa: UI.nav.story.ta },
-  { type: "page", href: "/products", label: UI.nav.shop.en, labelTa: UI.nav.shop.ta },
+  { type: "section", sectionId: "brands", href: "/#brands", label: UI.nav.shop.en, labelTa: UI.nav.shop.ta },
   {
     type: "section",
     sectionId: "contact",
@@ -51,15 +51,17 @@ function NavLinks({
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
+  const brands = useActiveSection("brands");
   const story = useActiveSection("story");
   const contact = useActiveSection("contact");
-  const sectionActive = story.active || contact.active;
+  const sectionActive = brands.active || story.active || contact.active;
 
   const isActive = (item: NavItem) => {
     if (item.type === "page") {
       if (item.href === "/") return pathname === "/" && !sectionActive;
       return pathname === item.href || pathname.startsWith(`${item.href}/`);
     }
+    if (item.sectionId === "brands") return brands.active;
     if (item.sectionId === "story") return story.active;
     return contact.active;
   };

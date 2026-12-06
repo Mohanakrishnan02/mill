@@ -3,6 +3,7 @@
 import { MILL } from "@/lib/mill-config";
 import { UI } from "@/lib/ui-copy";
 import { useLanguage } from "@/context/LanguageContext";
+import Link from "next/link";
 
 export function ContactSection() {
   const { t, isTa } = useLanguage();
@@ -40,6 +41,12 @@ export function ContactSection() {
           >
             {t(UI.contact.body)}
           </p>
+          <p
+            className="mt-2 text-sm text-[#2F6B3A]"
+            style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+          >
+            {t(UI.contact.shipNote)}
+          </p>
         </div>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
@@ -71,38 +78,38 @@ export function ContactSection() {
           ))}
         </div>
 
-        <div className="mt-8 rounded-3xl border border-stone-200 bg-[#14261C] p-7 text-white">
-          <h3
-            className="text-lg text-[#E8C547]"
-            style={{ fontFamily: isTa ? "var(--font-tamil)" : "var(--font-yeseva)" }}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/products"
+            className="rounded-full bg-[#D4A017] px-6 py-3 text-sm font-bold text-[#14261C]"
+            style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
           >
-            {isTa ? "தயாரிப்பு & பேக்கிங்" : "Manufactured & packed by"}
-          </h3>
-          <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-white">
-            {MILL.fullName}
-          </p>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/70">
-            {MILL.address}, {MILL.city}, {MILL.state} – {MILL.pincode}
-          </p>
-          <p className="mt-2 text-sm text-white/60">{MILL.hours}</p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <a
-              href={MILL.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-[#D4A017] px-5 py-2.5 text-sm font-bold text-[#14261C]"
-              style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
-            >
-              {isTa ? "வழிகாட்டி" : "Get directions"}
-            </a>
-            <a
-              href={`mailto:${MILL.email}`}
-              className="rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold text-white"
-            >
-              {MILL.email}
-            </a>
-          </div>
+            {isTa ? "அரிசி வாங்க" : "Shop rice"}
+          </Link>
+          <a
+            href={`https://wa.me/${MILL.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border border-[#2F6B3A] px-6 py-3 text-sm font-semibold text-[#2F6B3A]"
+          >
+            WhatsApp
+          </a>
+          <a
+            href={MILL.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border border-stone-300 px-6 py-3 text-sm font-semibold text-stone-700"
+            style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+          >
+            {isTa ? "வழிகாட்டி" : "Directions"}
+          </a>
         </div>
+
+        <p className="mt-8 text-center text-sm text-stone-500">
+          {MILL.fullName} · {MILL.address}, {MILL.city} – {MILL.pincode}
+          <br />
+          {MILL.hours}
+        </p>
       </div>
     </section>
   );

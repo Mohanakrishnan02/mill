@@ -90,11 +90,8 @@ export function BrandsGrid() {
                   >
                     {isTa ? p.tamil || p.name : p.name}
                   </h3>
-                  <p className="mt-2 text-sm italic text-stone-600">&ldquo;{tagline}&rdquo;</p>
-                  <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-stone-500">
-                    {p.description}
-                  </p>
-                  <p className="mt-4 text-sm font-bold text-[#1E4D2B]">
+                  <p className="mt-1 text-xs text-stone-500 line-clamp-1">{tagline}</p>
+                  <p className="mt-3 text-sm font-bold text-[#1E4D2B]">
                     {isTa ? "முதல்" : "From"} {formatINR(from)}
                     <span className="ml-1 font-medium text-stone-400">· 1–25 kg</span>
                   </p>

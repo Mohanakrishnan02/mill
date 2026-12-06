@@ -30,40 +30,46 @@ export type JourneyMilestone = {
   emoji?: string;
 };
 
-/** True family journey of Kannan Rice Mill — worker → leases → mother → son */
+/** Compact family lines for homepage trust — full history kept in milestones if needed */
 export const familyGenerations = [
   {
     emoji: "👨‍🌾",
-    titleEn: "Father — from worker to mill keeper",
-    titleTa: "தந்தை — தொழிலாளியிலிருந்து ஆலை காவலர் வரை",
+    titleEn: "Father",
+    titleTa: "தந்தை",
+    shortEn: "Started as a mill worker, then ran leased mills — people came to know Kannan Rice Mill.",
+    shortTa: "ஆலை தொழிலாளியாக தொடங்கி குத்தகை ஆலைகள் நடத்தினார் — கண்ணன் ரைஸ் மில் என்ற பெயர் பிரபலமானது.",
     descEn:
-      "He began as a rice-mill worker, later took mills on lease — first for about 7–8 years, then another lease where people came to know the name Kannan Rice Mill for nearly 8 years. Moves for his son's education took the family through more mills (about 1 year, then 2 years, then 5+ years) until the present chapter.",
+      "He began as a rice-mill worker, later took mills on lease — first for about 7–8 years, then another lease where people came to know the name Kannan Rice Mill for nearly 8 years.",
     descTa:
-      "நெல் ஆலையில் தொழிலாளியாக தொடங்கி, பின்னர் குத்தகையில் ஆலை நடத்தினார் — முதலில் சுமார் 7–8 ஆண்டுகள்; பிறகு மற்றொரு குத்தகையில் கண்ணன் ரைஸ் மில் என்ற பெயர் மக்களிடம் பிரபலமானது (~8 ஆண்டுகள்). மகனின் படிப்பிற்காக இடம்பெயர்ந்து மேலும் ஆலைகளில் (1 ஆண்டு, 2 ஆண்டு, 5+ ஆண்டு) பணியாற்றினார்.",
-    quoteEn: "Honest weight. No shortcuts. Every bag like the last.",
-    quoteTa: "நேர்மையான எடை. குறுக்கு வழி இல்லை. ஒவ்வொரு பையும் முந்தையதைப் போல.",
+      "நெல் ஆலையில் தொழிலாளியாக தொடங்கி, பின்னர் குத்தகையில் ஆலை நடத்தினார் — கண்ணன் ரைஸ் மில் என்ற பெயர் மக்களிடம் பிரபலமானது.",
+    quoteEn: "Honest weight. No shortcuts.",
+    quoteTa: "நேர்மையான எடை. குறுக்கு வழி இல்லை.",
   },
   {
     emoji: "👩‍🌾",
-    titleEn: "Mother — carried the mill forward",
-    titleTa: "தாய் — ஆலையை தொடர்ந்து காத்தார்",
+    titleEn: "Mother",
+    titleTa: "தாய்",
+    shortEn: "After 25 May 2021, Amma took over and kept Appa's exact milling process.",
+    shortTa: "2021 மே 25க்குப் பிறகு அம்மா ஆலையை ஏற்று அப்பாவின் அதே முறையைத் தொடர்ந்தார்.",
     descEn:
-      "After Appa passed on 25 May 2021 (during the corona years), Amma took over the rice mill and followed the same procedures her husband lived by — so customers never felt the standard break.",
+      "After Appa passed on 25 May 2021, Amma took over the rice mill and followed the same procedures her husband lived by.",
     descTa:
-      "2021 மே 25 அன்று (கொரோனா காலத்தில்) அப்பா மறைந்த பிறகு, அம்மா ஆலையை ஏற்று, கணவர் பின்பற்றிய அதே முறைகளைத் தொடர்ந்தார் — வாடிக்கையாளர்களுக்கு தரம் மாறாமல் இருந்தது.",
-    quoteEn: "His process stays. The kitchen must still trust every bag.",
-    quoteTa: "அவர் முறை தொடர்கிறது. ஒவ்வொரு பையையும் சமையலறை நம்ப வேண்டும்.",
+      "2021 மே 25 அன்று அப்பா மறைந்த பிறகு, அம்மா ஆலையை ஏற்று அதே முறைகளைத் தொடர்ந்தார்.",
+    quoteEn: "His process stays.",
+    quoteTa: "அவர் முறை தொடர்கிறது.",
   },
   {
     emoji: "👨‍💼",
-    titleEn: "Son — from Chennai career to Kannan Rice Mill",
-    titleTa: "மகன் — சென்னை வேலையிலிருந்து கண்ணன் ரைஸ் மில் வரை",
+    titleEn: "Son",
+    titleTa: "மகன்",
+    shortEn: "After work experience in Chennai, he returned to grow the Kannan Rice Mill brand.",
+    shortTa: "சென்னை அனுபவத்திற்குப் பிறகு திரும்பி கண்ணன் ரைஸ் மில் பிராண்டை வளர்த்தார்.",
     descEn:
-      "After graduating and working as an employee in Chennai, he gained experience, then chose the family craft — taking over the mill and strengthening the Kannan Rice Mill name for homes near Vellalur and families across the world.",
+      "After graduating and working in Chennai, he took over the mill and strengthened the Kannan Rice Mill name.",
     descTa:
-      "பட்டம் பெற்று சென்னையில் பணியாற்றிய பிறகு, அனுபவம் பெற்று குடும்பத் தொழிலுக்குத் திரும்பினார் — ஆலையை ஏற்று கண்ணன் ரைஸ் மில் பெயரை வெள்ளலூர் அருகேயும் உலகெங்கும் உள்ள குடும்பங்களுக்கும் வலுப்படுத்தினார்.",
-    quoteEn: "We don't change the grain's honesty — we only grow the reach.",
-    quoteTa: "தானியத்தின் நேர்மையை மாற்ற மாட்டோம் — அடைவை மட்டும் வளர்ப்போம்.",
+      "பட்டம் பெற்று சென்னையில் பணியாற்றிய பிறகு ஆலையை ஏற்று கண்ணன் ரைஸ் மில் பெயரை வலுப்படுத்தினார்.",
+    quoteEn: "Same honesty. Wider reach.",
+    quoteTa: "அதே நேர்மை. விரிந்த அடைவு.",
   },
 ] as const;
 

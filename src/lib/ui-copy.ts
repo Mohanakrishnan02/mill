@@ -1,4 +1,4 @@
-/** Site-wide bilingual UI copy — English + Tamil in parallel */
+/** Site-wide bilingual UI copy — active language only via LanguageContext */
 export const UI = {
   nav: {
     home: { en: "Home", ta: "முகப்பு" },
@@ -9,51 +9,38 @@ export const UI = {
     call: { en: "Call", ta: "அழை" },
   },
   hero: {
-    badge: { en: "Vellalur, Madurai • Since 2003", ta: "வெள்ளலூர், மதுரை • 2003 முதல்" },
-    title1: { en: "Pure rice.", ta: "தூய்மையான அரிசி." },
-    title2: { en: "Honest consistency.", ta: "நேர்மையான தரம்." },
+    badge: { en: "Vellalur mill · Since 2003", ta: "வெள்ளலூர் ஆலை · 2003 முதல்" },
+    title1: { en: "Fresh mill rice.", ta: "ஆலை புதிய அரிசி." },
+    title2: { en: "Same taste every bag.", ta: "ஒவ்வொரு பையும் ஒரே சுவை." },
     body: {
-      en: "A family milling story — from Appa's worker days and leased mills, through Amma's care after 2021, to the son strengthening Kannan Rice Mill. Same process every batch; ship from Vellalur to kitchens worldwide.",
-      ta: "குடும்ப அரைப்பு கதை — அப்பாவின் தொழிலாளி நாட்கள் மற்றும் குத்தகை ஆலைகள், 2021க்குப் பிறகு அம்மாவின் பராமரிப்பு, மகன் வலுப்படுத்தும் கண்ணன் ரைஸ் மில். ஒவ்வொரு தொகுப்பும் அதே முறை; வெள்ளலூரிலிருந்து உலக சமையலறைகள் வரை.",
+      en: "Stone-milled, hand-sorted rice from Kannan Rice Mill, Vellalur. Order for home — or send a pack to family anywhere.",
+      ta: "வெள்ளலூர் கண்ணன் ரைஸ் மில் — கல் அரைப்பு, கையால் தேர்வு. வீட்டிற்கு ஆர்டர் செய்யுங்கள் — அல்லது எங்கும் உள்ள குடும்பத்திற்கு அனுப்புங்கள்.",
     },
-    explore: { en: "Explore Our Rice", ta: "அரிசி பார்க்க" },
+    explore: { en: "Shop rice", ta: "அரிசி வாங்க" },
     call: { en: "Call", ta: "அழைக்க" },
     chips: [
       {
-        t: { en: "Hand-sorted batches", ta: "கையால் தேர்ந்த தொகுப்பு" },
-        d: { en: "Checked before every pack", ta: "ஒவ்வொரு பைக்கும் பரிசோதனை" },
+        t: { en: "Mill-direct packs", ta: "ஆலை நேரடி பை" },
+        d: { en: "1–25 kg, packed fresh", ta: "1–25 kg, புதிதாக பேக்" },
       },
       {
-        t: { en: "Ship worldwide", ta: "உலகம் முழுவதும் அனுப்பலாம்" },
-        d: {
-          en: "Gift rice to family in Dubai, Singapore & beyond",
-          ta: "துபாய், சிங்கப்பூர் உறவினர்களுக்கு பரிசு அரிசி",
-        },
+        t: { en: "Send anywhere", ta: "எங்கும் அனுப்பலாம்" },
+        d: { en: "Home, India & abroad", ta: "வீடு, இந்தியா & வெளிநாடு" },
       },
       {
-        t: { en: "Always available", ta: "எப்போதும் கிடைக்கும்" },
-        d: { en: "Every day · 9 AM – 6 PM · stock ready", ta: "தினமும் காலை 9 – மாலை 6 · ஸ்டாக் தயார்" },
+        t: { en: "Open daily", ta: "தினமும் திறந்திருக்கும்" },
+        d: { en: "9 AM – 6 PM · stock ready", ta: "காலை 9 – மாலை 6 · ஸ்டாக் தயார்" },
       },
     ],
   },
-  featured: {
-    title: {
-      en: "Rice you don't have to think about",
-      ta: "யோசிக்காமல் வாங்கும் அரிசி",
-    },
-    body: {
-      en: "Great rice isn't a special occasion — it's the quiet confidence that tonight's pot will turn out exactly like last night's. That's what we mill for in Vellalur.",
-      ta: "நல்ல அரிசி விசேஷம் மட்டும் அல்ல — இன்றிரவு சாதம் நேற்றிரவு போலவே வரும் என்ற நம்பிக்கை. அதற்காகவே வெள்ளலூரில் அரைக்கிறோம்.",
-    },
-  },
   brands: {
     title: {
-      en: "Eight varieties. One Vellalur standard.",
-      ta: "எட்டு வகைகள். ஒரே வெள்ளலூர் தரம்.",
+      en: "Choose your rice",
+      ta: "உங்கள் அரிசியை தேர்ந்தெடுக்கவும்",
     },
     body: {
-      en: "Each pack is positioned for a distinct kitchen and budget — but every bag carries the same promise: pure, consistent, mill-direct rice.",
-      ta: "ஒவ்வொரு வகையும் வெவ்வேறு சமையலறைக்கும் பட்ஜெட்டிற்கும் — ஆனால் ஒவ்வொரு பையும் ஒரே வாக்குறுதி: தூய்மை, நிலைத்தன்மை, ஆலையிலிருந்து நேரடி.",
+      en: "Eight varieties. One clear standard — pure, consistent, mill-direct.",
+      ta: "எட்டு வகைகள். ஒரே தரம் — தூய்மை, நிலைத்தன்மை, ஆலை நேரடி.",
     },
     segments: {
       All: { en: "All", ta: "அனைத்தும்" },
@@ -63,34 +50,33 @@ export const UI = {
       Boiled: { en: "Boiled", ta: "புழுங்கல்" },
     } as Record<string, { en: string; ta: string }>,
   },
-  ship: {
-    badge: { en: "From Vellalur to the world", ta: "வெள்ளலூரிலிருந்து உலகுக்கு" },
-    title: {
-      en: "Buy here. Send love home — or abroad.",
-      ta: "இங்கே வாங்கவும். வீட்டிற்கும் வெளிநாட்டிற்கும் அனுப்பவும்.",
-    },
-  },
-  audience: {
-    title: {
-      en: "For your kitchen — or for family far away",
-      ta: "உங்கள் சமையலறைக்கு — அல்லது தூரத்து குடும்பத்திற்கு",
+  story: {
+    badge: { en: "Family mill", ta: "குடும்ப ஆலை" },
+    title: { en: "Three hands. One standard.", ta: "மூன்று கைகள். ஒரே தரம்." },
+    body: {
+      en: "Appa built the milling way. Amma kept it after 25 May 2021. Today the son runs Kannan Rice Mill — same process, wider reach.",
+      ta: "அப்பா அரைப்பு முறையை உருவாக்கினார். 2021 மே 25க்குப் பிறகு அம்மா தொடர்ந்தார். இன்று மகன் கண்ணன் ரைஸ் மில் நடத்துகிறார் — அதே முறை, விரிந்த அடைவு.",
     },
   },
   contact: {
-    title: { en: "One call away", ta: "ஒரு அழைப்பு தூரம்" },
+    title: { en: "Order or talk to us", ta: "ஆர்டர் அல்லது பேசுங்கள்" },
     body: {
-      en: "Whether you need today's rice for home or a bulk quote — our Vellalur team picks up.",
-      ta: "வீட்டிற்கு இன்றைய அரிசி வேண்டுமா, மொத்த விலை வேண்டுமா — வெள்ளலூர் குழு பதிலளிக்கும்.",
+      en: "Home packs, bulk quotes, or rice for family abroad — call the mill.",
+      ta: "வீட்டு பை, மொத்த விலை, வெளிநாட்டு குடும்ப அரிசி — ஆலையை அழைக்கவும்.",
     },
     order: { en: "Rice order", ta: "அரிசி ஆர்டர்" },
     millDesk: { en: "Mill desk", ta: "ஆலை மேசை" },
     tap: { en: "tap to call", ta: "அழைக்க தட்டவும்" },
+    shipNote: {
+      en: "We help pack & dispatch for India and overseas sends.",
+      ta: "இந்தியா மற்றும் வெளிநாட்டு அனுப்புதலுக்கு பேக் & அனுப்புதல் உதவி.",
+    },
   },
   productsPage: {
-    title: { en: "Traditional Rice Varieties", ta: "பாரம்பரிய அரிசி வகைகள்" },
+    title: { en: "Our rice", ta: "எங்கள் அரிசி" },
     body: {
-      en: "heritage varieties — cart saved automatically · Online payment only (No COD)",
-      ta: "பாரம்பரிய வகைகள் — வண்டி தானாக சேமிக்கப்படும் · ஆன்லைன் பேமெண்ட் மட்டும் (COD இல்லை)",
+      en: "Online payment only · Cart saved automatically",
+      ta: "ஆன்லைன் பேமெண்ட் மட்டும் · வண்டி தானாக சேமிக்கப்படும்",
     },
   },
   product: {
@@ -106,14 +92,14 @@ export const UI = {
   },
 } as const;
 
-/** Tamil product blurbs — shown under English description */
+/** Tamil product blurbs — shown when Tamil is selected */
 export const PRODUCT_DESC_TA: Record<string, string> = {
-  jgl: "தினசரி சாப்பாட்டிற்கு நேர்மையான எடை, நியாய விலை — வெள்ளலூர் ஆலை அரிசி.",
-  "akshaya-rice": "மென்மையான வெள்ளை அரிசி — சாம்பார் சாதம், தயிர் சாதத்திற்கு ஏற்றது.",
-  "ponni-boiled-rice": "நீராவியில் புழுங்கிய பொன்னி — ஊட்டச்சத்துடன் தென்னிந்திய வீடுகளின் அன்றாட அரிசி.",
-  "ponni-raw-rice": "கிளாசிக் பொன்னி பச்சரிசி — பஞ்சுபோல், ஒட்டாத சாதம்.",
-  "rnr-15048": "பிரபலமான அதிக மகசூல் அரிசி — குடும்ப சாப்பாட்டிற்கு மென்மையான, ஒட்டாத தானியம்.",
-  "kichili-samba": "நறுமண சம்பா — விருந்து மற்றும் விருந்தினர் உணவிற்கு மென்மையான தானியம்.",
-  "mappillai-samba": "பாரம்பரிய சிவப்பு அரிசி — ஆரோக்கிய தினசரி உணவிற்கு வலிமை மற்றும் ஊட்டம்.",
-  "seeraga-samba": "சிறிய நறுமண தானியம் — பிரியாணி கிளாசிக்; தனியாக வேகும், வாசனை மிகுந்தது.",
+  jgl: "தினசரி சாப்பாட்டிற்கு நேர்மையான எடை, நியாய விலை.",
+  "akshaya-rice": "மென்மையான வெள்ளை அரிசி — சாம்பார் சாதம், தயிர் சாதத்திற்கு.",
+  "ponni-boiled-rice": "புழுங்கல் பொன்னி — தினசரி சாப்பாட்டிற்கு.",
+  "ponni-raw-rice": "பொன்னி பச்சரிசி — பஞ்சுபோல், ஒட்டாத சாதம்.",
+  "rnr-15048": "மென்மையான, ஒட்டாத குடும்ப அரிசி.",
+  "kichili-samba": "நறுமண சம்பா — விருந்தினர் உணவிற்கு.",
+  "mappillai-samba": "சிவப்பு அரிசி — ஆரோக்கிய தினசரி உணவு.",
+  "seeraga-samba": "பிரியாணிக்கு சிறிய நறுமண தானியம்.",
 };
