@@ -134,14 +134,14 @@ export function JourneySection() {
             {JOURNEY.yearsExperience} ஆண்டுகள் பாரம்பரிய நெல் அரைப்பு அனுபவம்
           </p>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
-            Since {JOURNEY.foundedYear}, Jayalakshmi Vilas Rice Mill has served Melur and Madurai
+            Since {JOURNEY.foundedYear}, Kannan Rice Mill has served Vellalur and Madurai
             with stone-milled, hand-sorted traditional rice — from our family to yours.
           </p>
           <p
             className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/55 sm:text-base"
             style={{ fontFamily: "var(--font-tamil)" }}
           >
-            {JOURNEY.foundedYear} முதல், ஜெயலட்சுமி விலாஸ் நெல் ஆலை மேலூர் மற்றும் மதுரை
+            {JOURNEY.foundedYear} முதல், கண்ணன் ரைஸ் மில் வெள்ளலூர் மற்றும் மதுரை
             மக்களுக்கு கல் அரைத்த, கையால் தேர்ந்தெடுக்கப்பட்ட பாரம்பரிய அரிசி வழங்கி
             வருகிறது — எங்கள் குடும்பத்திலிருந்து உங்கள் சமையலறைக்கு.
           </p>
@@ -220,8 +220,8 @@ export function JourneySection() {
                   ta: "மகன் தலைமுறை — தந்தை கற்ற அதே அரைப்பு முறையை தொடர்கிறார்",
                 },
                 {
-                  en: "Trusted by homes, caterers & temples across Melur & Madurai",
-                  ta: "மேலூர், மதுரை வீடுகள், உணவு விருந்து நிறுவனங்கள், கோவில்கள் நம்பும் தரம்",
+                  en: "Trusted by homes, caterers & temples across Vellalur & Madurai",
+                  ta: "வெள்ளலூர், மதுரை வீடுகள், உணவு விருந்து நிறுவனங்கள், கோவில்கள் நம்பும் தரம்",
                 },
               ].map((item, i) => (
                 <li
@@ -371,7 +371,7 @@ export function JourneySection() {
         <div className="journey-video-strip relative mt-14 overflow-hidden rounded-2xl border border-white/10">
           <Image
             src={IMAGES.journey.pureRiceTrust}
-            alt="Pure rice from paddy fields to your bowl — Jayalakshmi Vilas Rice Mill, Melur"
+            alt="Pure rice from paddy fields to your bowl — Kannan Rice Mill, Vellalur"
             width={1920}
             height={640}
             className="h-48 w-full object-cover sm:h-64"

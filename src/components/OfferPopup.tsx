@@ -12,7 +12,7 @@ const offers = [
   {
     icon: Truck,
     title: `Free Delivery ≤ ${DELIVERY.freeKm} km`,
-    desc: `₹${DELIVERY.ratePerKm}/km beyond · up to ${DELIVERY.maxKm} km from Melur mill`,
+    desc: `Local from Vellalur · courier help for India & overseas family sends`,
     accent: "from-green-600 to-green-700",
   },
   {
@@ -23,14 +23,14 @@ const offers = [
   },
   {
     icon: Package,
-    title: "Bulk 25 kg Packs",
-    desc: "Best per-kg price — ideal for families & monthly stock",
+    title: "Gift packs for abroad",
+    desc: "Send mill-fresh rice to relatives in Dubai, Singapore & worldwide",
     accent: "from-[#3D3428] to-[#8b5e3c]",
   },
   {
     icon: Sparkles,
-    title: "5 Rice Varieties",
-    desc: "JGL, Akshaya, Ponni Boiled & more",
+    title: "8 Varieties · Always stocked",
+    desc: "JGL, Akshaya, Ponni Boiled & more — ready whenever you order",
     accent: "from-purple-600 to-purple-800",
   },
 ];
@@ -110,7 +110,7 @@ export function OfferPopup() {
           <h2 className="relative mt-3 text-2xl font-bold leading-tight" style={{ fontFamily: "var(--font-yeseva)" }}>
             Today&apos;s Offers 🌾
           </h2>
-          <p className="relative mt-1 text-xs text-white/70">Direct from our Melur rice mill</p>
+          <p className="relative mt-1 text-xs text-white/70">Direct from our Vellalur rice mill</p>
         </div>
 
         <div className="relative -mt-5 mx-4">

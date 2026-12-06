@@ -67,8 +67,8 @@ export function ProductCarousel() {
             <div className="border-b border-stone-100 bg-gradient-to-br from-[#FAF6EB] to-[#F5E9C0]/80 px-6 pb-5 pt-8 text-center">
               <div className="view-all-logo-pop mx-auto mb-3 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-white shadow-md ring-2 ring-[#E8C547]/40">
                 <Image
-                  src={IMAGES.logo}
-                  alt=""
+                  src={IMAGES.logoSeal}
+                  alt="Kannan Rice Mill"
                   width={64}
                   height={64}
                   className="h-full w-full object-cover"
@@ -94,7 +94,7 @@ export function ProductCarousel() {
                 <div className="text-left text-sm text-stone-600">
                   <p className="font-semibold text-[#3D3428]">JGL · Akshaya · Ponni</p>
                   <p className="mt-0.5 text-xs leading-relaxed">
-                    Browse every variety, weights & prices — fresh from Jayalakshmi Vilas Mill.
+                    Browse every variety, weights & prices — fresh from Kannan Rice Mill.
                   </p>
                 </div>
               </div>

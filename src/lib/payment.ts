@@ -9,7 +9,7 @@ export function getUpiId(): string {
 }
 
 export function getUpiPayeeName(): string {
-  return (process.env.NEXT_PUBLIC_UPI_NAME || "Jayalakshmi Vilas Rice Mill").trim();
+  return (process.env.NEXT_PUBLIC_UPI_NAME || "Kannan Rice Mill").trim();
 }
 
 /** Build free UPI deep-link used by GPay / PhonePe / Paytm (no paid API) */

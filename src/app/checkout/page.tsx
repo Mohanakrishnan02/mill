@@ -14,9 +14,11 @@ import { distanceFromMill } from "@/lib/shipping";
 import { reverseGeocodePincode } from "@/lib/geocode";
 import { GoogleAddressInput } from "@/components/GoogleAddressInput";
 import { saveOrderForWhatsApp } from "@/lib/whatsapp-order";
+import { generateOrderId } from "@/lib/order-id";
 import { ShippingAddress } from "@/types";
 import { OtpEntryModal, OtpSuccessModal } from "@/components/OtpModals";
 import type { RazorpaySuccessResponse } from "@/types/razorpay";
+import type { PaymentMode } from "@/lib/firestore-orders";
 
 type NominatimResult = { display_name: string; lat: string; lon: string };
 type PayMode = "razorpay" | "upi" | "free";
@@ -196,6 +198,43 @@ export default function CheckoutPage() {
     /^\d{6}$/.test(address.pincode) &&
     !(summary.isOutstation && summary.totalKg < DELIVERY.minKgBeyondMaxKm);
 
+  const mapPaymentMode = (): PaymentMode => {
+    if (payMode === "upi") return "upi";
+    if (payMode === "razorpay") return "razorpay";
+    return "cash_on_confirm";
+  };
+
+  const persistOrderToFirestore = async (
+    orderId: string,
+    paymentId?: string
+  ): Promise<{ orderId: string; saved: boolean }> => {
+    try {
+      const res = await fetch("/api/orders/create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orderId,
+          address,
+          items,
+          subtotal: summary.subtotal,
+          discount: summary.discount,
+          deliveryFee: summary.delivery,
+          total: summary.total,
+          totalKg: summary.totalKg,
+          distanceKm: deliveryDistanceKm,
+          paymentMode: mapPaymentMode(),
+          paymentId,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Order save failed");
+      return { orderId: data.orderId || orderId, saved: Boolean(data.saved) };
+    } catch (err) {
+      console.error(err);
+      return { orderId, saved: false };
+    }
+  };
+
   const finalizeOrder = async (
     orderId: string,
     paymentId?: string,
@@ -227,7 +266,7 @@ export default function CheckoutPage() {
       const data = await res.json();
       return {
         trackingUrl: data.trackingUrl,
-        awb: data.awb,
+        awb: data.awb || orderId,
         deliveryMessage: data.message,
         customerConfirmSent: data.customerConfirmSent,
         customerConfirmViaApi: data.customerConfirmViaApi,
@@ -235,7 +274,7 @@ export default function CheckoutPage() {
         millAlertViaApi: data.millAlertViaApi,
       };
     } catch {
-      return { deliveryMessage: "Order placed — delivery will be arranged shortly." };
+      return { deliveryMessage: "Order placed — delivery will be arranged shortly.", awb: orderId };
     }
   };
 
@@ -244,9 +283,13 @@ export default function CheckoutPage() {
     paymentId?: string,
     isDemoOrder = false
   ) => {
-    const fulfillment = await finalizeOrder(orderId, paymentId, isDemoOrder);
+    const persisted = await persistOrderToFirestore(orderId, paymentId);
+    if (!persisted.saved) {
+      console.warn("Firestore order save skipped or failed — continuing fulfillment");
+    }
+    const fulfillment = await finalizeOrder(persisted.orderId, paymentId, isDemoOrder);
     saveOrderForWhatsApp({
-      orderId,
+      orderId: persisted.orderId,
       total: summary.total,
       phone: address.phone,
       paymentId,
@@ -258,7 +301,7 @@ export default function CheckoutPage() {
     setDeliveryDistanceKm(null);
     const params = new URLSearchParams({
       total: String(summary.total),
-      orderId,
+      orderId: persisted.orderId,
       phone: address.phone,
     });
     if (paymentId) params.set("paymentId", paymentId);
@@ -275,7 +318,7 @@ export default function CheckoutPage() {
     setLoading(true);
     setError("");
     try {
-      const orderId = pendingOrderId || "JV" + Date.now().toString().slice(-8).toUpperCase();
+      const orderId = pendingOrderId || generateOrderId();
       const paymentRef =
         payMode === "upi" && upiIdValid ? `UPI-${payerUpiId.trim()}` : `FREE-${orderId}`;
       await completeOrder(orderId, paymentRef, true);
@@ -287,7 +330,7 @@ export default function CheckoutPage() {
   };
 
   const startUpiPayment = () => {
-    const orderId = "JV" + Date.now().toString().slice(-8).toUpperCase();
+    const orderId = generateOrderId();
     const url = buildUpiPayUrl({
       amount: summary.total,
       orderId,
@@ -355,18 +398,18 @@ export default function CheckoutPage() {
       }
 
       if (data.mode === "free") {
-        await completeOrder("JV" + Date.now().toString().slice(-8).toUpperCase(), undefined, true);
+        await completeOrder(generateOrderId(), undefined, true);
         return;
       }
 
-      const orderId = "JV" + Date.now().toString().slice(-8).toUpperCase();
+      const orderId = generateOrderId();
 
       const options = {
         key: data.keyId,
         amount: data.amount,
         currency: data.currency,
         name: MILL.fullName,
-        description: `Rice Order — Melur`,
+        description: `Rice Order — Vellalur`,
         order_id: data.orderId,
         prefill: {
           name: address.fullName,
@@ -475,8 +518,8 @@ export default function CheckoutPage() {
             <section className="rounded-lg border border-stone-200 bg-white p-5">
               <h2 className="font-bold text-stone-900">Delivery Address & Verification</h2>
               <p className="mt-2 rounded border border-[#2F6B3A]/20 bg-[#E8F5EE] px-3 py-2 text-xs text-[#1E4D2B]">
-                🚚 Delivered via <strong>Ekart Logistics</strong> for outstation & bulk orders from Melur.
-                Local orders ≤ {DELIVERY.maxKm} km delivered from our mill.
+                🚚 Local ≤ {DELIVERY.maxKm} km from Vellalur · India outstation via logistics · WhatsApp us
+                to send gift packs to family in Dubai, Singapore & worldwide.
               </p>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <input
@@ -590,7 +633,9 @@ export default function CheckoutPage() {
               )}
               {summary.isOutstation && (
                 <p className="mt-3 rounded border border-[#D4A017]/40 bg-[#F5E9C0] px-2 py-1.5 text-xs text-[#1E4D2B]">
-                  Beyond {DELIVERY.maxKm} km: minimum {DELIVERY.minKgBeyondMaxKm} kg required. You have {summary.totalKg} kg.
+                  🌍 Beyond {DELIVERY.maxKm} km: we arrange courier / overseas send. Minimum{" "}
+                  {DELIVERY.minKgBeyondMaxKm} kg recommended for long-distance. You have{" "}
+                  {summary.totalKg} kg — WhatsApp us for packing help.
                 </p>
               )}
               <div className="mt-4 flex gap-2">

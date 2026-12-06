@@ -1,21 +1,29 @@
-import Image from "next/image";
-import { IMAGES } from "@/lib/images";
+import { KannanLogo, type LogoVariant } from "./KannanLogo";
 
 type MillLogoProps = {
   size?: number;
   className?: string;
   priority?: boolean;
+  dark?: boolean;
+  hideText?: boolean;
+  variant?: LogoVariant;
 };
 
-export function MillLogo({ size = 48, className = "", priority = false }: MillLogoProps) {
+/** Brand logo — Kannan K monogram (Krishna + paddy). */
+export function MillLogo({
+  className = "",
+  dark = false,
+  hideText = false,
+  priority = false,
+  variant = "horizontal",
+}: MillLogoProps) {
   return (
-    <Image
-      src={IMAGES.logo}
-      alt="Jayalakshmi Vilas Rice Mill — Melur"
-      width={size}
-      height={size}
+    <KannanLogo
+      className={className}
+      dark={dark}
+      hideText={hideText}
       priority={priority}
-      className={`rounded-full object-cover ${className}`}
+      variant={variant}
     />
   );
 }

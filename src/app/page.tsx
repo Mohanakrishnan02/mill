@@ -1,64 +1,41 @@
-import { ProductCarousel } from "@/components/ProductCarousel";
 import { HeroSection } from "@/components/HeroSection";
-import { JourneySection } from "@/components/JourneySection";
+import { MarqueeStrip } from "@/components/MarqueeStrip";
+import { StatsBand } from "@/components/StatsBand";
+import { FeaturedStory } from "@/components/FeaturedStory";
+import { StorySection } from "@/components/StorySection";
+import { BrandsGrid } from "@/components/BrandsGrid";
+import { QualityProcess } from "@/components/QualityProcess";
+import { AudienceCTA } from "@/components/AudienceCTA";
+import { ShipWorldwide } from "@/components/ShipWorldwide";
+import { ContactSection } from "@/components/ContactSection";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
-import { DELIVERY } from "@/lib/mill-config";
 
 export default function HomePage() {
   return (
     <>
       <HeroSection />
-
-      {/* Info band */}
+      <MarqueeStrip />
+      <StatsBand />
       <RevealOnScroll>
-        <section className="bg-[#2F6B3A] py-4 text-white">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 sm:grid-cols-4 sm:px-6">
-            {[
-              { t: `Free Delivery ≤${DELIVERY.freeKm} km`, d: `₹${DELIVERY.ratePerKm}/km beyond · up to ${DELIVERY.maxKm} km` },
-              { t: "1 kg – 25 kg Packs", d: `Outstation: min ${DELIVERY.minKgBeyondMaxKm} kg order` },
-              { t: "100% Natural", d: "No chemicals, no polish" },
-              { t: "Open All Days", d: "9:00 AM – 6:00 PM IST" },
-            ].map((item, i) => (
-              <RevealOnScroll key={item.t} delay={i * 80} direction="up">
-                <div className="border-r border-white/10 px-2 last:border-0">
-                  <p className="text-xs font-bold">{item.t}</p>
-                  <p className="text-[10px] text-white/55">{item.d}</p>
-                </div>
-              </RevealOnScroll>
-            ))}
-          </div>
-        </section>
+        <FeaturedStory />
       </RevealOnScroll>
-
-      <JourneySection />
-
-      {/* Products */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <RevealOnScroll>
-          <div className="border-b-2 border-stone-200 pb-3">
-            <h2 className="text-xl font-bold text-[#3D3428]" style={{ fontFamily: "var(--font-yeseva)" }}>
-              Traditional Rice Varieties <span className="text-[#D4A017]">— Direct from Mill</span>
-            </h2>
-            <p className="mt-1 text-sm text-stone-500">
-              Featured: JGL, Akshaya & Ponni Boiled · Click → for full catalog
-            </p>
-          </div>
-        </RevealOnScroll>
-        <RevealOnScroll delay={100}>
-          <div className="mt-8">
-            <ProductCarousel />
-          </div>
-        </RevealOnScroll>
-      </section>
-
-      {/* Payment strip */}
-      <RevealOnScroll>
-        <section className="border-y border-stone-200 bg-white py-6 text-center">
-          <p className="text-xs font-bold text-stone-700">SECURE PAYMENT — NO COD</p>
-          <p className="mt-2 text-xs text-stone-500">
-            UPI (GPay, PhonePe, Paytm) · Credit & Debit Cards · Net Banking
-          </p>
-        </section>
+      <RevealOnScroll delay={60}>
+        <StorySection />
+      </RevealOnScroll>
+      <RevealOnScroll delay={80} direction="scale">
+        <BrandsGrid />
+      </RevealOnScroll>
+      <RevealOnScroll delay={60}>
+        <QualityProcess />
+      </RevealOnScroll>
+      <RevealOnScroll delay={80} direction="up">
+        <ShipWorldwide />
+      </RevealOnScroll>
+      <RevealOnScroll delay={80} direction="up">
+        <AudienceCTA />
+      </RevealOnScroll>
+      <RevealOnScroll delay={60}>
+        <ContactSection />
       </RevealOnScroll>
     </>
   );

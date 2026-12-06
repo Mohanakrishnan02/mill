@@ -7,7 +7,7 @@ export function LegacyGenerationImage() {
       <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[5/4]">
         <Image
           src={IMAGES.journey.legacyFatherSon}
-          alt="Father and son — two generations of traditional rice milling at Jayalakshmi Vilas, Melur"
+          alt="Father and son — two generations of traditional rice milling at Kannan Rice Mill, Vellalur"
           fill
           className="object-contain p-4 transition-transform duration-700 hover:scale-[1.02]"
           sizes="(max-width: 1024px) 100vw, 50vw"

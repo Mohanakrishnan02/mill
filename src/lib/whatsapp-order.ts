@@ -42,8 +42,8 @@ export function getOrderImageUrls(payload: OrderNotifyPayload): {
   logoUrl: string;
   productUrl: string;
 } {
-  const logoUrl = toAbsoluteUrl(IMAGES.logo);
-  const productUrl = toAbsoluteUrl(payload.items?.[0]?.image || IMAGES.logo);
+  const logoUrl = toAbsoluteUrl(IMAGES.logoSeal);
+  const productUrl = toAbsoluteUrl(payload.items?.[0]?.image || IMAGES.logoSeal);
   return { logoUrl, productUrl };
 }
 
@@ -91,7 +91,7 @@ export function buildCustomerConfirmationMessage(payload: OrderNotifyPayload): s
     `${WA.check} *ORDER CONFIRMED* ${WA.party}`,
     "",
     "Dear Customer,",
-    "Thank you for ordering from our Melur rice mill!",
+    "Thank you for ordering from our Vellalur rice mill!",
     "",
     `*ORDER DETAILS*`,
     `${WA.box} Order ID : *#${payload.orderId}*`,
@@ -108,14 +108,14 @@ export function buildCustomerConfirmationMessage(payload: OrderNotifyPayload): s
   lines.push(
     "",
     `*DELIVERY*`,
-    `${WA.truck} Fresh stone-milled rice from our Melur mill.`,
+    `${WA.truck} Fresh stone-milled rice from our Vellalur mill.`,
     "We will prepare and deliver your order soon.",
     "",
     `*CONTACT US*`,
     `${WA.phone} ${MILL.phone}`,
     `${WA.pin} ${MILL.address}, ${MILL.city} \u2013 ${MILL.pincode}`,
     "",
-    `\u2014 ${MILL.fullName}, Melur ${WA.pray}`
+    `\u2014 ${MILL.fullName}, Vellalur ${WA.pray}`
   );
 
   return lines.join("\n");
@@ -149,7 +149,7 @@ export function buildMillAlertMessage(payload: OrderNotifyPayload): string {
     "",
     `${WA.bell} Contact customer and confirm delivery.`,
     "",
-    `\u2014 Mill Team, Melur`
+    `\u2014 Mill Team, Vellalur`
   );
 
   return lines.join("\n");
@@ -175,9 +175,9 @@ export function getOrderWhatsAppUrl(payload: OrderNotifyPayload): string {
   return getMillAlertWhatsAppUrl(payload);
 }
 
-export const LAST_ORDER_KEY = "jv_last_order";
-export const WA_CUSTOMER_SENT_KEY = "jv_wa_customer_sent";
-export const WA_MILL_SENT_KEY = "jv_wa_mill_sent";
+export const LAST_ORDER_KEY = "krm_last_order";
+export const WA_CUSTOMER_SENT_KEY = "krm_wa_customer_sent";
+export const WA_MILL_SENT_KEY = "krm_wa_mill_sent";
 /** @deprecated */
 export const WA_SENT_KEY = WA_MILL_SENT_KEY;
 

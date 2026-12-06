@@ -1,33 +1,43 @@
+import { BRAND_CONFIG } from "@/config/brand";
+
+/** Mill / brand config — sourced from BRAND_CONFIG (Kannan Rice Mill, Vellalur). */
 export const MILL = {
-  name: "Jayalakshmi Vilas",
-  fullName: "Jayalakshmi Vilas Rice Mill",
-  tagline: "Rice Mill · Melur, Madurai",
-  siteUrl: "https://jayalakshmivilas.vercel.app",
-  phone: "7339604011",
-  phoneDisplay: "+91 7339604011",
-  whatsapp: "917339604011",
-  /** Mill team order alerts — sent automatically on every order */
-  millAlertPhone: "9941876024",
-  millAlertDisplay: "+91 9941876024",
-  millAlertWhatsapp: "919941876024",
-  email: "jayalakshmivilasricemill@gmail.com",
-  address: "Sivagangai Main Road, Melur",
-  city: "Madurai",
-  pincode: "625106",
-  state: "Tamil Nadu",
-  lat: 10.0447,
-  lng: 78.3336,
-  hours: "Every Day · 9 AM – 6 PM",
-  mapsUrl:
-    "https://maps.google.com?q=Jayalakshmi+Vilas+Rice+Mill+Sivagangai+Main+Road+Melur+Madurai+625106",
+  name: BRAND_CONFIG.name,
+  tamilName: BRAND_CONFIG.tamilName,
+  fullName: BRAND_CONFIG.name,
+  tagline: BRAND_CONFIG.tagline,
+  siteUrl: "http://localhost:3000",
+  phone: BRAND_CONFIG.contact.orderPhone,
+  phoneDisplay: BRAND_CONFIG.contact.orderPhoneDisplay,
+  whatsapp: BRAND_CONFIG.contact.orderWhatsapp,
+  millAlertPhone: BRAND_CONFIG.contact.millDeskPhone,
+  millAlertDisplay: BRAND_CONFIG.contact.millDeskDisplay,
+  millAlertWhatsapp: BRAND_CONFIG.contact.millDeskWhatsapp,
+  email: BRAND_CONFIG.contact.email,
+  address: BRAND_CONFIG.contact.addressLine,
+  fullAddress: BRAND_CONFIG.contact.address,
+  city: BRAND_CONFIG.contact.city,
+  pincode: BRAND_CONFIG.contact.pincode,
+  state: BRAND_CONFIG.contact.state,
+  village: BRAND_CONFIG.originVillage,
+  villageTamil: BRAND_CONFIG.originVillageTamil,
+  locationBadge: BRAND_CONFIG.locationBadge,
+  locationTamil: BRAND_CONFIG.locationTamil,
+  lat: BRAND_CONFIG.contact.lat,
+  lng: BRAND_CONFIG.contact.lng,
+  hours: BRAND_CONFIG.contact.hours,
+  mapsUrl: BRAND_CONFIG.contact.mapsLink,
+  foundedYear: BRAND_CONFIG.foundedYear,
+  yearsExperience: BRAND_CONFIG.yearsExperience,
+  orderPrefix: BRAND_CONFIG.orderPrefix,
 } as const;
 
 export const DELIVERY = {
-  freeKm: 5,
-  ratePerKm: 5,
-  maxKm: 25,
-  minKgBeyondMaxKm: 50,
-  discountPercent: 3,
+  freeKm: BRAND_CONFIG.delivery.freeKm,
+  ratePerKm: BRAND_CONFIG.delivery.perKmRate,
+  maxKm: BRAND_CONFIG.delivery.maxLocalKm,
+  minKgBeyondMaxKm: BRAND_CONFIG.delivery.bulkThresholdKg,
+  discountPercent: BRAND_CONFIG.delivery.onlineDiscountPct,
 } as const;
 
-export const CART_STORAGE_KEY = "jv_cart_v1";
+export const CART_STORAGE_KEY = BRAND_CONFIG.storageKey;

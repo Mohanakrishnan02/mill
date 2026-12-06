@@ -4,7 +4,12 @@ const pexels = (id: number, w = 800) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 
 export const IMAGES = {
+  /** Circular seal — favicon / avatar default */
   logo: "/images/logo.png",
+  logoMark: "/images/logo-mark.png",
+  logoStacked: "/images/logo-stacked.png",
+  logoHorizontal: "/images/logo-horizontal.png",
+  logoSeal: "/images/logo-seal.png",
   annapurna: "/images/annapurna.png",
   heroBg: pexels(1072824, 1920),
 
@@ -17,6 +22,7 @@ export const IMAGES = {
     packing: "/images/packed-delivered.png",
     legacyFatherSon: "/images/father-son-legacy.png",
     pureRiceTrust: "/images/pure-rice-trust.png",
+    fieldToFamily: "/images/field-to-family.jpg",
   },
 
   products: {
@@ -25,6 +31,9 @@ export const IMAGES = {
     ponniBoiled: "/images/ponni-boiled.png",
     ponniRaw: "/images/ponni-raw.png",
     rnr15048: "/images/rnr-15048.png",
+    kichiliSamba: "/images/kichili-samba.png",
+    mappillaiSamba: "/images/mappillai-samba.png",
+    seeragaSamba: "/images/seeraga-samba.png",
   },
 } as const;
 

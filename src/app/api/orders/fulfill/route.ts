@@ -5,6 +5,7 @@ import {
   deliveryProviderLabel,
   selectDeliveryProvider,
 } from "@/lib/delivery-config";
+import { updateOrderStatus } from "@/lib/firestore-orders";
 import type { CartItem, ShippingAddress } from "@/types";
 
 type FulfillBody = {
@@ -46,11 +47,13 @@ export async function POST(req: NextRequest) {
     );
 
     if (provider === "local") {
+      await updateOrderStatus(body.orderId, "placed", body.orderId);
       return NextResponse.json({
         success: true,
         provider: "local",
         providerLabel: deliveryProviderLabel("local"),
-        message: "Order confirmed. Our team will deliver from Melur mill.",
+        awb: body.orderId,
+        message: "Order confirmed. Our team will deliver from Vellalur mill.",
         customerConfirmSent: customerNotify.sent,
         customerConfirmViaApi: customerNotify.viaApi,
         millAlertSent: millAlert.sent,
@@ -71,6 +74,8 @@ export async function POST(req: NextRequest) {
       totalAmount: body.total,
       paymentId: body.paymentId,
     });
+
+    await updateOrderStatus(body.orderId, "placed", shipment.awb || body.orderId);
 
     return NextResponse.json({
       ...shipment,

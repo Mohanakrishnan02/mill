@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -11,7 +10,7 @@ import { MILL } from "@/lib/mill-config";
 import { searchProducts, getProductBySlug } from "@/lib/products";
 import { scrollToSection, scrollToHome, useActiveSection } from "@/hooks/useActiveSection";
 import { ProductImage } from "./ProductImage";
-import { IMAGES } from "@/lib/images";
+import { MillLogo } from "./MillLogo";
 
 type NavItem =
   | { type: "page"; href: string; label: string }
@@ -19,9 +18,11 @@ type NavItem =
 
 const navItems: NavItem[] = [
   { type: "page", href: "/", label: "Home" },
-  { type: "page", href: "/products", label: "Our Products" },
-  { type: "section", sectionId: "journey", href: "/#journey", label: "Our Journey" },
-  { type: "section", sectionId: "contact", href: "/#contact", label: "Our Contact" },
+  { type: "section", sectionId: "story", href: "/#story", label: "Our Story" },
+  { type: "section", sectionId: "brands", href: "/#brands", label: "Brands" },
+  { type: "section", sectionId: "quality", href: "/#quality", label: "Quality" },
+  { type: "page", href: "/products", label: "Shop" },
+  { type: "section", sectionId: "contact", href: "/#contact", label: "Contact" },
 ];
 
 function NavLinks({
@@ -32,15 +33,22 @@ function NavLinks({
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
-  const journey = useActiveSection("journey");
+  const story = useActiveSection("story");
+  const brands = useActiveSection("brands");
+  const quality = useActiveSection("quality");
   const contact = useActiveSection("contact");
+  const sectionActive =
+    story.active || brands.active || quality.active || contact.active;
 
   const isActive = (item: NavItem) => {
     if (item.type === "page") {
-      if (item.href === "/") return pathname === "/" && !journey.active && !contact.active;
-      return pathname === item.href;
+      if (item.href === "/") return pathname === "/" && !sectionActive;
+      return pathname === item.href || pathname.startsWith(`${item.href}/`);
     }
-    return item.sectionId === "journey" ? journey.active : contact.active;
+    if (item.sectionId === "story") return story.active;
+    if (item.sectionId === "brands") return brands.active;
+    if (item.sectionId === "quality") return quality.active;
+    return contact.active;
   };
 
   return (
@@ -341,25 +349,11 @@ export function Header() {
             }}
             className="flex min-w-0 flex-1 items-center gap-2 sm:gap-2.5 md:flex-initial"
           >
-            <Image
-              src={IMAGES.logo}
-              alt="Jayalakshmi Vilas Rice Mill"
-              width={44}
-              height={44}
+            <MillLogo
+              variant="horizontal"
               priority
-              className="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-[#E8C547]/40 sm:h-11 sm:w-11"
+              className="min-w-0 max-w-[200px] rounded-md bg-[#FAF6EB]/95 px-1.5 py-0.5 sm:max-w-[240px]"
             />
-            <div className="min-w-0">
-              <p
-                className="truncate font-serif text-sm font-bold leading-tight text-white sm:text-lg"
-                style={{ fontFamily: "var(--font-yeseva)" }}
-              >
-                {MILL.name}
-              </p>
-              <p className="truncate text-[9px] uppercase tracking-wide text-white/60 sm:text-[10px] sm:tracking-widest">
-                {MILL.tagline}
-              </p>
-            </div>
           </Link>
 
           <div className="relative hidden max-w-lg flex-1 md:block">

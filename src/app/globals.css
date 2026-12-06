@@ -32,6 +32,13 @@
 
 @theme inline {
   --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-yeseva), ui-serif, Georgia, serif;
+  --font-tamil: var(--font-tamil), var(--font-inter), sans-serif;
+  --color-brand-cream: #faf6eb;
+  --color-brand-forest: #1e4d2b;
+  --color-brand-moss: #2f6b3a;
+  --color-brand-gold: #d4a017;
+  --color-brand-light-gold: #e8c547;
   --color-mill-primary: var(--mill-primary);
   --color-mill-primary-dark: var(--mill-primary-dark);
   --color-mill-primary-light: var(--mill-primary-light);
@@ -47,6 +54,11 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 body {
@@ -331,6 +343,38 @@ body {
 }
 .card-hover-lift { will-change: transform; }
 
+@keyframes goldShine {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes floatPulse {
+  0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+  50% { transform: translateY(-4px) scale(1.04); box-shadow: 0 14px 32px rgba(0,0,0,0.22); }
+}
+@keyframes brandCardIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hero-gold-shine {
+  background: linear-gradient(105deg, #B8860B 0%, #E8C547 40%, #B8860B 70%, #D4A017 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShine 4s ease-in-out infinite;
+}
+.float-pulse { animation: floatPulse 2.4s ease-in-out infinite; }
+.brand-card-in { animation: brandCardIn 0.45s ease both; }
+.trend-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.trend-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(20, 38, 28, 0.12);
+  border-color: rgba(212, 160, 23, 0.45);
+}
+
 /* ── Annapurna hero sparkles ── */
 @keyframes annapurnaSparkle {
   0%, 100% { opacity: 0.3; transform: scale(1); }
@@ -481,7 +525,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-float, .hero-glow-ring, .hero-mesh, .hero-grain-particle,
-  .hero-stagger .hero-item, .stat-pop, .btn-shimmer,
+  .hero-stagger .hero-item, .stat-pop, .btn-shimmer, .hero-gold-shine,
+  .float-pulse, .brand-card-in, .trend-card,
   .reveal-on-scroll, .journey-fade-up, .nav-link-pulse,
   .footer-banner-shimmer, .footer-banner-glow,
   .otp-verified-pop, .otp-check-bounce, .otp-progress-fill, .otp-shimmer-text,

@@ -1,5 +1,5 @@
 {
-  "name": "mill",
+  "name": "kannan-rice-mill",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "firebase": "^13.4.0",
     "lucide-react": "^1.17.0",
     "next": "^15.5.19",
     "razorpay": "^2.9.6",

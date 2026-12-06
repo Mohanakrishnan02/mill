@@ -8,6 +8,7 @@ import { CheckCircle, MessageCircle, Bell } from "lucide-react";
 import { formatINR } from "@/lib/format";
 import { MILL } from "@/lib/mill-config";
 import { IMAGES } from "@/lib/images";
+import { generateOrderId } from "@/lib/order-id";
 import {
   getCustomerWhatsAppUrl,
   getMillAlertWhatsAppUrl,
@@ -45,7 +46,7 @@ function OrderSuccessContent() {
   const params = useSearchParams();
   const total = Number(params.get("total") || 0);
   const paymentId = params.get("paymentId");
-  const orderId = params.get("orderId") || "JV" + Date.now().toString().slice(-8).toUpperCase();
+  const orderId = params.get("orderId") || generateOrderId();
   const phone = params.get("phone") || "";
   const awb = params.get("awb");
   const tracking = params.get("tracking");
@@ -75,11 +76,11 @@ function OrderSuccessContent() {
   const millWaUrl = getMillAlertWhatsAppUrl(notifyPayload);
   const customerPreview = buildCustomerConfirmationMessage(notifyPayload);
   const millPreview = buildMillAlertMessage(notifyPayload);
-  const productImageSrc = notifyPayload.items?.[0]?.image || IMAGES.logo;
+  const productImageSrc = notifyPayload.items?.[0]?.image || IMAGES.logoSeal;
 
   useEffect(() => {
-    const customerSentKey = `jv_wa_customer_${orderId}`;
-    const millSentKey = `jv_wa_mill_${orderId}`;
+    const customerSentKey = `krm_wa_customer_${orderId}`;
+    const millSentKey = `krm_wa_mill_${orderId}`;
 
     const t1 = setTimeout(() => setShowCustomerCard(true), 400);
     const t3 = setTimeout(() => setShowMillCard(true), 1200);
@@ -181,7 +182,7 @@ function OrderSuccessContent() {
           Order Placed! 🎉
         </h1>
         <p className="mt-2 text-sm text-stone-600">
-          Thank you for ordering from <strong>{MILL.fullName}</strong>, Melur.
+          Thank you for ordering from <strong>{MILL.fullName}</strong>, Vellalur.
         </p>
         <p className="mt-3 inline-block rounded bg-[#E8F5EE] px-4 py-2 text-lg font-extrabold tracking-wide text-[#2F6B3A]">
           Order #{orderId}
@@ -211,7 +212,7 @@ function OrderSuccessContent() {
               <Image src={productImageSrc} alt="" fill className="object-cover" sizes="80px" />
             </div>
             <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-[#25d366]/30 -ml-2">
-              <Image src={IMAGES.logo} alt="" fill className="object-cover" sizes="56px" />
+              <Image src={IMAGES.logoSeal} alt="" fill className="object-cover" sizes="56px" />
             </div>
             <div className="min-w-0 flex-1 text-left">
               <p className="text-xs font-bold text-stone-800">{MILL.fullName}</p>
@@ -253,7 +254,7 @@ function OrderSuccessContent() {
               <Image src={productImageSrc} alt="" fill className="object-cover" sizes="80px" />
             </div>
             <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-[#D4A017]/30 -ml-2">
-              <Image src={IMAGES.logo} alt="" fill className="object-cover" sizes="56px" />
+              <Image src={IMAGES.logoSeal} alt="" fill className="object-cover" sizes="56px" />
             </div>
             <div className="min-w-0 flex-1 text-left">
               <p className="text-xs font-bold text-[#D4A017]">🚨 NEW ORDER RECEIVED 🔔</p>

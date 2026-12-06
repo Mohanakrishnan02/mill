@@ -1,6 +1,6 @@
 import { MILL } from "./mill-config";
 
-/** Third-party logistics — Ekart pickup from Melur mill */
+/** Third-party logistics — Ekart pickup from Vellalur mill */
 export const EKART = {
   name: "Ekart Logistics",
   /** Register at https://www.ekartlogistics.in/shipping-partner */
@@ -17,7 +17,7 @@ export function selectDeliveryProvider(
   distanceKm: number | null,
   totalKg: number,
 ): DeliveryProvider {
-  // Outstation or heavy bulk → Ekart (pan-India from Melur hub)
+  // Outstation or heavy bulk → Ekart (pan-India from Vellalur hub)
   if (distanceKm !== null && distanceKm > 25) return "ekart";
   if (totalKg >= EKART.largeShipmentKgThreshold) return "ekart";
   // Near mill → own/local delivery for now (can switch to Ekart anytime)
@@ -28,7 +28,7 @@ export function selectDeliveryProvider(
 export function deliveryProviderLabel(provider: DeliveryProvider): string {
   return provider === "ekart"
     ? `Ekart Logistics (pickup from ${MILL.city})`
-    : `Direct delivery from ${MILL.name}, Melur`;
+    : `Direct delivery from ${MILL.name}, Vellalur`;
 }
 
 export function isEkartConfigured(): boolean {

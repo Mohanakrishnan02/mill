@@ -2,115 +2,106 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { MILL, DELIVERY } from "@/lib/mill-config";
+import { MILL } from "@/lib/mill-config";
 import { IMAGES } from "@/lib/images";
+import { JOURNEY } from "@/lib/journey-content";
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-[520px] overflow-hidden bg-[#1E4D2B] text-white lg:min-h-[580px]">
-      {/* Background paddy field */}
-      <Image
-        src={IMAGES.heroBg}
-        alt=""
-        fill
-        priority
-        className="object-cover object-center"
-        sizes="100vw"
-        aria-hidden
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#14261C]/95 via-[#14261C]/75 to-[#14261C]/40" />
-      <div className="hero-mesh absolute inset-0 opacity-30" aria-hidden />
+    <section className="relative overflow-hidden bg-[#FAF6EB]">
+      <div className="pointer-events-none absolute inset-0 opacity-[0.07]" aria-hidden>
+        <Image src={IMAGES.heroBg} alt="" fill className="object-cover" sizes="100vw" priority />
+      </div>
+      <div className="hero-mesh pointer-events-none absolute inset-0 opacity-25" aria-hidden />
+      <div className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[#D4A017]/20 blur-3xl" />
+      <div className="pointer-events-none absolute -left-16 bottom-0 h-64 w-64 rounded-full bg-[#2F6B3A]/15 blur-3xl" />
 
       {/* Floating grain particles */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-        {Array.from({ length: 12 }).map((_, i) => (
+        {Array.from({ length: 10 }).map((_, i) => (
           <span
             key={i}
             className="hero-grain-particle"
             style={{
-              left: `${(i * 8.3 + 5) % 100}%`,
-              animationDelay: `${i * 0.6}s`,
-              animationDuration: `${6 + (i % 3)}s`,
+              left: `${(i * 9.5 + 4) % 100}%`,
+              animationDelay: `${i * 0.55}s`,
+              animationDuration: `${7 + (i % 4)}s`,
             }}
           />
         ))}
       </div>
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-20">
-        {/* Left — copy */}
-        <div className="hero-stagger">
-          <p className="hero-item inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs uppercase tracking-widest text-[#E8C547] backdrop-blur-sm">
-            🌾 Traditional Rice · Melur, Madurai
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:py-16">
+        <div className="hero-stagger text-left">
+          <p className="hero-item inline-flex items-center gap-2 rounded-full border border-[#2F6B3A]/20 bg-[#2F6B3A] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#E8C547]">
+            {MILL.locationBadge}
           </p>
+
           <h1
-            className="hero-item mt-4 text-4xl font-bold leading-tight sm:text-5xl"
+            className="hero-item mt-6 text-[2.35rem] leading-[1.08] text-[#14261C] sm:text-5xl md:text-6xl"
             style={{ fontFamily: "var(--font-yeseva)" }}
           >
-            ஜெயலட்சுமி விலாஸ்
+            Pure rice.
             <br />
-            <em className="not-italic text-[#E8C547]">Rice Mill, Melur</em>
+            <em className="hero-gold-shine not-italic text-[#B8860B]">Honest consistency.</em>
           </h1>
-          <p
-            className="hero-item mt-2 text-sm text-[#E8C547]/80"
-            style={{ fontFamily: "var(--font-tamil)" }}
-          >
-            பாரம்பரிய நெல் அரைப்பு — மேலூர், மதுரை
+
+          <p className="hero-item mt-5 max-w-xl text-[15px] leading-relaxed text-[#3D3428]/80 sm:text-base">
+            For {JOURNEY.yearsExperience}+ years, {MILL.fullName} has milled rice the same way every
+            batch — stone-milled, hand-sorted, and ready to ship from Sivagangai Main Road, Vellalur
+            to your kitchen, your relatives, and family anywhere in the world.
           </p>
-          <p className="hero-item mt-4 max-w-lg text-sm leading-relaxed text-white/75">
-            Direct from our mill to your kitchen — stone-milled, hand-sorted traditional rice
-            varieties. No middlemen. Pure quality since generations.
-          </p>
-          <div className="hero-item mt-8 flex flex-wrap gap-3">
+
+          <div className="hero-item mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/products"
-              className="btn-shimmer rounded bg-[#D4A017] px-6 py-3 text-sm font-bold text-[#14261C] shadow-lg shadow-[#D4A017]/30 transition hover:scale-[1.03] hover:bg-[#E8C547]"
+              className="btn-shimmer rounded-full px-7 py-3.5 text-sm font-bold text-[#14261C] shadow-lg shadow-[#D4A017]/30 transition hover:scale-[1.03]"
             >
-              🛒 Shop Rice Varieties
+              Explore Our Rice
             </Link>
             <a
               href={`tel:${MILL.phone}`}
-              className="rounded border-2 border-white/30 px-6 py-3 text-sm font-semibold backdrop-blur-sm transition hover:scale-[1.03] hover:bg-white/10"
+              className="rounded-full border border-[#3D3428]/20 bg-white px-7 py-3.5 text-sm font-semibold text-[#14261C] transition hover:scale-[1.03] hover:border-[#2F6B3A] hover:bg-[#F5EDD8]"
             >
-              📞 Call {MILL.phone}
+              Call {MILL.phoneDisplay}
             </a>
           </div>
-          <div className="hero-item mt-10 grid grid-cols-2 gap-6 sm:flex sm:flex-wrap sm:gap-8">
+
+          <div className="hero-item mt-10 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-3">
             {[
-              { n: "5", l: "Varieties" },
-              { n: "100%", l: "Traditional" },
-              { n: "All Days", l: "Open" },
-              { n: "Free", l: `≤${DELIVERY.freeKm} km` },
-            ].map((s) => (
-              <div key={s.l} className="stat-pop">
-                <p
-                  className="text-2xl font-bold text-[#E8C547]"
-                  style={{ fontFamily: "var(--font-yeseva)" }}
-                >
-                  {s.n}
-                </p>
-                <p className="text-[10px] uppercase tracking-wider text-white/50">{s.l}</p>
+              { t: "Hand-sorted batches", d: "Checked before every pack" },
+              {
+                t: "Ship worldwide",
+                d: "Gift rice to family in Dubai, Singapore & beyond",
+              },
+              { t: "Always available", d: `${MILL.hours} · stock ready` },
+            ].map((chip) => (
+              <div
+                key={chip.t}
+                className="card-hover-lift rounded-2xl border border-[#2F6B3A]/15 bg-white/80 px-4 py-3 text-left shadow-sm backdrop-blur-sm transition hover:-translate-y-1 hover:border-[#D4A017]/50 hover:shadow-md"
+              >
+                <p className="text-sm font-bold text-[#1E4D2B]">{chip.t}</p>
+                <p className="mt-0.5 text-xs text-stone-500">{chip.d}</p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Right — Annaporani (traditional art) */}
-        <div className="hero-item relative mx-auto w-full max-w-xl lg:max-w-2xl">
-          <div className="hero-glow-ring absolute -inset-4 rounded-3xl opacity-60" aria-hidden />
-          <div className="annapurna-frame relative overflow-hidden rounded-2xl border-2 border-[#E8C547]/50 shadow-2xl shadow-[#E8C547]/25 animate-float">
-            <div className="relative aspect-[1000/666] w-full overflow-hidden bg-[#14261C]">
+        <div className="hero-item relative mx-auto w-full max-w-xl lg:max-w-none">
+          <div className="hero-glow-ring pointer-events-none absolute -inset-4 rounded-3xl" aria-hidden />
+          <div className="annapurna-frame relative animate-float overflow-hidden rounded-2xl border-2 border-[#E8C547]/50 bg-[#14261C] shadow-2xl shadow-[#E8C547]/25">
+            <div className="relative aspect-[1000/666] w-full">
               <Image
                 src={IMAGES.annapurna}
-                alt="Annapurna — Hindu goddess of nourishment and abundance, feeding the world"
+                alt="Annapurna — Hindu goddess of nourishment and abundance"
                 fill
                 priority
                 className="object-cover object-center"
-                sizes="(max-width: 1024px) 95vw, 640px"
+                sizes="(max-width: 1024px) 95vw, 560px"
               />
-              {/* Subtle sparkle overlay like reference art */}
               <div className="annapurna-sparkles pointer-events-none absolute inset-0" aria-hidden />
             </div>
-            <div className="border-t border-[#E8C547]/30 bg-gradient-to-r from-[#14261C] via-[#14261C] to-[#14261C] px-4 py-3 text-center">
+            <div className="border-t border-[#E8C547]/30 bg-gradient-to-r from-[#14261C] via-[#1B3328] to-[#14261C] px-4 py-3 text-center">
               <p
                 className="text-base font-bold text-[#E8C547] sm:text-lg"
                 style={{ fontFamily: "var(--font-yeseva)" }}
