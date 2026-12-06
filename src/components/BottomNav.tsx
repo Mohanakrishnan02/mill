@@ -7,12 +7,15 @@ import { Home, ShoppingBag, Phone, Store } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { MILL } from "@/lib/mill-config";
 import { scrollToHome } from "@/hooks/useActiveSection";
+import { useLanguage } from "@/context/LanguageContext";
+import { UI } from "@/lib/ui-copy";
 
 /** Mobile: 4 clear actions only */
 export function BottomNav() {
   const pathname = usePathname();
   const [hash, setHash] = useState("");
   const { itemCount, openDrawer, isHydrated } = useCart();
+  const { pair } = useLanguage();
 
   useEffect(() => {
     const readHash = () => setHash(window.location.hash);
@@ -22,10 +25,10 @@ export function BottomNav() {
   }, []);
 
   const items = [
-    { href: "/", icon: Home, label: "Home", labelTa: "முகப்பு" },
-    { href: "/products", icon: Store, label: "Shop", labelTa: "கடை" },
-    { action: "cart" as const, icon: ShoppingBag, label: "Cart", labelTa: "வண்டி" },
-    { href: `tel:${MILL.phone}`, icon: Phone, label: "Call", labelTa: "அழை" },
+    { href: "/", icon: Home, ...UI.nav.home },
+    { href: "/products", icon: Store, ...UI.nav.shop },
+    { action: "cart" as const, icon: ShoppingBag, ...UI.nav.cart },
+    { href: `tel:${MILL.phone}`, icon: Phone, ...UI.nav.call },
   ];
 
   return (
@@ -33,7 +36,7 @@ export function BottomNav() {
       {items.map((item) => {
         const Icon = item.icon;
 
-        if (item.action === "cart") {
+        if ("action" in item && item.action === "cart") {
           return (
             <button
               key="cart"
@@ -46,25 +49,38 @@ export function BottomNav() {
                   {itemCount}
                 </span>
               )}
-              <span className="text-[10px] font-semibold leading-tight">
-                Cart
-                <span className="mt-0.5 block text-[9px] font-medium opacity-70" style={{ fontFamily: "var(--font-tamil)" }}>
-                  வண்டி
-                </span>
-              </span>
+              {(() => {
+                const c = pair(UI.nav.cart);
+                return (
+                  <span className="text-[10px] font-semibold leading-tight">
+                    <span style={c.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}>
+                      {c.primary}
+                    </span>
+                    <span
+                      className="mt-0.5 block text-[9px] font-medium opacity-70"
+                      style={!c.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                    >
+                      {c.secondary}
+                    </span>
+                  </span>
+                );
+              })()}
             </button>
           );
         }
+
+        if (!("href" in item) || !item.href) return null;
 
         const isHome = item.href === "/";
         const active = isHome
           ? pathname === "/" && !hash
           : pathname === item.href || pathname.startsWith(`${item.href}/`);
+        const label = pair({ en: item.en, ta: item.ta });
 
         return (
           <Link
-            key={item.label}
-            href={item.href!}
+            key={item.en}
+            href={item.href}
             onClick={(e) => {
               if (isHome && pathname === "/") {
                 e.preventDefault();
@@ -77,13 +93,14 @@ export function BottomNav() {
           >
             <Icon className="h-5 w-5" />
             <span className="text-[10px] font-semibold leading-tight">
-              {item.label}
+              <span style={label.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}>
+                {label.primary}
+              </span>
               <span
-                lang="ta"
                 className="mt-0.5 block text-[9px] font-medium opacity-70"
-                style={{ fontFamily: "var(--font-tamil)" }}
+                style={!label.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
               >
-                {item.labelTa}
+                {label.secondary}
               </span>
             </span>
           </Link>

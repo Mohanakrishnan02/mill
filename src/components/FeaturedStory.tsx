@@ -1,10 +1,16 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { getFeaturedProducts } from "@/lib/products";
 import { PRODUCT_DESC_TA, UI } from "@/lib/ui-copy";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function FeaturedStory() {
   const featured = getFeaturedProducts();
+  const { pair, isTa } = useLanguage();
+  const title = pair(UI.featured.title);
+  const body = pair(UI.featured.body);
 
   return (
     <section className="bg-white py-14 sm:py-16">
@@ -12,26 +18,31 @@ export function FeaturedStory() {
         <div className="mx-auto max-w-2xl text-center">
           <h2
             className="text-3xl text-[#14261C] sm:text-4xl"
-            style={{ fontFamily: "var(--font-yeseva)" }}
+            style={
+              title.primaryIsTa
+                ? { fontFamily: "var(--font-tamil)" }
+                : { fontFamily: "var(--font-yeseva)" }
+            }
           >
-            {UI.featured.title.en}
+            {title.primary}
           </h2>
           <p
-            lang="ta"
             className="mt-2 text-lg text-[#2F6B3A]"
-            style={{ fontFamily: "var(--font-tamil)" }}
+            style={!title.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : { fontFamily: "var(--font-yeseva)" }}
           >
-            {UI.featured.title.ta}
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-stone-600 sm:text-base">
-            {UI.featured.body.en}
+            {title.secondary}
           </p>
           <p
-            lang="ta"
-            className="mt-2 text-sm leading-relaxed text-stone-500"
-            style={{ fontFamily: "var(--font-tamil)" }}
+            className="mt-3 text-sm leading-relaxed text-stone-600 sm:text-base"
+            style={body.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
           >
-            {UI.featured.body.ta}
+            {body.primary}
+          </p>
+          <p
+            className="mt-2 text-sm leading-relaxed text-stone-500"
+            style={!body.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+          >
+            {body.secondary}
           </p>
         </div>
 
@@ -65,14 +76,18 @@ export function FeaturedStory() {
                   >
                     {tagline}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-stone-600">{p.description}</p>
+                  <p
+                    className="mt-3 text-sm leading-relaxed text-stone-600"
+                    style={isTa && PRODUCT_DESC_TA[p.slug] ? { fontFamily: "var(--font-tamil)" } : undefined}
+                  >
+                    {isTa && PRODUCT_DESC_TA[p.slug] ? PRODUCT_DESC_TA[p.slug] : p.description}
+                  </p>
                   {PRODUCT_DESC_TA[p.slug] && (
                     <p
-                      lang="ta"
                       className="mt-1.5 text-sm leading-relaxed text-stone-500"
-                      style={{ fontFamily: "var(--font-tamil)" }}
+                      style={!isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
                     >
-                      {PRODUCT_DESC_TA[p.slug]}
+                      {isTa ? p.description : PRODUCT_DESC_TA[p.slug]}
                     </p>
                   )}
                   <div className="mt-4 flex flex-wrap gap-2">

@@ -6,12 +6,16 @@ import { useMemo, useState } from "react";
 import { getProductsBySegment } from "@/lib/products";
 import { formatINR } from "@/lib/format";
 import { UI } from "@/lib/ui-copy";
+import { useLanguage } from "@/context/LanguageContext";
 
 const SEGMENTS = ["All", "Premium", "Popular", "Daily", "Boiled"] as const;
 
 export function BrandsGrid() {
   const [segment, setSegment] = useState<(typeof SEGMENTS)[number]>("All");
   const list = useMemo(() => getProductsBySegment(segment), [segment]);
+  const { pair } = useLanguage();
+  const title = pair(UI.brands.title);
+  const body = pair(UI.brands.body);
 
   return (
     <section id="brands" className="scroll-mt-24 bg-[#FAF6EB] py-14 sm:py-16">
@@ -19,26 +23,31 @@ export function BrandsGrid() {
         <div className="mx-auto max-w-2xl text-center">
           <h2
             className="text-3xl text-[#14261C] sm:text-4xl"
-            style={{ fontFamily: "var(--font-yeseva)" }}
+            style={
+              title.primaryIsTa
+                ? { fontFamily: "var(--font-tamil)" }
+                : { fontFamily: "var(--font-yeseva)" }
+            }
           >
-            {UI.brands.title.en}
+            {title.primary}
           </h2>
           <p
-            lang="ta"
             className="mt-2 text-lg text-[#2F6B3A]"
-            style={{ fontFamily: "var(--font-tamil)" }}
+            style={!title.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : { fontFamily: "var(--font-yeseva)" }}
           >
-            {UI.brands.title.ta}
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-stone-600 sm:text-base">
-            {UI.brands.body.en}
+            {title.secondary}
           </p>
           <p
-            lang="ta"
-            className="mt-2 text-sm leading-relaxed text-stone-500"
-            style={{ fontFamily: "var(--font-tamil)" }}
+            className="mt-3 text-sm leading-relaxed text-stone-600 sm:text-base"
+            style={body.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
           >
-            {UI.brands.body.ta}
+            {body.primary}
+          </p>
+          <p
+            className="mt-2 text-sm leading-relaxed text-stone-500"
+            style={!body.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+          >
+            {body.secondary}
           </p>
         </div>
 
@@ -49,7 +58,7 @@ export function BrandsGrid() {
         >
           {SEGMENTS.map((s) => {
             const active = segment === s;
-            const label = UI.brands.segments[s];
+            const label = pair(UI.brands.segments[s]);
             return (
               <button
                 key={s}
@@ -63,13 +72,17 @@ export function BrandsGrid() {
                     : "bg-white text-[#3D3428] ring-1 ring-stone-200 hover:ring-[#2F6B3A]/40"
                 }`}
               >
-                <span className="block">{label.en}</span>
                 <span
-                  lang="ta"
-                  className="block text-[10px] font-medium opacity-80"
-                  style={{ fontFamily: "var(--font-tamil)" }}
+                  className="block"
+                  style={label.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
                 >
-                  {label.ta}
+                  {label.primary}
+                </span>
+                <span
+                  className="block text-[10px] font-medium opacity-80"
+                  style={!label.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                >
+                  {label.secondary}
                 </span>
               </button>
             );

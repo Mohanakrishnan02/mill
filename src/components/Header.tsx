@@ -12,7 +12,26 @@ import { scrollToSection, scrollToHome, useActiveSection } from "@/hooks/useActi
 import { ProductImage } from "./ProductImage";
 import { MillLogo } from "./MillLogo";
 import { BiLabel } from "./Bilingual";
+import { LanguageToggle } from "./LanguageToggle";
 import { UI } from "@/lib/ui-copy";
+import { useLanguage } from "@/context/LanguageContext";
+
+function NavText({ en, ta }: { en: string; ta: string }) {
+  const { pair } = useLanguage();
+  const { primary, secondary, primaryIsTa } = pair({ en, ta });
+  return (
+    <span className="inline-flex flex-col leading-tight lg:flex-row lg:items-baseline lg:gap-1">
+      <span style={primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}>{primary}</span>
+      <span
+        className="text-[10px] font-normal opacity-80"
+        style={!primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+      >
+        <span className="hidden lg:inline">· </span>
+        {secondary}
+      </span>
+    </span>
+  );
+}
 
 type NavItem =
   | { type: "page"; href: string; label: string; labelTa: string }
@@ -96,16 +115,7 @@ function NavLink({
   const label = mobile ? (
     <BiLabel en={item.label} ta={item.labelTa} />
   ) : (
-    <span className="inline-flex items-baseline gap-1">
-      {item.label}
-      <span
-        lang="ta"
-        className="hidden text-[10px] font-normal opacity-80 lg:inline"
-        style={{ fontFamily: "var(--font-tamil)" }}
-      >
-        · {item.labelTa}
-      </span>
-    </span>
+    <NavText en={item.label} ta={item.labelTa} />
   );
 
   if (item.type === "section") {
@@ -388,12 +398,16 @@ export function Header() {
             <NavLinks />
           </nav>
 
-          <div className="ml-auto hidden flex-col text-right text-xs text-white/75 sm:flex">
-            <span>Call / WhatsApp</span>
-            <a href={`tel:${MILL.phone}`} className="font-semibold text-[#E8C547]">{MILL.phone}</a>
-          </div>
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <LanguageToggle compact />
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <div className="hidden flex-col text-right text-xs text-white/75 md:flex">
+              <span>Call / WhatsApp</span>
+              <a href={`tel:${MILL.phone}`} className="font-semibold text-[#E8C547]">
+                {MILL.phone}
+              </a>
+            </div>
+
             <button
               onClick={openDrawer}
               className="relative flex shrink-0 items-center gap-2 rounded bg-[#D4A017] px-2.5 py-2 text-sm font-semibold text-[#14261C] hover:bg-[#E8C547] sm:px-3.5"
