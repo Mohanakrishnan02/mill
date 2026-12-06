@@ -17,8 +17,11 @@ import { saveOrderForWhatsApp } from "@/lib/whatsapp-order";
 import { generateOrderId } from "@/lib/order-id";
 import { ShippingAddress } from "@/types";
 import { OtpEntryModal, OtpSuccessModal } from "@/components/OtpModals";
+import { sendFirebasePhoneOtp, verifyFirebasePhoneOtp } from "@/lib/firebase-phone-otp";
 import type { RazorpaySuccessResponse } from "@/types/razorpay";
 import type { PaymentMode } from "@/lib/firestore-orders";
+
+type OtpChannel = "sms" | "firebase" | null;
 
 type NominatimResult = { display_name: string; lat: string; lon: string };
 type PayMode = "razorpay" | "upi" | "free";
@@ -43,7 +46,10 @@ export default function CheckoutPage() {
   const [error, setError] = useState("");
   const [otpSent, setOtpSent] = useState(false);
   const [otpVerified, setOtpVerified] = useState(false);
-  const [genOtp, setGenOtp] = useState("");
+  const [otpChannel, setOtpChannel] = useState<OtpChannel>(null);
+  const [otpSending, setOtpSending] = useState(false);
+  const [otpVerifying, setOtpVerifying] = useState(false);
+  const [otpHint, setOtpHint] = useState("");
   const [showOtpModal, setShowOtpModal] = useState(false);
   const [showVerifiedModal, setShowVerifiedModal] = useState(false);
   const [addrSuggestions, setAddrSuggestions] = useState<NominatimResult[]>([]);
@@ -75,6 +81,12 @@ export default function CheckoutPage() {
 
   const updateField = (field: keyof ShippingAddress, value: string) => {
     setAddress((prev) => ({ ...prev, [field]: value }));
+    if (field === "phone") {
+      setOtpVerified(false);
+      setOtpSent(false);
+      setOtpChannel(null);
+      setOtpHint("");
+    }
   };
 
   const applyDistance = useCallback(
@@ -142,23 +154,83 @@ export default function CheckoutPage() {
   const googleMapsKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
   const upiIdValid = /^[a-zA-Z0-9._-]{2,100}@[a-zA-Z]{2,}$/i.test(payerUpiId.trim());
 
-  const sendOtp = () => {
+  const sendOtp = async () => {
     if (!/^\d{10}$/.test(address.phone)) {
       alert("Enter valid 10-digit mobile number.");
       return;
     }
-    const code = String(Math.floor(100000 + Math.random() * 900000));
-    setGenOtp(code);
-    setOtpSent(true);
-    setShowOtpModal(true);
+    setOtpSending(true);
+    setError("");
+    setOtpHint("");
+    try {
+      const res = await fetch("/api/otp/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: address.phone }),
+      });
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        setOtpChannel("sms");
+        setOtpSent(true);
+        setOtpHint(`SMS sent via ${data.provider || "SMS"} · valid 5 minutes`);
+        setShowOtpModal(true);
+        return;
+      }
+
+      // Fallback: Firebase Phone Auth (real SMS when enabled in Firebase Console)
+      if (data.firebaseFallback || data.code === "SMS_NOT_CONFIGURED") {
+        const fb = await sendFirebasePhoneOtp(address.phone);
+        if (!fb.ok) {
+          setError(
+            fb.error ||
+              "Could not send OTP. Add FAST2SMS_API_KEY in .env.local, or enable Firebase Phone Authentication."
+          );
+          return;
+        }
+        setOtpChannel("firebase");
+        setOtpSent(true);
+        setOtpHint("OTP sent by SMS to your phone · valid a few minutes");
+        setShowOtpModal(true);
+        return;
+      }
+
+      setError(data.error || "Failed to send OTP");
+    } catch {
+      setError("Failed to send OTP. Check your connection and try again.");
+    } finally {
+      setOtpSending(false);
+    }
   };
 
-  const handleOtpSubmit = (otp: string) => {
-    if (otp !== genOtp) return false;
-    setOtpVerified(true);
-    setShowOtpModal(false);
-    setShowVerifiedModal(true);
-    return true;
+  const handleOtpSubmit = async (otp: string): Promise<boolean> => {
+    setOtpVerifying(true);
+    try {
+      if (otpChannel === "firebase") {
+        const result = await verifyFirebasePhoneOtp(otp);
+        if (!result.ok) return false;
+        setOtpVerified(true);
+        setShowOtpModal(false);
+        setShowVerifiedModal(true);
+        return true;
+      }
+
+      const res = await fetch("/api/otp/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: address.phone, otp }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) return false;
+      setOtpVerified(true);
+      setShowOtpModal(false);
+      setShowVerifiedModal(true);
+      return true;
+    } catch {
+      return false;
+    } finally {
+      setOtpVerifying(false);
+    }
   };
 
   const validateStep1 = () => {
@@ -546,13 +618,17 @@ export default function CheckoutPage() {
                     />
                     <button
                       type="button"
-                      onClick={sendOtp}
-                      disabled={address.phone.length !== 10 || otpVerified}
-                      className="rounded bg-[#2F6B3A] px-4 py-2 text-xs font-bold text-white disabled:bg-stone-300"
+                      onClick={() => void sendOtp()}
+                      disabled={address.phone.length !== 10 || otpVerified || otpSending}
+                      className="inline-flex min-w-[7.5rem] items-center justify-center gap-1.5 rounded bg-[#2F6B3A] px-4 py-2 text-xs font-bold text-white disabled:bg-stone-300"
                     >
-                      {otpSent ? "Resend OTP" : "Send OTP"}
+                      {otpSending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                      {otpSending ? "Sending…" : otpSent ? "Resend OTP" : "Send OTP"}
                     </button>
                   </div>
+                  {error && step === 1 && (
+                    <p className="mt-2 rounded bg-red-50 px-3 py-2 text-xs text-red-700">{error}</p>
+                  )}
                   {otpVerified && (
                     <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#2F6B3A]/20 bg-[#E8F5EE] px-3 py-1 text-xs font-semibold text-[#2F6B3A]">
                       <CheckCircle2 className="h-3.5 w-3.5" />
@@ -887,10 +963,15 @@ export default function CheckoutPage() {
         <PriceSummary summary={summary} itemCount={items.reduce((s, i) => s + i.quantity, 0)} />
       </div>
 
+      {/* Invisible reCAPTCHA host for Firebase Phone Auth fallback */}
+      <div id="krm-recaptcha" className="hidden" aria-hidden />
+
       <OtpEntryModal
         open={showOtpModal}
         phone={address.phone}
-        demoOtp={genOtp}
+        sending={otpSending}
+        verifying={otpVerifying}
+        hint={otpHint}
         onClose={() => setShowOtpModal(false)}
         onSubmit={handleOtpSubmit}
       />
