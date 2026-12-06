@@ -1,15 +1,13 @@
 const ITEMS = [
-  "Pure",
-  "Consistent",
-  "Trusted",
-  "Since 2003",
-  "Vellalur Mill",
-  "Ship Worldwide",
-  "Gift to Family Abroad",
-  "Dubai · Singapore · Chennai",
-  "Always in Stock",
-  "Stone Milled",
-  "Hand Sorted",
+  "Pure · தூய்மை",
+  "Trusted · நம்பிக்கை",
+  "Since 2003 · 2003 முதல்",
+  "Vellalur · வெள்ளலூர்",
+  "Ship Worldwide · உலகம் முழுவதும்",
+  "Gift Abroad · வெளிநாட்டு பரிசு",
+  "Always in Stock · எப்போதும் கிடைக்கும்",
+  "Stone Milled · கல் அரைப்பு",
+  "Hand Sorted · கையால் தேர்வு",
 ];
 
 export function MarqueeStrip() {

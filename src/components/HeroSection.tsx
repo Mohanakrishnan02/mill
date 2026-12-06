@@ -33,8 +33,15 @@ export function HeroSection() {
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:py-16">
         <div className="hero-stagger text-left">
-          <p className="hero-item inline-flex items-center gap-2 rounded-full border border-[#2F6B3A]/20 bg-[#2F6B3A] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#E8C547]">
-            {MILL.locationBadge}
+          <p className="hero-item inline-flex flex-col items-start gap-0.5 rounded-2xl border border-[#2F6B3A]/20 bg-[#2F6B3A] px-4 py-2 text-[#E8C547]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em]">{MILL.locationBadge}</span>
+            <span
+              lang="ta"
+              className="text-[11px] font-medium tracking-wide text-[#E8C547]/85"
+              style={{ fontFamily: "var(--font-tamil)" }}
+            >
+              {MILL.locationTamil} • {JOURNEY.foundedYear} முதல்
+            </span>
           </p>
 
           <h1
@@ -45,43 +52,83 @@ export function HeroSection() {
             <br />
             <em className="hero-gold-shine not-italic text-[#B8860B]">Honest consistency.</em>
           </h1>
+          <p
+            lang="ta"
+            className="hero-item mt-2 text-lg text-[#2F6B3A] sm:text-xl"
+            style={{ fontFamily: "var(--font-tamil)" }}
+          >
+            தூய்மையான அரிசி. நேர்மையான தரம்.
+          </p>
 
           <p className="hero-item mt-5 max-w-xl text-[15px] leading-relaxed text-[#3D3428]/80 sm:text-base">
             For {JOURNEY.yearsExperience}+ years, {MILL.fullName} has milled rice the same way every
             batch — stone-milled, hand-sorted, and ready to ship from Sivagangai Main Road, Vellalur
             to your kitchen, your relatives, and family anywhere in the world.
           </p>
+          <p
+            lang="ta"
+            className="hero-item mt-2 max-w-xl text-sm leading-relaxed text-[#3D3428]/70"
+            style={{ fontFamily: "var(--font-tamil)" }}
+          >
+            {JOURNEY.yearsExperience}+ ஆண்டுகளாக {MILL.tamilName} ஒரே முறையில் அரைக்கிறது — கல்
+            அரைப்பு, கையால் தேர்வு; வெள்ளலூரிலிருந்து உங்கள் வீட்டிற்கும் வெளிநாட்டு உறவினர்களுக்கும்
+            அனுப்ப தயார்.
+          </p>
 
           <div className="hero-item mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/products"
-              className="btn-shimmer rounded-full px-7 py-3.5 text-sm font-bold text-[#14261C] shadow-lg shadow-[#D4A017]/30 transition hover:scale-[1.03]"
+              className="btn-shimmer inline-flex flex-col items-center rounded-full px-7 py-3 text-sm font-bold leading-tight text-[#14261C] shadow-lg shadow-[#D4A017]/30 transition hover:scale-[1.03]"
             >
-              Explore Our Rice
+              <span>Explore Our Rice</span>
+              <span lang="ta" className="text-[10px] font-semibold opacity-80" style={{ fontFamily: "var(--font-tamil)" }}>
+                அரிசி பார்க்க
+              </span>
             </Link>
             <a
               href={`tel:${MILL.phone}`}
-              className="rounded-full border border-[#3D3428]/20 bg-white px-7 py-3.5 text-sm font-semibold text-[#14261C] transition hover:scale-[1.03] hover:border-[#2F6B3A] hover:bg-[#F5EDD8]"
+              className="inline-flex flex-col items-center rounded-full border border-[#3D3428]/20 bg-white px-7 py-3 text-sm font-semibold leading-tight text-[#14261C] transition hover:scale-[1.03] hover:border-[#2F6B3A] hover:bg-[#F5EDD8]"
             >
-              Call {MILL.phoneDisplay}
+              <span>Call {MILL.phoneDisplay}</span>
+              <span lang="ta" className="text-[10px] font-medium opacity-70" style={{ fontFamily: "var(--font-tamil)" }}>
+                அழைக்க
+              </span>
             </a>
           </div>
 
           <div className="hero-item mt-10 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-3">
             {[
-              { t: "Hand-sorted batches", d: "Checked before every pack" },
+              {
+                t: "Hand-sorted batches",
+                tTa: "கையால் தேர்ந்த தொகுப்பு",
+                d: "Checked before every pack",
+                dTa: "ஒவ்வொரு பைக்கும் பரிசோதனை",
+              },
               {
                 t: "Ship worldwide",
-                d: "Gift rice to family in Dubai, Singapore & beyond",
+                tTa: "உலகம் முழுவதும்",
+                d: "Gift rice to family abroad",
+                dTa: "வெளிநாட்டு உறவினர்களுக்கு பரிசு",
               },
-              { t: "Always available", d: `${MILL.hours} · stock ready` },
+              {
+                t: "Always available",
+                tTa: "எப்போதும் கிடைக்கும்",
+                d: `${MILL.hours} · stock ready`,
+                dTa: "ஸ்டாக் தயார்",
+              },
             ].map((chip) => (
               <div
                 key={chip.t}
                 className="card-hover-lift rounded-2xl border border-[#2F6B3A]/15 bg-white/80 px-4 py-3 text-left shadow-sm backdrop-blur-sm transition hover:-translate-y-1 hover:border-[#D4A017]/50 hover:shadow-md"
               >
                 <p className="text-sm font-bold text-[#1E4D2B]">{chip.t}</p>
+                <p lang="ta" className="text-[11px] text-[#2F6B3A]" style={{ fontFamily: "var(--font-tamil)" }}>
+                  {chip.tTa}
+                </p>
                 <p className="mt-0.5 text-xs text-stone-500">{chip.d}</p>
+                <p lang="ta" className="text-[10px] text-stone-400" style={{ fontFamily: "var(--font-tamil)" }}>
+                  {chip.dTa}
+                </p>
               </div>
             ))}
           </div>

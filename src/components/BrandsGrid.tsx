@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { getProductsBySegment } from "@/lib/products";
 import { formatINR } from "@/lib/format";
+import { UI } from "@/lib/ui-copy";
 
 const SEGMENTS = ["All", "Premium", "Popular", "Daily", "Boiled"] as const;
 
@@ -20,11 +21,24 @@ export function BrandsGrid() {
             className="text-3xl text-[#14261C] sm:text-4xl"
             style={{ fontFamily: "var(--font-yeseva)" }}
           >
-            Eight varieties. One Vellalur standard.
+            {UI.brands.title.en}
           </h2>
+          <p
+            lang="ta"
+            className="mt-2 text-lg text-[#2F6B3A]"
+            style={{ fontFamily: "var(--font-tamil)" }}
+          >
+            {UI.brands.title.ta}
+          </p>
           <p className="mt-3 text-sm leading-relaxed text-stone-600 sm:text-base">
-            Each pack is positioned for a distinct kitchen and budget — but every bag carries the same
-            promise: pure, consistent, mill-direct rice.
+            {UI.brands.body.en}
+          </p>
+          <p
+            lang="ta"
+            className="mt-2 text-sm leading-relaxed text-stone-500"
+            style={{ fontFamily: "var(--font-tamil)" }}
+          >
+            {UI.brands.body.ta}
           </p>
         </div>
 
@@ -35,6 +49,7 @@ export function BrandsGrid() {
         >
           {SEGMENTS.map((s) => {
             const active = segment === s;
+            const label = UI.brands.segments[s];
             return (
               <button
                 key={s}
@@ -42,13 +57,20 @@ export function BrandsGrid() {
                 type="button"
                 aria-selected={active}
                 onClick={() => setSegment(s)}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
+                className={`rounded-full px-4 py-2 text-sm font-semibold leading-tight transition ${
                   active
                     ? "bg-[#2F6B3A] text-white shadow-md"
                     : "bg-white text-[#3D3428] ring-1 ring-stone-200 hover:ring-[#2F6B3A]/40"
                 }`}
               >
-                {s}
+                <span className="block">{label.en}</span>
+                <span
+                  lang="ta"
+                  className="block text-[10px] font-medium opacity-80"
+                  style={{ fontFamily: "var(--font-tamil)" }}
+                >
+                  {label.ta}
+                </span>
               </button>
             );
           })}

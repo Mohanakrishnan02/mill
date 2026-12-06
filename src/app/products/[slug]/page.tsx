@@ -7,6 +7,7 @@ import { Check, Truck, Shield, ChevronLeft, ChevronRight } from "lucide-react";
 import { getProductBySlug, getAdjacentProducts } from "@/lib/products";
 import { useCart } from "@/context/CartContext";
 import { formatINR, calcDiscountPercent } from "@/lib/format";
+import { PRODUCT_DESC_TA } from "@/lib/ui-copy";
 import { ProductImage } from "@/components/ProductImage";
 import { DELIVERY } from "@/lib/mill-config";
 
@@ -125,6 +126,15 @@ export default function ProductDetailPage({
           </div>
 
           <p className="mt-4 leading-relaxed text-stone-600">{product.description}</p>
+          {PRODUCT_DESC_TA[product.slug] && (
+            <p
+              lang="ta"
+              className="mt-2 leading-relaxed text-stone-500"
+              style={{ fontFamily: "var(--font-tamil)" }}
+            >
+              {PRODUCT_DESC_TA[product.slug]}
+            </p>
+          )}
 
           <div className="mt-6">
             <p className="text-sm font-semibold text-stone-700">Select Pack Size</p>

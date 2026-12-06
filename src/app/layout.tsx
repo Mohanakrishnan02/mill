@@ -30,7 +30,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${yeseva.variable} ${tamil.variable} h-full`}>
+    <html lang="en-IN" className={`${inter.variable} ${yeseva.variable} ${tamil.variable} h-full`}>
       <body className="min-h-full flex flex-col bg-[#FAF6EB] pb-16 font-sans antialiased md:pb-0">
         <Providers>
           <Header />

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getFeaturedProducts } from "@/lib/products";
+import { PRODUCT_DESC_TA, UI } from "@/lib/ui-copy";
 
 export function FeaturedStory() {
   const featured = getFeaturedProducts();
@@ -13,11 +14,24 @@ export function FeaturedStory() {
             className="text-3xl text-[#14261C] sm:text-4xl"
             style={{ fontFamily: "var(--font-yeseva)" }}
           >
-            Rice you don&apos;t have to think about
+            {UI.featured.title.en}
           </h2>
+          <p
+            lang="ta"
+            className="mt-2 text-lg text-[#2F6B3A]"
+            style={{ fontFamily: "var(--font-tamil)" }}
+          >
+            {UI.featured.title.ta}
+          </p>
           <p className="mt-3 text-sm leading-relaxed text-stone-600 sm:text-base">
-            Great rice isn&apos;t a special occasion — it&apos;s the quiet confidence that tonight&apos;s
-            pot will turn out exactly like last night&apos;s. That&apos;s what we mill for in Vellalur.
+            {UI.featured.body.en}
+          </p>
+          <p
+            lang="ta"
+            className="mt-2 text-sm leading-relaxed text-stone-500"
+            style={{ fontFamily: "var(--font-tamil)" }}
+          >
+            {UI.featured.body.ta}
           </p>
         </div>
 
@@ -52,8 +66,17 @@ export function FeaturedStory() {
                     {tagline}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-stone-600">{p.description}</p>
+                  {PRODUCT_DESC_TA[p.slug] && (
+                    <p
+                      lang="ta"
+                      className="mt-1.5 text-sm leading-relaxed text-stone-500"
+                      style={{ fontFamily: "var(--font-tamil)" }}
+                    >
+                      {PRODUCT_DESC_TA[p.slug]}
+                    </p>
+                  )}
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {[p.badgeLabel, "1–25 kg packs", "Mill-direct"].map((chip) => (
+                    {[p.badgeLabel, "1–25 kg", "ஆலை நேரடி"].map((chip) => (
                       <span
                         key={chip}
                         className="rounded-full bg-[#2F6B3A]/10 px-3 py-1 text-[11px] font-semibold text-[#1E4D2B]"
@@ -64,9 +87,12 @@ export function FeaturedStory() {
                   </div>
                   <Link
                     href={`/products/${p.slug}`}
-                    className="mt-6 inline-flex rounded-full bg-[#2F6B3A] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#1E4D2B]"
+                    className="mt-6 inline-flex flex-col items-start rounded-full bg-[#2F6B3A] px-5 py-2.5 text-sm font-bold leading-tight text-white transition hover:bg-[#1E4D2B]"
                   >
-                    Shop {p.name}
+                    <span>Shop {p.name}</span>
+                    <span lang="ta" className="text-[10px] font-semibold opacity-85" style={{ fontFamily: "var(--font-tamil)" }}>
+                      {p.tamil} வாங்க
+                    </span>
                   </Link>
                 </div>
               </article>

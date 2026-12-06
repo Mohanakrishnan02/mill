@@ -5,6 +5,7 @@ import { Product } from "@/types";
 import { formatINR, calcDiscountPercent } from "@/lib/format";
 import { useCart } from "@/context/CartContext";
 import { ProductImage } from "./ProductImage";
+import { PRODUCT_DESC_TA, UI } from "@/lib/ui-copy";
 
 const badgeColors: Record<string, string> = {
   popular: "bg-[#D4A017]",
@@ -62,26 +63,45 @@ export function ProductCard({ product }: ProductCardProps) {
           <p className="text-xs text-stone-600" style={{ fontFamily: "var(--font-tamil)" }}>{product.tamil}</p>
         )}
         <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-stone-500">{product.description}</p>
+        {PRODUCT_DESC_TA[product.slug] && (
+          <p
+            lang="ta"
+            className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-stone-400"
+            style={{ fontFamily: "var(--font-tamil)" }}
+          >
+            {PRODUCT_DESC_TA[product.slug]}
+          </p>
+        )}
         <div className="mt-2 flex items-baseline gap-1.5">
           <span className="text-lg font-extrabold text-stone-900">{formatINR(defaultVariant.price)}</span>
           {discount > 0 && (
-            <span className="text-[10px] font-bold text-[#2F6B3A]">{discount}% off</span>
+            <span className="text-[10px] font-bold text-[#2F6B3A]">
+              {discount}% {UI.product.off.en} · {UI.product.off.ta}
+            </span>
           )}
         </div>
-        <p className="text-[10px] text-stone-400">From {defaultVariant.label}</p>
+        <p className="text-[10px] text-stone-400">
+          {UI.product.from.en} / {UI.product.from.ta} {defaultVariant.label}
+        </p>
         <div className="mt-auto flex gap-1.5 pt-2">
           <button
             onClick={handleAddToCart}
             disabled={!defaultVariant.inStock}
-            className="flex-1 rounded border border-[#D4A017] bg-[#F5E9C0] py-2 text-[11px] font-bold text-[#1E4D2B] hover:bg-[#D4A017] hover:text-[#14261C] disabled:opacity-40"
+            className="flex-1 rounded border border-[#D4A017] bg-[#F5E9C0] px-1 py-1.5 text-[10px] font-bold leading-tight text-[#1E4D2B] hover:bg-[#D4A017] hover:text-[#14261C] disabled:opacity-40"
           >
-            ADD TO CART
+            <span className="block">{UI.product.addCart.en}</span>
+            <span lang="ta" className="block font-semibold opacity-80" style={{ fontFamily: "var(--font-tamil)" }}>
+              {UI.product.addCart.ta}
+            </span>
           </button>
           <Link
             href={`/products/${product.slug}`}
-            className="flex flex-1 items-center justify-center rounded bg-[#D4A017] py-2 text-[11px] font-bold text-[#14261C] hover:bg-[#E8C547]"
+            className="flex flex-1 flex-col items-center justify-center rounded bg-[#D4A017] px-1 py-1.5 text-[10px] font-bold leading-tight text-[#14261C] hover:bg-[#E8C547]"
           >
-            BUY NOW
+            <span>{UI.product.buyNow.en}</span>
+            <span lang="ta" className="font-semibold opacity-80" style={{ fontFamily: "var(--font-tamil)" }}>
+              {UI.product.buyNow.ta}
+            </span>
           </Link>
         </div>
       </div>

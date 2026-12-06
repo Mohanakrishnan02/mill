@@ -22,10 +22,10 @@ export function BottomNav() {
   }, []);
 
   const items = [
-    { href: "/", icon: Home, label: "Home" },
-    { href: "/products", icon: Store, label: "Shop" },
-    { action: "cart" as const, icon: ShoppingBag, label: "Cart" },
-    { href: `tel:${MILL.phone}`, icon: Phone, label: "Call" },
+    { href: "/", icon: Home, label: "Home", labelTa: "முகப்பு" },
+    { href: "/products", icon: Store, label: "Shop", labelTa: "கடை" },
+    { action: "cart" as const, icon: ShoppingBag, label: "Cart", labelTa: "வண்டி" },
+    { href: `tel:${MILL.phone}`, icon: Phone, label: "Call", labelTa: "அழை" },
   ];
 
   return (
@@ -46,7 +46,12 @@ export function BottomNav() {
                   {itemCount}
                 </span>
               )}
-              <span className="text-[10px] font-semibold">Cart</span>
+              <span className="text-[10px] font-semibold leading-tight">
+                Cart
+                <span className="mt-0.5 block text-[9px] font-medium opacity-70" style={{ fontFamily: "var(--font-tamil)" }}>
+                  வண்டி
+                </span>
+              </span>
             </button>
           );
         }
@@ -71,7 +76,16 @@ export function BottomNav() {
             }`}
           >
             <Icon className="h-5 w-5" />
-            <span className="text-[10px] font-semibold">{item.label}</span>
+            <span className="text-[10px] font-semibold leading-tight">
+              {item.label}
+              <span
+                lang="ta"
+                className="mt-0.5 block text-[9px] font-medium opacity-70"
+                style={{ fontFamily: "var(--font-tamil)" }}
+              >
+                {item.labelTa}
+              </span>
+            </span>
           </Link>
         );
       })}

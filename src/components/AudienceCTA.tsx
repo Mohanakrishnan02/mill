@@ -11,6 +11,13 @@ export function AudienceCTA() {
         >
           For your kitchen — or for family far away
         </h2>
+        <p
+          lang="ta"
+          className="mt-2 text-center text-lg text-[#2F6B3A]"
+          style={{ fontFamily: "var(--font-tamil)" }}
+        >
+          உங்கள் சமையலறைக்கு — அல்லது தூரத்து குடும்பத்திற்கு
+        </p>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <div className="trend-card rounded-3xl border border-stone-200 bg-white p-7 shadow-sm">

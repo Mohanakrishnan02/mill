@@ -1,16 +1,21 @@
 import { MILL } from "@/lib/mill-config";
+import { UI } from "@/lib/ui-copy";
 
 export function ContactSection() {
   const lines = [
     {
-      label: "Rice order",
+      label: UI.contact.order.en,
+      labelTa: UI.contact.order.ta,
       name: "Order counter",
+      nameTa: "ஆர்டர் கவுண்டர்",
       phone: MILL.phone,
       display: MILL.phoneDisplay,
     },
     {
-      label: "Mill desk",
+      label: UI.contact.millDesk.en,
+      labelTa: UI.contact.millDesk.ta,
       name: "Operations",
+      nameTa: "ஆலை செயல்பாடு",
       phone: MILL.millAlertPhone,
       display: MILL.millAlertDisplay,
     },
@@ -24,10 +29,24 @@ export function ContactSection() {
             className="text-3xl text-[#14261C] sm:text-4xl"
             style={{ fontFamily: "var(--font-yeseva)" }}
           >
-            One call away
+            {UI.contact.title.en}
           </h2>
+          <p
+            lang="ta"
+            className="mt-2 text-lg text-[#2F6B3A]"
+            style={{ fontFamily: "var(--font-tamil)" }}
+          >
+            {UI.contact.title.ta}
+          </p>
           <p className="mt-3 text-sm leading-relaxed text-stone-600 sm:text-base">
-            Whether you need today&apos;s rice for home or a bulk quote — our Vellalur team picks up.
+            {UI.contact.body.en}
+          </p>
+          <p
+            lang="ta"
+            className="mt-2 text-sm leading-relaxed text-stone-500"
+            style={{ fontFamily: "var(--font-tamil)" }}
+          >
+            {UI.contact.body.ta}
           </p>
         </div>
 
@@ -39,10 +58,18 @@ export function ContactSection() {
               className="rounded-3xl border border-stone-200 bg-[#FAF6EB] p-6 transition hover:border-[#D4A017]/50 hover:shadow-md"
             >
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#B8860B]">
-                {line.label}
+                {line.label} ·{" "}
+                <span lang="ta" style={{ fontFamily: "var(--font-tamil)" }}>
+                  {line.labelTa}
+                </span>
               </p>
               <p className="mt-2 text-lg font-bold text-[#14261C]">{line.name}</p>
-              <p className="mt-1 text-sm text-[#2F6B3A]">{line.display} — tap to call</p>
+              <p lang="ta" className="text-sm text-[#2F6B3A]" style={{ fontFamily: "var(--font-tamil)" }}>
+                {line.nameTa}
+              </p>
+              <p className="mt-1 text-sm text-[#2F6B3A]">
+                {line.display} — {UI.contact.tap.en} / {UI.contact.tap.ta}
+              </p>
             </a>
           ))}
         </div>

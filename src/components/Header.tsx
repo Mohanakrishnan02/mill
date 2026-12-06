@@ -11,17 +11,25 @@ import { searchProducts, getProductBySlug } from "@/lib/products";
 import { scrollToSection, scrollToHome, useActiveSection } from "@/hooks/useActiveSection";
 import { ProductImage } from "./ProductImage";
 import { MillLogo } from "./MillLogo";
+import { BiLabel } from "./Bilingual";
+import { UI } from "@/lib/ui-copy";
 
 type NavItem =
-  | { type: "page"; href: string; label: string }
-  | { type: "section"; sectionId: string; href: string; label: string };
+  | { type: "page"; href: string; label: string; labelTa: string }
+  | { type: "section"; sectionId: string; href: string; label: string; labelTa: string };
 
-/** Keep header lean — 4 primary destinations */
+/** Keep header lean — 4 primary destinations (EN + TA) */
 const navItems: NavItem[] = [
-  { type: "page", href: "/", label: "Home" },
-  { type: "section", sectionId: "story", href: "/#story", label: "Story" },
-  { type: "page", href: "/products", label: "Shop" },
-  { type: "section", sectionId: "contact", href: "/#contact", label: "Contact" },
+  { type: "page", href: "/", label: UI.nav.home.en, labelTa: UI.nav.home.ta },
+  { type: "section", sectionId: "story", href: "/#story", label: UI.nav.story.en, labelTa: UI.nav.story.ta },
+  { type: "page", href: "/products", label: UI.nav.shop.en, labelTa: UI.nav.shop.ta },
+  {
+    type: "section",
+    sectionId: "contact",
+    href: "/#contact",
+    label: UI.nav.contact.en,
+    labelTa: UI.nav.contact.ta,
+  },
 ];
 
 function NavLinks({
@@ -85,6 +93,21 @@ function NavLink({
     ? `block w-full px-3 py-2.5 text-sm transition-colors ${mobileCls}`
     : `relative rounded-full px-3 py-1.5 text-sm font-medium transition-all duration-300 ${desktopCls}`;
 
+  const label = mobile ? (
+    <BiLabel en={item.label} ta={item.labelTa} />
+  ) : (
+    <span className="inline-flex items-baseline gap-1">
+      {item.label}
+      <span
+        lang="ta"
+        className="hidden text-[10px] font-normal opacity-80 lg:inline"
+        style={{ fontFamily: "var(--font-tamil)" }}
+      >
+        · {item.labelTa}
+      </span>
+    </span>
+  );
+
   if (item.type === "section") {
     return (
       <Link
@@ -99,7 +122,7 @@ function NavLink({
         className={className}
         aria-current={active ? "true" : undefined}
       >
-        {item.label}
+        {label}
       </Link>
     );
   }
@@ -117,7 +140,7 @@ function NavLink({
       className={className}
       aria-current={active ? "true" : undefined}
     >
-      {item.label}
+      {label}
     </Link>
   );
 }
