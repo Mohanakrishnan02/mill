@@ -13,8 +13,8 @@ export const UI = {
     title1: { en: "Pure rice.", ta: "தூய்மையான அரிசி." },
     title2: { en: "Honest consistency.", ta: "நேர்மையான தரம்." },
     body: {
-      en: "For 23+ years, Kannan Rice Mill has milled rice the same way every batch — stone-milled, hand-sorted, and ready to ship from Sivagangai Main Road, Vellalur to your kitchen, your relatives, and family anywhere in the world.",
-      ta: "23+ ஆண்டுகளாக கண்ணன் ரைஸ் மில் ஒரே முறையில் அரைக்கிறது — கல் அரைப்பு, கையால் தேர்வு; வெள்ளலூர் சிவகங்கை மெயின் ரோட்டில் இருந்து உங்கள் வீட்டிற்கும், வெளிநாட்டு உறவினர்களுக்கும் அனுப்ப தயார்.",
+      en: "A family milling story — from Appa's worker days and leased mills, through Amma's care after 2021, to the son strengthening Kannan Rice Mill. Same process every batch; ship from Vellalur to kitchens worldwide.",
+      ta: "குடும்ப அரைப்பு கதை — அப்பாவின் தொழிலாளி நாட்கள் மற்றும் குத்தகை ஆலைகள், 2021க்குப் பிறகு அம்மாவின் பராமரிப்பு, மகன் வலுப்படுத்தும் கண்ணன் ரைஸ் மில். ஒவ்வொரு தொகுப்பும் அதே முறை; வெள்ளலூரிலிருந்து உலக சமையலறைகள் வரை.",
     },
     explore: { en: "Explore Our Rice", ta: "அரிசி பார்க்க" },
     call: { en: "Call", ta: "அழைக்க" },

@@ -188,40 +188,42 @@ export function JourneySection() {
               className="text-2xl font-bold"
               style={{ fontFamily: "var(--font-yeseva)" }}
             >
-              From Father to Son — <span className="text-[#E8C547]">Every Grain</span>
+              Father → Mother → Son — <span className="text-[#E8C547]">Every Grain</span>
             </h3>
             <p
               className="text-base text-[#E8C547]/90"
               style={{ fontFamily: "var(--font-tamil)" }}
             >
-              தந்தையிடமிருந்து மகன் வரை — தலைமுறை பாரம்பரியம்
+              தந்தை → தாய் → மகன் — தலைமுறை பாரம்பரியம்
             </p>
             <p className="text-sm leading-relaxed text-white/70">
-              Our father started this rice mill and ran it for 20 years — stone-milled rice, honest
-              weight, and no shortcuts. Today, his son carries forward the exact same process his
-              father taught, from paddy fields to your kitchen.
+              Appa began as a mill worker, then ran leased mills for decades — including the chapter
+              where people called it Kannan Rice Mill. After 10 May 2021, Amma kept his procedures
+              alive. Today the son — after Chennai work experience — strengthens the same brand from
+              Vellalur to kitchens worldwide.
             </p>
             <p
               className="text-sm leading-relaxed text-white/55"
               style={{ fontFamily: "var(--font-tamil)" }}
             >
-              எங்கள் தந்தை இந்த நெல் ஆலையை தொடங்கி 20 ஆண்டுகள் நடத்தினார் — கல் அரைப்பு,
-              நேர்மையான எடை, குறுக்கு வழி இல்லை. இன்று அவரது மகன் தந்தை கற்ற அதே முறையையே
-              தொடர்கிறார் — நெல் வயலில் இருந்து உங்கள் சமையலறை வரை.
+              அப்பா தொழிலாளியாக தொடங்கி குத்தகை ஆலைகள் நடத்தினார் — கண்ணன் ரைஸ் மில் என்ற பெயர்
+              மக்களிடம் பிரபலமானது. 2021 மே 10க்குப் பிறகு அம்மா அதே முறையைத் தொடர்ந்தார். இன்று
+              மகன் சென்னை அனுபவத்துடன் அதே பிராண்டை வெள்ளலூரிலிருந்து உலக சமையலறைகள் வரை
+              வலுப்படுத்துகிறார்.
             </p>
             <ul className="space-y-3">
               {[
                 {
-                  en: "Father's generation — started and ran the mill for 20 years",
-                  ta: "தந்தை தலைமுறை — 20 ஆண்டுகள் பாரம்பரிய முறையில் ஆலை நடத்தினார்",
+                  en: "Father — worker to leases; people knew the name Kannan Rice Mill",
+                  ta: "தந்தை — தொழிலாளியிலிருந்து குத்தகை வரை; கண்ணன் ரைஸ் மில் என்ற பெயர்",
                 },
                 {
-                  en: "Son's generation — continues the same process his father taught",
-                  ta: "மகன் தலைமுறை — தந்தை கற்ற அதே அரைப்பு முறையை தொடர்கிறார்",
+                  en: "Mother — took over after 10 May 2021 and kept father's process",
+                  ta: "தாய் — 2021 மே 10க்குப் பிறகு ஆலையை ஏற்று அப்பா முறையைத் தொடர்ந்தார்",
                 },
                 {
-                  en: "Trusted by homes, caterers & temples across Vellalur & Madurai",
-                  ta: "வெள்ளலூர், மதுரை வீடுகள், உணவு விருந்து நிறுவனங்கள், கோவில்கள் நம்பும் தரம்",
+                  en: "Son — Chennai career, then mill takeover; brand grows stronger",
+                  ta: "மகன் — சென்னை வேலைக்குப் பிறகு ஆலை ஏற்பு; பிராண்ட் வலுப்படுகிறது",
                 },
               ].map((item, i) => (
                 <li
@@ -269,7 +271,7 @@ export function JourneySection() {
             <div className="space-y-8">
               {journeyMilestones.map((m, i) => (
                 <div
-                  key={m.year}
+                  key={`${m.year}-${m.titleEn}`}
                   className={`relative grid items-center gap-4 sm:grid-cols-2 sm:gap-8 ${timeline.visible ? "journey-fade-up" : "opacity-0"}`}
                   style={{ animationDelay: `${0.1 + i * 0.15}s` }}
                 >
@@ -277,6 +279,7 @@ export function JourneySection() {
                     className={`${i % 2 === 0 ? "sm:text-right sm:pr-10" : "sm:order-2 sm:pl-10"}`}
                   >
                     <span className="inline-block rounded-full bg-[#D4A017] px-3 py-1 text-xs font-bold">
+                      {m.emoji ? `${m.emoji} ` : ""}
                       {m.year}
                     </span>
                     <h4 className="mt-2 text-lg font-bold">{m.titleEn}</h4>
@@ -293,6 +296,11 @@ export function JourneySection() {
                     >
                       {m.descTa}
                     </p>
+                    {m.quoteEn && (
+                      <p className="mt-2 text-xs italic text-[#E8C547]/85">
+                        “{m.quoteEn}”
+                      </p>
+                    )}
                   </div>
                   <div
                     className={`hidden sm:block ${i % 2 === 0 ? "sm:order-2" : ""}`}

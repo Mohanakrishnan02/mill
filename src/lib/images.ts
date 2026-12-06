@@ -20,7 +20,7 @@ export const IMAGES = {
     milling: pexels(4110256),
     sorting: pexels(4110251),
     packing: "/images/packed-delivered.png",
-    legacyFatherSon: "/images/father-son-legacy.png",
+    legacyFatherSon: "/images/father-son-legacy.jpg",
     pureRiceTrust: "/images/pure-rice-trust.png",
     fieldToFamily: "/images/field-to-family.jpg",
   },

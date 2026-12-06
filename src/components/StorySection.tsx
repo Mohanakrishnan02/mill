@@ -1,31 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { JOURNEY, journeyMilestones } from "@/lib/journey-content";
+import {
+  JOURNEY,
+  familyGenerations,
+  journeyMilestones,
+  storyQuotes,
+} from "@/lib/journey-content";
 import { LegacyGenerationImage } from "@/components/LegacyGenerationImage";
-
-const GENERATIONS = [
-  {
-    emoji: "👨‍🌾",
-    title: "Father — 20 years at the mill",
-    titleTa: "தந்தை — 20 ஆண்டுகள் ஆலை",
-    desc: "He started the mill and ran it with stone milling, honest weight, and no shortcuts — every bag measured the same way.",
-  },
-  {
-    emoji: "👨‍👦",
-    title: "Son — same process, next chapter",
-    titleTa: "மகன் — அதே முறை, அடுத்த தலைமுறை",
-    desc: "Today his son carries forward exactly what his father taught — from paddy fields to your kitchen, and to family abroad.",
-  },
-  {
-    emoji: "🌍",
-    title: "Your family — anywhere",
-    titleTa: "உங்கள் குடும்பம் — எங்கும்",
-    desc: "Homes near Vellalur, cities across India, and relatives in Dubai, Singapore & worldwide enjoy the same trusted rice.",
-  },
-];
-
-const MILESTONE_EMOJI = ["🌱", "🤝", "🍚", "🚀"] as const;
+import { useLanguage } from "@/context/LanguageContext";
 
 function useInView(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null);
@@ -83,9 +66,11 @@ function AnimatedDigit({
 }
 
 export function StorySection() {
+  const { isTa, pair } = useLanguage();
   const intro = useInView(0.12);
   const gens = useInView(0.12);
-  const timeline = useInView(0.1);
+  const timeline = useInView(0.08);
+  const quotes = useInView(0.1);
 
   return (
     <section
@@ -100,102 +85,156 @@ export function StorySection() {
       >
         <div className="mx-auto max-w-3xl text-center">
           <p className="inline-flex items-center gap-2 rounded-full border border-[#E8C547]/35 bg-[#E8C547]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#E8C547]">
-            📖 Our Story · எங்கள் கதை
+            📖 {isTa ? "எங்கள் உண்மையான கதை" : "Our true family story"}
           </p>
           <h2
             className="mt-5 text-3xl sm:text-4xl md:text-5xl"
-            style={{ fontFamily: "var(--font-yeseva)" }}
+            style={{ fontFamily: isTa ? "var(--font-tamil)" : "var(--font-yeseva)" }}
           >
             <span className="text-[#E8C547]">
               <AnimatedDigit target={JOURNEY.yearsExperience} suffix="+" active={intro.visible} />
             </span>{" "}
-            years. One family standard.
+            {isTa ? "ஆண்டுகள். ஒரு குடும்ப தரம்." : "years. One family standard."}
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-white/70 sm:text-base">
-            What began in {JOURNEY.foundedYear} as a local mill in Vellalur grew under a father&apos;s
-            hands — then passed to his son — without ever changing the rule: every bag must cook the
-            way the last one did.
+          <p
+            className="mt-4 text-sm leading-relaxed text-white/70 sm:text-base"
+            style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+          >
+            {isTa
+              ? "தொழிலாளியாக தொடங்கிய அப்பா — குத்தகை ஆலைகள் — கண்ணன் ரைஸ் மில் என்ற பெயர் — மகனின் கல்விக்கான இடம்பெயர்வுகள் — 2021 மே 10 அன்று அப்பா மறைவுக்குப் பிறகு அம்மா தொடர்ச்சி — பிறகு மகன் சென்னை அனுபவத்துடன் ஆலையை ஏற்று வளர்த்தல். இதுவே எங்கள் கதை."
+              : "From Appa as a mill worker, through leased mills where neighbours learned the name Kannan Rice Mill, through moves for his son's education, through Amma holding the mill after 10 May 2021, to the son returning from a Chennai career — this is our real story."}
           </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-2xl" aria-hidden>
-            <span className="animate-float">🌾</span>
-            <span className="text-[#E8C547]/40">→</span>
-            <span className="animate-float" style={{ animationDelay: "0.4s" }}>
-              ⚙️
-            </span>
-            <span className="text-[#E8C547]/40">→</span>
-            <span className="animate-float" style={{ animationDelay: "0.8s" }}>
-              👨‍👩‍👧‍👦
-            </span>
-            <span className="text-[#E8C547]/40">→</span>
-            <span className="animate-float" style={{ animationDelay: "1.2s" }}>
-              🌍
-            </span>
-          </div>
+          <p
+            className="mt-2 text-sm leading-relaxed text-white/45"
+            style={!isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+          >
+            {!isTa
+              ? "தொழிலாளியாக தொடங்கிய அப்பா முதல் மகன் ஏற்ற கண்ணன் ரைஸ் மில் வரை — உண்மையான குடும்ப பயணம்."
+              : "From worker beginnings to Kannan Rice Mill today — a real family journey."}
+          </p>
         </div>
 
-        {/* Father → Son */}
+        {/* Father → Mother → Son */}
         <div
           ref={gens.ref}
           className={`mt-14 grid items-center gap-10 lg:grid-cols-2 ${gens.visible ? "journey-fade-up" : "opacity-0"}`}
         >
           <LegacyGenerationImage />
 
-          <div className="space-y-5">
-            <h3 className="text-2xl font-bold sm:text-3xl" style={{ fontFamily: "var(--font-yeseva)" }}>
-              From Father to Son —{" "}
-              <span className="text-[#E8C547]">Every Grain</span>
+          <div className="space-y-4">
+            <h3
+              className="text-2xl font-bold sm:text-3xl"
+              style={{ fontFamily: isTa ? "var(--font-tamil)" : "var(--font-yeseva)" }}
+            >
+              {isTa ? (
+                <>
+                  தந்தை → தாய் → மகன் —{" "}
+                  <span className="text-[#E8C547]">ஒவ்வொரு தானியமும்</span>
+                </>
+              ) : (
+                <>
+                  Father → Mother → Son —{" "}
+                  <span className="text-[#E8C547]">Every Grain</span>
+                </>
+              )}
             </h3>
-            <p className="text-base text-[#E8C547]/90" style={{ fontFamily: "var(--font-tamil)" }}>
-              தந்தையிடமிருந்து மகன் வரை — தலைமுறை பாரம்பரியம்
-            </p>
-            <p className="text-sm leading-relaxed text-white/70">
-              Our father started this rice mill and ran it for{" "}
-              <strong className="text-[#E8C547]">20 years</strong> — stone-milled rice, honest weight,
-              no shortcuts. Today his son continues the exact process his father taught, from paddy
-              fields to kitchens near and far.
-            </p>
 
             <ul className="space-y-4">
-              {GENERATIONS.map((g, i) => (
-                <li
-                  key={g.title}
-                  className={`flex gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 ${
-                    gens.visible ? "journey-slide-in" : "opacity-0"
-                  }`}
-                  style={{ animationDelay: `${0.15 + i * 0.12}s` }}
-                >
-                  <span
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E8C547]/15 text-xl"
-                    aria-hidden
+              {familyGenerations.map((g, i) => {
+                const title = pair({ en: g.titleEn, ta: g.titleTa });
+                const desc = pair({ en: g.descEn, ta: g.descTa });
+                const quote = pair({ en: g.quoteEn, ta: g.quoteTa });
+                return (
+                  <li
+                    key={g.titleEn}
+                    className={`rounded-2xl border border-white/10 bg-white/5 p-4 ${
+                      gens.visible ? "journey-slide-in" : "opacity-0"
+                    }`}
+                    style={{ animationDelay: `${0.12 + i * 0.12}s` }}
                   >
-                    {g.emoji}
-                  </span>
-                  <div>
-                    <p className="font-semibold text-white">{g.title}</p>
-                    <p
-                      className="mt-0.5 text-xs text-[#E8C547]/80"
-                      style={{ fontFamily: "var(--font-tamil)" }}
-                    >
-                      {g.titleTa}
-                    </p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-white/65">{g.desc}</p>
-                  </div>
-                </li>
-              ))}
+                    <div className="flex gap-3">
+                      <span
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E8C547]/15 text-xl"
+                        aria-hidden
+                      >
+                        {g.emoji}
+                      </span>
+                      <div className="min-w-0">
+                        <p
+                          className="font-semibold text-white"
+                          style={title.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                        >
+                          {title.primary}
+                        </p>
+                        <p
+                          className="mt-0.5 text-xs text-[#E8C547]/80"
+                          style={!title.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                        >
+                          {title.secondary}
+                        </p>
+                        <p
+                          className="mt-2 text-sm leading-relaxed text-white/65"
+                          style={desc.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                        >
+                          {desc.primary}
+                        </p>
+                        <p
+                          className="mt-2 border-l-2 border-[#E8C547]/50 pl-3 text-sm italic text-[#E8C547]/90"
+                          style={quote.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                        >
+                          “{quote.primary}”
+                        </p>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
 
-        {/* Full timeline with years (digits restored) */}
+        {/* Quotes strip */}
+        <div
+          ref={quotes.ref}
+          className={`mt-14 grid gap-4 sm:grid-cols-3 ${quotes.visible ? "journey-fade-up" : "opacity-0"}`}
+        >
+          {storyQuotes.map((q) => {
+            const line = pair({ en: q.en, ta: q.ta });
+            const by = pair({ en: q.byEn, ta: q.byTa });
+            return (
+              <blockquote
+                key={q.en}
+                className="rounded-2xl border border-[#E8C547]/25 bg-[#E8C547]/10 p-5"
+              >
+                <p
+                  className="text-sm leading-relaxed text-[#E8C547]"
+                  style={line.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                >
+                  “{line.primary}”
+                </p>
+                <p
+                  className="mt-2 text-[11px] text-white/50"
+                  style={by.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                >
+                  {by.primary}
+                </p>
+              </blockquote>
+            );
+          })}
+        </div>
+
+        {/* Full timeline */}
         <div ref={timeline.ref} className="mt-16">
           <h3
             className="text-center text-xl font-bold sm:text-2xl"
-            style={{ fontFamily: "var(--font-yeseva)" }}
+            style={{ fontFamily: isTa ? "var(--font-tamil)" : "var(--font-yeseva)" }}
           >
-            🗓️ The road from {JOURNEY.foundedYear} to today
+            {isTa ? "🗓️ அப்பாவின் பாதையிலிருந்து இன்று வரை" : "🗓️ From Appa's path to today"}
           </h3>
           <p className="mx-auto mt-2 max-w-xl text-center text-sm text-white/55">
-            Four chapters. One promise of consistency.
+            {isTa
+              ? "தொழிலாளி → குத்தகை → கண்ணன் பெயர் → இடம்பெயர்வு → அம்மா → மகன்"
+              : "Worker → leases → Kannan name → moves → Amma → Son"}
           </p>
 
           <div className="relative mx-auto mt-10 max-w-4xl">
@@ -209,32 +248,58 @@ export function StorySection() {
             <ol className="space-y-8">
               {journeyMilestones.map((m, i) => {
                 const left = i % 2 === 0;
+                const title = pair({ en: m.titleEn, ta: m.titleTa });
+                const desc = pair({ en: m.descEn, ta: m.descTa });
+                const quote =
+                  m.quoteEn && m.quoteTa
+                    ? pair({ en: m.quoteEn, ta: m.quoteTa })
+                    : null;
                 return (
                   <li
-                    key={m.year}
+                    key={`${m.year}-${m.titleEn}`}
                     className={`relative flex flex-col gap-3 sm:flex-row sm:items-start ${
                       left ? "sm:flex-row" : "sm:flex-row-reverse"
                     } ${timeline.visible ? "journey-fade-up" : "opacity-0"}`}
-                    style={{ animationDelay: `${0.12 + i * 0.14}s` }}
+                    style={{ animationDelay: `${0.1 + i * 0.1}s` }}
                   >
                     <div className={`flex-1 ${left ? "sm:pr-10 sm:text-right" : "sm:pl-10"}`}>
                       <div className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm transition hover:border-[#E8C547]/35">
                         <p className="text-2xl" aria-hidden>
-                          {MILESTONE_EMOJI[i] ?? "✦"}
+                          {m.emoji ?? "✦"}
                         </p>
                         <p className="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-[#E8C547]">
                           {m.year}
                         </p>
-                        <h4 className="mt-1 text-lg font-semibold" style={{ fontFamily: "var(--font-yeseva)" }}>
-                          {m.titleEn}
+                        <h4
+                          className="mt-1 text-lg font-semibold"
+                          style={
+                            title.primaryIsTa
+                              ? { fontFamily: "var(--font-tamil)" }
+                              : { fontFamily: "var(--font-yeseva)" }
+                          }
+                        >
+                          {title.primary}
                         </h4>
                         <p
                           className="mt-0.5 text-sm text-[#E8C547]/75"
-                          style={{ fontFamily: "var(--font-tamil)" }}
+                          style={!title.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
                         >
-                          {m.titleTa}
+                          {title.secondary}
                         </p>
-                        <p className="mt-2 text-sm leading-relaxed text-white/65">{m.descEn}</p>
+                        <p
+                          className="mt-2 text-sm leading-relaxed text-white/65"
+                          style={desc.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                        >
+                          {desc.primary}
+                        </p>
+                        {quote && (
+                          <p
+                            className="mt-3 text-xs italic text-[#E8C547]/85"
+                            style={quote.primaryIsTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+                          >
+                            “{quote.primary}”
+                          </p>
+                        )}
                       </div>
                     </div>
 
@@ -252,18 +317,18 @@ export function StorySection() {
         </div>
 
         <div className="mt-14 flex flex-wrap items-center justify-center gap-2 text-center text-sm text-white/60">
-          <span className="rounded-full border border-[#E8C547]/30 px-3 py-1.5 text-[#E8C547]">
-            ✨ Standard quality
-          </span>
-          <span className="rounded-full border border-[#E8C547]/30 px-3 py-1.5 text-[#E8C547]">
-            ⚖️ Honest weight
-          </span>
-          <span className="rounded-full border border-[#E8C547]/30 px-3 py-1.5 text-[#E8C547]">
-            🚚 On-time service
-          </span>
-          <span className="rounded-full border border-[#E8C547]/30 px-3 py-1.5 text-[#E8C547]">
-            ❤️ Trust & integrity
-          </span>
+          {(isTa
+            ? ["✨ தரமான அரிசி", "⚖️ நேர்மையான எடை", "❤️ குடும்ப நம்பிக்கை", "🌍 உலக அனுப்புதல்"]
+            : ["✨ Standard quality", "⚖️ Honest weight", "❤️ Family trust", "🌍 Ship worldwide"]
+          ).map((v) => (
+            <span
+              key={v}
+              className="rounded-full border border-[#E8C547]/30 px-3 py-1.5 text-[#E8C547]"
+              style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
+            >
+              {v}
+            </span>
+          ))}
         </div>
       </div>
     </section>
