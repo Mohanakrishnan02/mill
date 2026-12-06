@@ -20,9 +20,10 @@ export function HeroSection() {
       <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:py-14">
         <div className="hero-stagger text-left">
           <p
-            className="hero-item inline-flex items-center rounded-2xl border border-[#2F6B3A]/20 bg-[#2F6B3A] px-4 py-2 text-[11px] font-bold tracking-[0.06em] text-[#E8C547]"
+            className="hero-item inline-flex items-center gap-2 rounded-full border border-[#D4A017]/45 bg-gradient-to-r from-[#FFF8E7] to-[#F5EDD8] px-4 py-2 text-[12px] font-semibold tracking-wide text-[#1E4D2B] shadow-sm"
             style={isTa ? { fontFamily: "var(--font-tamil)" } : undefined}
           >
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2F6B3A]" aria-hidden />
             {t(UI.hero.badge)}
           </p>
 

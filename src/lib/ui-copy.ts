@@ -9,7 +9,7 @@ export const UI = {
     call: { en: "Call", ta: "அழை" },
   },
   hero: {
-    badge: { en: "Vellalur mill · Since 2003", ta: "வெள்ளலூர் ஆலை · 2003 முதல்" },
+    badge: { en: "🌾 Mill-fresh · Hand-sorted daily", ta: "🌾 ஆலை புதிய · தினம் கையால் தேர்வு" },
     title1: { en: "Fresh mill rice.", ta: "ஆலை புதிய அரிசி." },
     title2: { en: "Same taste every bag.", ta: "ஒவ்வொரு பையும் ஒரே சுவை." },
     body: {
