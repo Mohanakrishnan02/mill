@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Package, Truck, ExternalLink, CheckCircle2, Circle, Loader2 } from "lucide-react";
 import { EKART } from "@/lib/delivery-config";
 import { MILL, DELIVERY } from "@/lib/mill-config";
@@ -20,7 +21,8 @@ function statusIndex(status: OrderStatus | string): number {
   return i >= 0 ? i : 0;
 }
 
-export default function TrackOrderPage() {
+function TrackOrderContent() {
+  const searchParams = useSearchParams();
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -32,10 +34,10 @@ export default function TrackOrderPage() {
     window.open(`${EKART.trackingBaseUrl}${encodeURIComponent(id)}`, "_blank", "noopener,noreferrer");
   };
 
-  const lookupOrder = async () => {
-    const orderId = query.trim();
+  const lookupOrder = async (idOverride?: string) => {
+    const orderId = (idOverride ?? query).trim();
     if (!orderId) {
-      setError("Enter your KRM order ID");
+      setError("Enter your KRM order ID / Tracking ID");
       return;
     }
     setLoading(true);
@@ -55,6 +57,15 @@ export default function TrackOrderPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const fromUrl = searchParams.get("orderId") || searchParams.get("trackingId");
+    if (fromUrl) {
+      setQuery(fromUrl.toUpperCase());
+      void lookupOrder(fromUrl);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
 
   const activeIdx = order ? statusIndex(order.status) : -1;
 
@@ -88,7 +99,7 @@ export default function TrackOrderPage() {
         />
         <button
           type="button"
-          onClick={lookupOrder}
+          onClick={() => void lookupOrder()}
           disabled={loading}
           className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-[#2F6B3A] py-3 text-sm font-bold text-white hover:bg-[#1E4D2B] disabled:opacity-60"
         >
@@ -168,5 +179,13 @@ export default function TrackOrderPage() {
         </Link>
       </div>
     </div>
+  );
+}
+
+export default function TrackOrderPage() {
+  return (
+    <Suspense fallback={<div className="py-20 text-center text-stone-500">Loading tracking…</div>}>
+      <TrackOrderContent />
+    </Suspense>
   );
 }

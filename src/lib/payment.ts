@@ -1,15 +1,18 @@
 /** Free payment helpers — UPI intent (no gateway fees) */
 
+import { BRAND_CONFIG } from "@/config/brand";
+
 export function isRazorpayConfigured(keyId?: string | null, keySecret?: string | null): boolean {
   return Boolean(keyId?.trim() && keySecret?.trim());
 }
 
+/** Prefer env; fall back to brand UPI so checkout works without forgetting .env */
 export function getUpiId(): string {
-  return (process.env.NEXT_PUBLIC_UPI_ID || "").trim();
+  return (process.env.NEXT_PUBLIC_UPI_ID || BRAND_CONFIG.upi.id || "").trim();
 }
 
 export function getUpiPayeeName(): string {
-  return (process.env.NEXT_PUBLIC_UPI_NAME || "Kannan Rice Mill").trim();
+  return (process.env.NEXT_PUBLIC_UPI_NAME || BRAND_CONFIG.upi.name || "Kannan Rice Mill").trim();
 }
 
 /** Build free UPI deep-link used by GPay / PhonePe / Paytm (no paid API) */

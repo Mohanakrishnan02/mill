@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
-import { CheckCircle, MessageCircle, Bell } from "lucide-react";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { CheckCircle, MessageCircle, Bell, Package } from "lucide-react";
 import { formatINR } from "@/lib/format";
 import { MILL } from "@/lib/mill-config";
 import { IMAGES } from "@/lib/images";
@@ -12,6 +12,7 @@ import { generateOrderId } from "@/lib/order-id";
 import {
   getCustomerWhatsAppUrl,
   getMillAlertWhatsAppUrl,
+  getTrackOrderUrl,
   loadOrderForWhatsApp,
   buildCustomerConfirmationMessage,
   buildMillAlertMessage,
@@ -48,8 +49,8 @@ function OrderSuccessContent() {
   const paymentId = params.get("paymentId");
   const orderId = params.get("orderId") || generateOrderId();
   const phone = params.get("phone") || "";
-  const awb = params.get("awb");
-  const tracking = params.get("tracking");
+  const awb = params.get("awb") || orderId;
+  const tracking = params.get("tracking") || getTrackOrderUrl(orderId);
   const isDemo = params.get("demo") === "1";
   const customerViaApiFromFulfill = params.get("customerViaApi") === "1";
   const millViaApiFromFulfill = params.get("millViaApi") === "1";
@@ -62,28 +63,57 @@ function OrderSuccessContent() {
   const [showMillCard, setShowMillCard] = useState(false);
   const [sending, setSending] = useState(false);
   const [sendAttempt, setSendAttempt] = useState(0);
+  const [waOpened, setWaOpened] = useState(false);
 
   const stored = loadOrderForWhatsApp();
-  const notifyPayload: OrderNotifyPayload = stored ?? {
-    orderId,
-    total,
-    phone,
-    paymentId: paymentId ?? undefined,
-    isDemo,
-  };
+  const notifyPayload: OrderNotifyPayload = useMemo(
+    () => ({
+      ...(stored ?? {
+        orderId,
+        total,
+        phone,
+        paymentId: paymentId ?? undefined,
+        isDemo,
+      }),
+      orderId,
+      total: stored?.total ?? total,
+      phone: stored?.phone || phone,
+      paymentId: paymentId ?? stored?.paymentId,
+      isDemo,
+      trackingId: awb,
+      trackingUrl: tracking,
+    }),
+    [stored, orderId, total, phone, paymentId, isDemo, awb, tracking]
+  );
 
   const customerWaUrl = getCustomerWhatsAppUrl(notifyPayload);
   const millWaUrl = getMillAlertWhatsAppUrl(notifyPayload);
   const customerPreview = buildCustomerConfirmationMessage(notifyPayload);
   const millPreview = buildMillAlertMessage(notifyPayload);
   const productImageSrc = notifyPayload.items?.[0]?.image || IMAGES.logoSeal;
+  const trackPageUrl = getTrackOrderUrl(orderId);
 
   useEffect(() => {
     const customerSentKey = `krm_wa_customer_${orderId}`;
     const millSentKey = `krm_wa_mill_${orderId}`;
+    const openedKey = `krm_wa_opened_${orderId}`;
 
     const t1 = setTimeout(() => setShowCustomerCard(true), 400);
     const t3 = setTimeout(() => setShowMillCard(true), 1200);
+
+    const openWhatsAppFallback = () => {
+      if (sessionStorage.getItem(openedKey) === "1") return;
+      if (!phone) return;
+      sessionStorage.setItem(openedKey, "1");
+      setWaOpened(true);
+      // Opens WhatsApp with pre-filled confirmation + Tracking ID — user taps Send
+      window.open(customerWaUrl, "_blank", "noopener,noreferrer");
+      setTimeout(() => {
+        window.open(millWaUrl, "_blank", "noopener,noreferrer");
+      }, 900);
+      setCustomerSent(true);
+      setMillSent(true);
+    };
 
     const sendBothWhatsAppMessages = async (attempt = 1) => {
       if (!phone) return;
@@ -137,21 +167,25 @@ function OrderSuccessContent() {
           return;
         }
 
-        if (attempt < 3) {
-          setTimeout(() => sendBothWhatsAppMessages(attempt + 1), 2500);
+        if (attempt < 2) {
+          setTimeout(() => sendBothWhatsAppMessages(attempt + 1), 2000);
           return;
         }
+
+        // No WhatsApp API configured — open WhatsApp chat with tracking message
         setSending(false);
+        openWhatsAppFallback();
       } catch {
-        if (attempt < 3) {
-          setTimeout(() => sendBothWhatsAppMessages(attempt + 1), 2500);
+        if (attempt < 2) {
+          setTimeout(() => sendBothWhatsAppMessages(attempt + 1), 2000);
         } else {
           setSending(false);
+          openWhatsAppFallback();
         }
       }
     };
 
-    const t2 = setTimeout(() => sendBothWhatsAppMessages(1), 400);
+    const t2 = setTimeout(() => sendBothWhatsAppMessages(1), 500);
 
     return () => {
       clearTimeout(t1);
@@ -165,11 +199,7 @@ function OrderSuccessContent() {
     customerViaApiFromFulfill,
     millViaApiFromFulfill,
     orderId,
-    notifyPayload.orderId,
-    notifyPayload.phone,
-    notifyPayload.total,
-    notifyPayload.paymentId,
-    notifyPayload.isDemo,
+    notifyPayload,
   ]);
 
   return (
@@ -179,109 +209,91 @@ function OrderSuccessContent() {
           <CheckCircle className="h-9 w-9 text-[#2F6B3A]" />
         </div>
         <h1 className="mt-6 text-2xl font-bold text-[#2F6B3A]" style={{ fontFamily: "var(--font-yeseva)" }}>
-          Order Placed! 🎉
+          Order confirmed
         </h1>
         <p className="mt-2 text-sm text-stone-600">
-          Thank you for ordering from <strong>{MILL.fullName}</strong>, Vellalur.
+          Thank you — WhatsApp confirmation includes your Tracking ID.
         </p>
         <p className="mt-3 inline-block rounded bg-[#E8F5EE] px-4 py-2 text-lg font-extrabold tracking-wide text-[#2F6B3A]">
           Order #{orderId}
         </p>
+        <p className="mt-2 text-sm font-semibold text-stone-700">
+          Tracking ID: <span className="font-mono text-[#2F6B3A]">{awb}</span>
+        </p>
       </div>
 
-      {/* Customer WhatsApp confirmation */}
+      <div className="mt-6 rounded-xl border border-[#2F6B3A]/25 bg-[#E8F5EE] p-4 text-left text-sm">
+        <p className="flex items-center gap-2 font-bold text-[#2F6B3A]">
+          <Package className="h-4 w-4" /> Track your order
+        </p>
+        <p className="mt-1 text-stone-600">
+          Use Tracking ID <strong>{awb}</strong> anytime.
+        </p>
+        <Link
+          href={trackPageUrl}
+          className="mt-3 inline-flex rounded-full bg-[#2F6B3A] px-4 py-2 text-xs font-bold text-white"
+        >
+          Open tracking page →
+        </Link>
+      </div>
+
       {showCustomerCard && phone && (
-        <div className="wa-notify-slide mt-8 overflow-hidden rounded-2xl border border-[#25d366]/30 bg-gradient-to-br from-[#f0fff4] to-white shadow-lg">
+        <div className="wa-notify-slide mt-6 overflow-hidden rounded-2xl border border-[#25d366]/30 bg-gradient-to-br from-[#f0fff4] to-white shadow-lg">
           <div className="flex items-center gap-2 border-b border-[#25d366]/20 bg-[#25d366]/10 px-4 py-2">
             <MessageCircle className="h-4 w-4 text-[#25d366]" />
             <p className="text-xs font-bold text-[#128C7E]">
               {sending && !customerAutoViaApi
-                ? "Sending confirmation to your mobile…"
+                ? "Preparing WhatsApp confirmation…"
                 : customerAutoViaApi
-                  ? "Confirmation auto-sent to your mobile"
-                  : "Customer confirmation"}
+                  ? "Confirmation auto-sent to your WhatsApp"
+                  : waOpened
+                    ? "WhatsApp opened — tap Send"
+                    : "Customer WhatsApp confirmation"}
             </p>
             {customerSent && (
-              <span className="ml-auto rounded-full bg-[#25d366] px-2 py-0.5 text-[10px] font-bold text-white wa-pulse-dot">
-                Sent ✓
+              <span className="ml-auto rounded-full bg-[#25d366] px-2 py-0.5 text-[10px] font-bold text-white">
+                Ready ✓
               </span>
             )}
           </div>
           <div className="flex gap-4 p-4">
-            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl ring-2 ring-[#25d366]/40 shadow-md">
-              <Image src={productImageSrc} alt="" fill className="object-cover" sizes="80px" />
-            </div>
-            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-[#25d366]/30 -ml-2">
-              <Image src={IMAGES.logoSeal} alt="" fill className="object-cover" sizes="56px" />
+            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl ring-2 ring-[#25d366]/40">
+              <Image src={productImageSrc} alt="" fill className="object-cover" sizes="64px" />
             </div>
             <div className="min-w-0 flex-1 text-left">
               <p className="text-xs font-bold text-stone-800">{MILL.fullName}</p>
-              <p className="mt-1 text-sm font-semibold text-[#2F6B3A]">✅ Order Confirmed! 🎉</p>
+              <p className="mt-1 text-sm font-semibold text-[#2F6B3A]">Order + Tracking ID ready</p>
               <p className="mt-1 text-xs text-stone-500">
                 WhatsApp → <strong>+91 {phone}</strong>
               </p>
-              <p className="mt-1 text-xs text-stone-600">
-                Order #{orderId} · {formatINR(total)}
-              </p>
+              <p className="mt-1 font-mono text-xs text-stone-700">#{orderId}</p>
             </div>
           </div>
-          <div className="wa-msg-shimmer mx-4 mb-4 rounded-lg bg-[#dcf8c6] px-3 py-2.5">
+          <div className="mx-4 mb-4 rounded-lg bg-[#dcf8c6] px-3 py-2.5">
             <WhatsAppTextPreview text={customerPreview} />
           </div>
         </div>
       )}
 
-      {/* Mill team alert */}
       {showMillCard && (
-        <div className="wa-notify-slide mt-4 overflow-hidden rounded-2xl border border-[#D4A017]/30 bg-gradient-to-br from-[#FAF6EB] to-white shadow-lg" style={{ animationDelay: "0.15s" }}>
+        <div
+          className="wa-notify-slide mt-4 overflow-hidden rounded-2xl border border-[#D4A017]/30 bg-gradient-to-br from-[#FAF6EB] to-white shadow-lg"
+          style={{ animationDelay: "0.15s" }}
+        >
           <div className="flex items-center gap-2 border-b border-[#D4A017]/20 bg-[#D4A017]/10 px-4 py-2">
-            <Bell className="h-4 w-4 text-[#D4A017] wa-bell-ring" />
+            <Bell className="h-4 w-4 text-[#D4A017]" />
             <p className="text-xs font-bold text-[#D4A017]">
-              {sending && !millAutoViaApi
-                ? "Sending alert to mill team…"
-                : millAutoViaApi
-                  ? "Auto-sent to mill team"
-                  : "Mill team alert"}
+              {millAutoViaApi ? "Auto-sent to mill desk" : "Mill desk alert"}
             </p>
             {millSent && (
-              <span className="ml-auto rounded-full bg-[#D4A017] px-2 py-0.5 text-[10px] font-bold text-white wa-pulse-dot">
+              <span className="ml-auto rounded-full bg-[#D4A017] px-2 py-0.5 text-[10px] font-bold text-white">
                 Alert ✓
               </span>
             )}
           </div>
-          <div className="flex gap-4 p-4">
-            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl ring-2 ring-[#D4A017]/40 shadow-md">
-              <Image src={productImageSrc} alt="" fill className="object-cover" sizes="80px" />
-            </div>
-            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-[#D4A017]/30 -ml-2">
-              <Image src={IMAGES.logoSeal} alt="" fill className="object-cover" sizes="56px" />
-            </div>
-            <div className="min-w-0 flex-1 text-left">
-              <p className="text-xs font-bold text-[#D4A017]">🚨 NEW ORDER RECEIVED 🔔</p>
-              <p className="mt-1 text-sm font-semibold text-stone-800">{MILL.fullName}</p>
-              <p className="mt-1 text-xs text-stone-500">
-                {millAutoViaApi ? "Sent automatically" : "WhatsApp"} → <strong>{MILL.millAlertDisplay}</strong>
-              </p>
-              <p className="mt-1 text-xs text-stone-600">
-                Customer +91 {phone || "—"} · {formatINR(total)}
-              </p>
-            </div>
-          </div>
-          <div className="wa-msg-shimmer mx-4 mb-4 rounded-lg bg-[#F5E9C0] px-3 py-2.5">
+          <div className="mx-4 my-4 rounded-lg bg-[#F5E9C0] px-3 py-2.5">
             <WhatsAppTextPreview text={millPreview} />
           </div>
-        </div>
-      )}
-
-      {(awb || tracking) && (
-        <div className="mt-6 rounded-lg border border-[#2F6B3A]/25 bg-[#E8F5EE] p-4 text-left text-sm">
-          <p className="font-bold text-[#2F6B3A]">🚚 Ekart Logistics</p>
-          {awb && <p className="mt-1 text-stone-600">AWB / Tracking: <strong>{awb}</strong></p>}
-          {tracking && (
-            <a href={tracking} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs font-bold text-[#2F6B3A] hover:underline">
-              Track your shipment →
-            </a>
-          )}
         </div>
       )}
 
@@ -292,12 +304,14 @@ function OrderSuccessContent() {
         </div>
         <div className="mt-2 flex justify-between">
           <span className="text-stone-500">Payment</span>
-          <span className="font-bold text-[#2F6B3A]">{isDemo ? "Demo / Pending" : "Paid Online ✓"}</span>
+          <span className="font-bold text-[#2F6B3A]">
+            {isDemo ? "UPI / pending mill verify" : "Paid online ✓"}
+          </span>
         </div>
         {paymentId && (
-          <div className="mt-2 flex justify-between">
-            <span className="text-stone-500">Payment ID</span>
-            <span className="font-mono text-[10px]">{paymentId}</span>
+          <div className="mt-2 flex justify-between gap-2">
+            <span className="shrink-0 text-stone-500">Payment ref</span>
+            <span className="break-all font-mono text-[10px]">{paymentId}</span>
           </div>
         )}
       </div>
@@ -305,34 +319,45 @@ function OrderSuccessContent() {
       <div className="mt-6 flex flex-col gap-3">
         {sending && (
           <p className="rounded-lg border border-stone-200 bg-white py-2.5 text-center text-xs text-stone-600">
-            Sending WhatsApp messages automatically… (attempt {sendAttempt}/3)
+            Sending WhatsApp… (attempt {sendAttempt}/2)
           </p>
         )}
-        {phone && customerAutoViaApi && (
+        {waOpened && !customerAutoViaApi && (
           <p className="rounded-lg border border-[#25d366]/30 bg-[#f0fff4] py-2.5 text-center text-xs font-semibold text-[#128C7E]">
-            Confirmation auto-sent to +91 {phone}
+            WhatsApp opened with Tracking ID — tap <strong>Send</strong> to confirm.
           </p>
         )}
-        {millAutoViaApi && (
-          <p className="rounded-lg border border-[#D4A017]/30 bg-[#FAF6EB] py-2.5 text-center text-xs font-semibold text-[#D4A017]">
-            Mill alert auto-sent to {MILL.millAlertDisplay}
-          </p>
-        )}
-        {!sending && phone && !customerAutoViaApi && (
-          <a href={customerWaUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded border border-[#25d366] bg-white py-2.5 text-sm font-semibold text-[#128C7E]">
-            Manual: Send confirmation to +91 {phone}
+        {!sending && phone && (
+          <a
+            href={customerWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 rounded border border-[#25d366] bg-white py-2.5 text-sm font-semibold text-[#128C7E]"
+          >
+            Resend confirmation to +91 {phone}
           </a>
         )}
-        {!sending && !millAutoViaApi && (
-          <a href={millWaUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded border border-[#D4A017] bg-white py-2.5 text-sm font-semibold text-[#D4A017]">
-            Manual: Send mill alert to {MILL.millAlertDisplay}
+        {!sending && (
+          <a
+            href={millWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 rounded border border-[#D4A017] bg-white py-2.5 text-sm font-semibold text-[#D4A017]"
+          >
+            Resend mill alert to {MILL.millAlertDisplay}
           </a>
         )}
+        <Link
+          href={trackPageUrl}
+          className="rounded bg-[#2F6B3A] py-3 text-center text-sm font-bold text-white"
+        >
+          Track order {orderId}
+        </Link>
         <Link href="/products" className="rounded bg-[#D4A017] py-3 text-center text-sm font-bold text-[#14261C]">
-          Continue Shopping
+          Continue shopping
         </Link>
         <Link href="/" className="rounded border border-stone-200 py-2.5 text-center text-sm font-semibold text-stone-700">
-          Back to Home
+          Back to home
         </Link>
       </div>
     </div>

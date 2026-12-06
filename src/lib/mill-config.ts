@@ -6,7 +6,11 @@ export const MILL = {
   tamilName: BRAND_CONFIG.tamilName,
   fullName: BRAND_CONFIG.name,
   tagline: BRAND_CONFIG.tagline,
-  siteUrl: "http://localhost:3000",
+  siteUrl:
+    (typeof process !== "undefined" && process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "")) ||
+    (typeof process !== "undefined" && process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL.replace(/\/$/, "")}`
+      : "http://localhost:3000"),
   phone: BRAND_CONFIG.contact.orderPhone,
   phoneDisplay: BRAND_CONFIG.contact.orderPhoneDisplay,
   whatsapp: BRAND_CONFIG.contact.orderWhatsapp,

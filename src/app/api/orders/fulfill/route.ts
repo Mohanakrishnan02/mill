@@ -6,6 +6,7 @@ import {
   selectDeliveryProvider,
 } from "@/lib/delivery-config";
 import { updateOrderStatus } from "@/lib/firestore-orders";
+import { getTrackOrderUrl } from "@/lib/whatsapp-order";
 import type { CartItem, ShippingAddress } from "@/types";
 
 type FulfillBody = {
@@ -27,6 +28,44 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Missing order details" }, { status: 400 });
     }
 
+    const provider = selectDeliveryProvider(
+      body.deliveryDistanceKm ?? null,
+      body.totalKg,
+    );
+
+    let awb = body.orderId;
+    let trackingUrl = getTrackOrderUrl(body.orderId);
+    let deliveryMessage = "Order confirmed. Our team will deliver from Vellalur mill.";
+    let shipmentProvider: "local" | "ekart" | "pending" = "local";
+
+    if (provider === "local") {
+      await updateOrderStatus(body.orderId, "placed", body.orderId);
+    } else {
+      const shipment = await createEkartShipment({
+        orderId: body.orderId,
+        address: body.address,
+        items: body.items.map((i) => ({
+          name: i.name,
+          variantLabel: i.variantLabel,
+          quantity: i.quantity,
+          weightKg: i.weightKg,
+        })),
+        totalKg: body.totalKg,
+        totalAmount: body.total,
+        paymentId: body.paymentId,
+      });
+
+      awb = shipment.awb || body.orderId;
+      trackingUrl = shipment.trackingUrl || getTrackOrderUrl(body.orderId);
+      deliveryMessage =
+        shipment.message ||
+        "Order confirmed. Outstation dispatch will be arranged shortly.";
+      shipmentProvider = shipment.provider === "pending" ? "pending" : "ekart";
+
+      await updateOrderStatus(body.orderId, "placed", awb);
+    }
+
+    // WhatsApp AFTER tracking id is ready — customer gets Tracking ID + track link
     const notifyPayload = {
       orderId: body.orderId,
       total: body.total,
@@ -35,51 +74,23 @@ export async function POST(req: NextRequest) {
       isDemo: body.isDemo,
       address: body.address,
       items: body.items,
+      trackingId: awb,
+      trackingUrl,
     };
 
-    // Auto-send both WhatsApp messages — customer confirmation + mill team alert
     const { customer: customerNotify, mill: millAlert } =
       await sendBothOrderNotifications(notifyPayload);
 
-    const provider = selectDeliveryProvider(
-      body.deliveryDistanceKm ?? null,
-      body.totalKg,
-    );
-
-    if (provider === "local") {
-      await updateOrderStatus(body.orderId, "placed", body.orderId);
-      return NextResponse.json({
-        success: true,
-        provider: "local",
-        providerLabel: deliveryProviderLabel("local"),
-        awb: body.orderId,
-        message: "Order confirmed. Our team will deliver from Vellalur mill.",
-        customerConfirmSent: customerNotify.sent,
-        customerConfirmViaApi: customerNotify.viaApi,
-        millAlertSent: millAlert.sent,
-        millAlertViaApi: millAlert.viaApi,
-      });
-    }
-
-    const shipment = await createEkartShipment({
-      orderId: body.orderId,
-      address: body.address,
-      items: body.items.map((i) => ({
-        name: i.name,
-        variantLabel: i.variantLabel,
-        quantity: i.quantity,
-        weightKg: i.weightKg,
-      })),
-      totalKg: body.totalKg,
-      totalAmount: body.total,
-      paymentId: body.paymentId,
-    });
-
-    await updateOrderStatus(body.orderId, "placed", shipment.awb || body.orderId);
-
     return NextResponse.json({
-      ...shipment,
-      providerLabel: deliveryProviderLabel(shipment.provider === "pending" ? "ekart" : "ekart"),
+      success: true,
+      provider: shipmentProvider === "pending" ? "ekart" : shipmentProvider,
+      providerLabel: deliveryProviderLabel(
+        shipmentProvider === "pending" ? "ekart" : shipmentProvider === "ekart" ? "ekart" : "local"
+      ),
+      awb,
+      trackingUrl,
+      trackingId: awb,
+      message: deliveryMessage,
       customerConfirmSent: customerNotify.sent,
       customerConfirmViaApi: customerNotify.viaApi,
       millAlertSent: millAlert.sent,

@@ -52,6 +52,8 @@ export default function CheckoutPage() {
   const [payMode, setPayMode] = useState<PayMode>("free");
   const [upiAvailable, setUpiAvailable] = useState(false);
   const [razorpayAvailable, setRazorpayAvailable] = useState(false);
+  const [millUpiId, setMillUpiId] = useState("");
+  const [millUpiName, setMillUpiName] = useState("Kannan Rice Mill");
   const [upiPayUrl, setUpiPayUrl] = useState<string | null>(null);
   const [pendingOrderId, setPendingOrderId] = useState("");
   const [payerUpiId, setPayerUpiId] = useState("");
@@ -62,6 +64,8 @@ export default function CheckoutPage() {
       .then((data) => {
         setRazorpayAvailable(Boolean(data.razorpay));
         setUpiAvailable(Boolean(data.upi));
+        if (data.upiId) setMillUpiId(String(data.upiId));
+        if (data.upiName) setMillUpiName(String(data.upiName));
         setPayMode((data.mode as PayMode) || "free");
       })
       .catch(() => {
@@ -288,6 +292,7 @@ export default function CheckoutPage() {
       console.warn("Firestore order save skipped or failed — continuing fulfillment");
     }
     const fulfillment = await finalizeOrder(persisted.orderId, paymentId, isDemoOrder);
+    const trackingId = fulfillment.awb || persisted.orderId;
     saveOrderForWhatsApp({
       orderId: persisted.orderId,
       total: summary.total,
@@ -296,6 +301,8 @@ export default function CheckoutPage() {
       isDemo: isDemoOrder,
       address,
       items,
+      trackingId,
+      trackingUrl: fulfillment.trackingUrl,
     });
     clearCart();
     setDeliveryDistanceKm(null);
@@ -306,7 +313,7 @@ export default function CheckoutPage() {
     });
     if (paymentId) params.set("paymentId", paymentId);
     if (isDemoOrder) params.set("demo", "1");
-    if (fulfillment.awb) params.set("awb", fulfillment.awb);
+    if (trackingId) params.set("awb", trackingId);
     if (fulfillment.trackingUrl) params.set("tracking", fulfillment.trackingUrl);
     if (fulfillment.customerConfirmViaApi) params.set("customerViaApi", "1");
     if (fulfillment.millAlertViaApi) params.set("millViaApi", "1");
@@ -684,7 +691,8 @@ export default function CheckoutPage() {
                         Free UPI (GPay / PhonePe / Paytm) — Recommended
                       </div>
                       <p className="mt-1 text-xs text-stone-500">
-                        Pay to <strong>massmohan202021-4@okicici</strong> — scan QR or open UPI app, then tap I&apos;ve paid.
+                        Pay to <strong>{millUpiId || "mill UPI"}</strong>
+                        {millUpiName ? ` (${millUpiName})` : ""} — scan QR or open UPI app, then tap I&apos;ve paid.
                       </p>
                     </div>
                   </button>

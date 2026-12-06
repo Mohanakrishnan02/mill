@@ -45,6 +45,11 @@ export const BRAND_CONFIG = {
     bulkThresholdKg: 50,
     onlineDiscountPct: 3,
   },
+  /** Mill UPI payee — override with NEXT_PUBLIC_UPI_ID if needed */
+  upi: {
+    id: "massmohan202021-4@okicici",
+    name: "Kannan Rice Mill",
+  },
 } as const;
 
 export type BrandConfig = typeof BRAND_CONFIG;

@@ -11,6 +11,9 @@ export type OrderNotifyPayload = {
   isDemo?: boolean;
   address?: ShippingAddress;
   items?: CartItem[];
+  /** Same as order ID for local; Ekart AWB when available */
+  trackingId?: string;
+  trackingUrl?: string;
 };
 
 /** Unicode escapes — reliable in WhatsApp pre-filled text */
@@ -28,9 +31,15 @@ const WA = {
   truck: "\u{1F69A}",
   money: "\u{1F4B0}",
   cart: "\u{1F6D2}",
+  link: "\u{1F517}",
 } as const;
 
 const MAX_ENCODED_TEXT_LEN = 1400;
+
+export function getTrackOrderUrl(orderId: string): string {
+  const base = MILL.siteUrl.replace(/\/$/, "");
+  return `${base}/track-order?orderId=${encodeURIComponent(orderId)}`;
+}
 
 export function toAbsoluteUrl(path: string): string {
   if (path.startsWith("http")) return path;
@@ -83,7 +92,14 @@ function buildWhatsAppSendUrl(phone: string, text: string): string {
   return `https://api.whatsapp.com/send?phone=${digits}&text=${encodeURIComponent(body)}`;
 }
 
+function resolveTrackingId(payload: OrderNotifyPayload): string {
+  return payload.trackingId || payload.orderId;
+}
+
 export function buildCustomerConfirmationMessage(payload: OrderNotifyPayload): string {
+  const trackingId = resolveTrackingId(payload);
+  const trackUrl = payload.trackingUrl || getTrackOrderUrl(payload.orderId);
+
   const lines = [
     `${WA.rice} *${MILL.fullName}*`,
     `_${MILL.tagline}_`,
@@ -93,11 +109,15 @@ export function buildCustomerConfirmationMessage(payload: OrderNotifyPayload): s
     "Dear Customer,",
     "Thank you for ordering from our Vellalur rice mill!",
     "",
-    `*ORDER DETAILS*`,
+    `*ORDER & TRACKING*`,
     `${WA.box} Order ID : *#${payload.orderId}*`,
-    `${WA.money} Total Paid : *${formatINR(payload.total)}*`,
-    payload.paymentId ? `Payment ID : ${payload.paymentId}` : null,
-    payload.isDemo ? `Status : Demo / Test order` : `Status : ${WA.check} Paid online`,
+    `${WA.truck} Tracking ID : *${trackingId}*`,
+    `${WA.link} Track here : ${trackUrl}`,
+    `${WA.money} Amount : *${formatINR(payload.total)}*`,
+    payload.paymentId ? `Payment ref : ${payload.paymentId}` : null,
+    payload.isDemo
+      ? `Status : Confirmed — mill will verify UPI / payment`
+      : `Status : ${WA.check} Paid online`,
   ].filter(Boolean) as string[];
 
   if (payload.items?.length) {
@@ -109,7 +129,7 @@ export function buildCustomerConfirmationMessage(payload: OrderNotifyPayload): s
     "",
     `*DELIVERY*`,
     `${WA.truck} Fresh stone-milled rice from our Vellalur mill.`,
-    "We will prepare and deliver your order soon.",
+    "Save your Tracking ID to check status anytime.",
     "",
     `*CONTACT US*`,
     `${WA.phone} ${MILL.phone}`,
@@ -122,18 +142,23 @@ export function buildCustomerConfirmationMessage(payload: OrderNotifyPayload): s
 }
 
 export function buildMillAlertMessage(payload: OrderNotifyPayload): string {
+  const trackingId = resolveTrackingId(payload);
+  const trackUrl = payload.trackingUrl || getTrackOrderUrl(payload.orderId);
+
   const lines = [
     `${WA.alert} *NEW ORDER RECEIVED* ${WA.bell}`,
     `${WA.rice} *${MILL.fullName}*`,
     "",
-    `${WA.bolt} Please confirm this order and arrange delivery.`,
+    `${WA.bolt} Confirm payment and arrange delivery.`,
     "",
-    `*ORDER DETAILS*`,
+    `*ORDER & TRACKING*`,
     `${WA.box} Order ID : *#${payload.orderId}*`,
+    `${WA.truck} Tracking ID : *${trackingId}*`,
+    `${WA.link} Track : ${trackUrl}`,
     `${WA.phone} Customer : *+91 ${payload.phone}*`,
     `${WA.money} Total : *${formatINR(payload.total)}*`,
-    payload.paymentId ? `Payment ID : ${payload.paymentId}` : null,
-    payload.isDemo ? `Mode : Demo / Test order` : `Payment : ${WA.check} Paid online`,
+    payload.paymentId ? `Payment ref : ${payload.paymentId}` : null,
+    payload.isDemo ? `Mode : UPI / free confirm (verify payment)` : `Payment : ${WA.check} Paid online`,
   ].filter(Boolean) as string[];
 
   if (payload.address) {
