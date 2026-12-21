@@ -119,6 +119,11 @@ async function sendWhatsAppImage(
   return result.ok;
 }
 
+function greenApiBaseUrl(): string {
+  const raw = (process.env.GREEN_API_URL || "https://api.green-api.com").trim();
+  return raw.replace(/\/+$/, "");
+}
+
 /** Green API — connect mill WhatsApp once, then auto-send to any customer number */
 async function sendViaGreenApi(to: string, text: string): Promise<boolean> {
   const instanceId = process.env.GREEN_API_INSTANCE_ID;
@@ -127,7 +132,7 @@ async function sendViaGreenApi(to: string, text: string): Promise<boolean> {
 
   try {
     const res = await fetch(
-      `https://api.green-api.com/waInstance${instanceId}/sendMessage/${token}`,
+      `${greenApiBaseUrl()}/waInstance${instanceId}/sendMessage/${token}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -311,8 +316,33 @@ export function isGreenApiConfigured(): boolean {
   return Boolean(process.env.GREEN_API_INSTANCE_ID?.trim() && process.env.GREEN_API_TOKEN?.trim());
 }
 
+export async function getGreenApiState(): Promise<string | null> {
+  const instanceId = process.env.GREEN_API_INSTANCE_ID?.trim();
+  const token = process.env.GREEN_API_TOKEN?.trim();
+  if (!instanceId || !token) return null;
+  try {
+    const res = await fetch(
+      `${greenApiBaseUrl()}/waInstance${instanceId}/getStateInstance/${token}`,
+      { cache: "no-store" }
+    );
+    const body = (await res.json().catch(() => ({}))) as { stateInstance?: string };
+    return body.stateInstance || null;
+  } catch {
+    return null;
+  }
+}
+
 /** Free OTP delivery via mill WhatsApp (Green API — free/dev instance) */
 export async function sendOtpViaWhatsApp(phone10: string, code: string): Promise<SendResult> {
+  const state = await getGreenApiState();
+  if (state && state !== "authorized") {
+    return {
+      sent: false,
+      viaApi: false,
+      error: `WhatsApp not linked (state: ${state}). Scan Green API QR with mill WhatsApp.`,
+    };
+  }
+
   const text =
     `*${MILL.fullName}*\n` +
     `Your login OTP is *${code}*\n` +

@@ -26,15 +26,15 @@ export async function POST(req: NextRequest) {
 
     // Free: WhatsApp OTP through mill's Green API instance
     if (isGreenApiConfigured()) {
-      const saved = await storeOtp(phone, code);
-      if (!saved) {
-        return NextResponse.json(
-          { error: "Could not start OTP session. Check Firebase connection." },
-          { status: 500 }
-        );
-      }
       const wa = await sendOtpViaWhatsApp(phone, code);
       if (wa.sent) {
+        const saved = await storeOtp(phone, code);
+        if (!saved) {
+          return NextResponse.json(
+            { error: "Could not start OTP session. Check Firebase connection." },
+            { status: 500 }
+          );
+        }
         return NextResponse.json({
           success: true,
           phone,
@@ -44,6 +44,8 @@ export async function POST(req: NextRequest) {
           message: `OTP sent on WhatsApp to +91 ${phone}`,
         });
       }
+      // Not authorized / send failed — fall through to SMS or Firebase
+      console.warn("Green API OTP skip:", wa.error);
     }
 
     // Paid/optional SMS

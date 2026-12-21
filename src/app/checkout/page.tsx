@@ -163,17 +163,7 @@ export default function CheckoutPage() {
     setError("");
     setOtpHint("");
     try {
-      // 1) Free path first — Firebase Phone Auth (no paid SMS key)
-      const fb = await sendFirebasePhoneOtp(address.phone);
-      if (fb.ok) {
-        setOtpChannel("firebase");
-        setOtpSent(true);
-        setOtpHint("Free OTP sent by SMS (Firebase) · check your phone");
-        setShowOtpModal(true);
-        return;
-      }
-
-      // 2) Free WhatsApp OTP (Green API) or optional SMS from server
+      // 1) Free WhatsApp OTP via Green API (mill WA linked) or optional SMS
       const res = await fetch("/api/otp/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -193,10 +183,27 @@ export default function CheckoutPage() {
         return;
       }
 
+      // 2) Firebase Phone Auth fallback (needs Blaze for live SMS; test numbers on Spark)
+      if (data.firebaseFallback || data.code === "USE_FIREBASE_PHONE" || !res.ok) {
+        const fb = await sendFirebasePhoneOtp(address.phone);
+        if (fb.ok) {
+          setOtpChannel("firebase");
+          setOtpSent(true);
+          setOtpHint("Free OTP sent by SMS (Firebase) · check your phone");
+          setShowOtpModal(true);
+          return;
+        }
+        setError(
+          fb.error ||
+            data.error ||
+            "Could not send OTP. Link mill WhatsApp in Green API (QR) or enable Firebase Phone Auth."
+        );
+        return;
+      }
+
       setError(
-        fb.error ||
-          data.error ||
-          "Could not send OTP. Enable Firebase Phone Auth (free) or add free Green API WhatsApp keys."
+        data.error ||
+          "Could not send OTP. Link mill WhatsApp in Green API (QR) or enable Firebase Phone Auth."
       );
     } catch {
       setError("Failed to send OTP. Check your connection and try again.");
